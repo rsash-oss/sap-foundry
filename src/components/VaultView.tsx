@@ -3,6 +3,7 @@ import {
   Bookmark,
   BookOpen,
   Download,
+  HelpCircle,
   Moon,
   RotateCw,
   Search,
@@ -27,6 +28,7 @@ interface VaultViewProps {
   onToggleHaptics: () => void;
   onImportProgress: (p: UserProgress) => void;
   onResetProgress: () => void;
+  onOpenGuide: () => void;
 }
 
 type SubTab = 'briefs' | 'saved' | 'settings';
@@ -39,6 +41,7 @@ export function VaultView({
   onToggleHaptics,
   onImportProgress,
   onResetProgress,
+  onOpenGuide,
 }: VaultViewProps) {
   const [subTab, setSubTab] = useState<SubTab>('briefs');
   const [query, setQuery] = useState('');
@@ -170,7 +173,7 @@ export function VaultView({
               id="brief-search-input"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search T-codes, Clean Core, API Mgmt, AMI..."
+              placeholder="Search RAP, Build, CPI, Joule..."
               className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
             />
           </div>
@@ -304,6 +307,26 @@ export function VaultView({
       {subTab === 'settings' && (
         <div className="space-y-3">
           <div className="foundry-card rounded-2xl divide-y divide-[var(--border-subtle)]">
+            <button
+              type="button"
+              id="settings-howto-btn"
+              onClick={onOpenGuide}
+              className="w-full p-4 flex items-center justify-between text-left cursor-pointer"
+            >
+              <div className="flex items-center gap-3">
+                <HelpCircle className="w-5 h-5" style={{ color: 'var(--accent-lime)' }} />
+                <div>
+                  <div className="text-sm font-bold text-[var(--text-primary)]">
+                    How to Use SAP Foundry
+                  </div>
+                  <div className="text-xs text-[var(--text-muted)]">
+                    Daily loop, Foundations → Architect unlock &amp; SM-2 guide
+                  </div>
+                </div>
+              </div>
+              <span className="sap-chip">Guide</span>
+            </button>
+
             <button
               type="button"
               id="settings-theme-btn"

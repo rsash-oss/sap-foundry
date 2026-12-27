@@ -1,4 +1,4 @@
-import { Flame, Moon, Play, RotateCw, Sun, Trophy, Zap } from 'lucide-react';
+import { Flame, HelpCircle, Moon, Play, RotateCw, Sun, Trophy, Zap } from 'lucide-react';
 import { ALL_CARDS, getWorldMeta } from '../data/worlds';
 import { getDueFlashcards, getWorldStats, recommendNextWorld } from '../engine/sessionBuilder';
 import { getRankForXp } from '../engine/storage';
@@ -10,6 +10,7 @@ interface TodayViewProps {
   onSelectMinutes: (m: SessionMinutes) => void;
   onStartQuest: (minutes: SessionMinutes, worldId?: WorldId) => void;
   onStartReview: () => void;
+  onOpenGuide: () => void;
 }
 
 const TIME_OPTIONS: { min: SessionMinutes; label: string; desc: string }[] = [
@@ -24,6 +25,7 @@ export function TodayView({
   onSelectMinutes,
   onStartQuest,
   onStartReview,
+  onOpenGuide,
 }: TodayViewProps) {
   const rank = getRankForXp(progress.xp);
   const rankSpan = Math.max(1, rank.nextXp - rank.minXp);
@@ -39,32 +41,43 @@ export function TodayView({
     <div className="space-y-4">
       {/* Compact Brand Header */}
       <header className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
           <div
-            className="w-10 h-10 rounded-2xl flex items-center justify-center border border-[var(--border-strong)]"
+            className="w-10 h-10 rounded-2xl flex items-center justify-center border border-[var(--border-strong)] shrink-0"
             style={{ background: 'var(--surface-elevated)' }}
           >
             <Zap className="w-5 h-5" style={{ color: 'var(--accent-lime)' }} fill="currentColor" />
           </div>
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight leading-none text-[var(--text-primary)]">
+          <div className="min-w-0">
+            <h1 className="text-xl font-extrabold tracking-tight leading-none text-[var(--text-primary)] truncate">
               SAP Foundry
             </h1>
-            <p className="text-xs text-[var(--text-muted)] mt-1">
+            <p className="text-xs text-[var(--text-muted)] mt-1 truncate">
               {rank.title} · Lv.{rank.level}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
           <div
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border-subtle)]"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border-subtle)]"
             style={{ background: 'var(--accent-lime-soft)', color: 'var(--accent-lime)' }}
             title="Daily Learning Streak"
           >
             <Flame className="w-3.5 h-3.5" />
             <span>{progress.streakDays}d</span>
           </div>
+
+          <button
+            type="button"
+            id="open-howto-btn"
+            onClick={onOpenGuide}
+            aria-label="How to Use SAP Foundry"
+            title="How to Use SAP Foundry"
+            className="w-10 h-10 rounded-xl foundry-card flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <HelpCircle className="w-4 h-4" />
+          </button>
 
           <button
             type="button"
@@ -211,9 +224,15 @@ export function TodayView({
           <span>
             {progress.completedCardIds.length} / {ALL_CARDS.length} concepts forged
           </span>
-          <span>
-            {progress.sessionsCompleted} quest{progress.sessionsCompleted === 1 ? '' : 's'} done
-          </span>
+          <button
+            type="button"
+            id="readiness-howto-link"
+            onClick={onOpenGuide}
+            className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer"
+            style={{ color: 'var(--accent-royal)' }}
+          >
+            How it works →
+          </button>
         </div>
       </section>
     </div>

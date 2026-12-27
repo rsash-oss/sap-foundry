@@ -390,21 +390,21 @@
     "worldId": "w1",
     "tier": "architect",
     "type": "matcher",
-    "topic": "PCE Ops T-Codes",
-    "tags": ["SBGRFCCONF", "SLG1", "ST22", "SU25"],
-    "title": "Day-2 S/4HANA PCE Operations T-Codes",
-    "instruction": "Match each S/4HANA PCE operational transaction to what it diagnoses or configures.",
-    "leftLabel": "Transaction",
-    "rightLabel": "Operational Function",
+    "topic": "PCE Operational Architecture",
+    "tags": ["bgRFC", "Authorizations", "Observability", "Cloud ALM"],
+    "title": "Day-2 S/4HANA PCE Operational Diagnostics",
+    "instruction": "Match each S/4HANA PCE operational subsystem to the exact production issue it resolves.",
+    "leftLabel": "PCE Operational Subsystem",
+    "rightLabel": "Production Issue Resolved",
     "pairs": [
-      { "left": "SBGRFCCONF", "right": "bgRFC Supervisor & Inbound Destination setup" },
-      { "left": "SU25", "right": "Post-upgrade authorization proposal & role updates" },
-      { "left": "SLG1", "right": "Inspect business & interface Application Logs" },
-      { "left": "ST22", "right": "Analyze ABAP runtime short dumps" }
+      { "left": "bgRFC Supervisor & Inbound Queues", "right": "Unblocks stalled BRF+ Output Control & async updates" },
+      { "left": "Post-Upgrade Role Proposal Sync", "right": "Updates changed S/4HANA & Fiori OData authorizations" },
+      { "left": "Structured Application Logs", "right": "Traces business & API interface payload failures" },
+      { "left": "SAP Cloud ALM Health Monitoring", "right": "Alerts across PCE, Integration Suite & CX centrally" }
     ],
-    "explanation": "Knowing these four core PCE transactions lets architects triage post-conversion and upgrade issues in minutes.",
+    "explanation": "Understanding these four operational subsystems lets cloud architects diagnose post-conversion and upgrade issues end-to-end without relying on legacy Basis habits.",
     "source": { "label": "Operations Guide for SAP S/4HANA Cloud PCE", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
-    "mitrPrompt": "What are the top Day-2 operational transactions and Cloud ALM monitors we should set up for S/4HANA PCE?"
+    "mitrPrompt": "What are the core Day-2 operational monitoring pillars we should configure across S/4HANA PCE and SAP Cloud ALM?"
   },
   {
     "id": "w1-d01",
@@ -665,5 +665,156 @@
     "back": "FPS (FPS01–FPS03) delivers new non-disruptive features plus bug fixes in the first ~1.5 years after a major release; subsequent SPS stacks deliver corrections and legal changes only.",
     "source": { "label": "SAP S/4HANA Release Strategy", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
     "mitrPrompt": "What is the recommended FPS upgrade cadence for an S/4HANA PCE landscape?"
+  },
+  {
+    "id": "w1-b09",
+    "worldId": "w1",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "HANA Memory & Warm Tiering",
+    "tags": ["HANA NSE", "Data Tiering", "Buffer Cache", "TCO"],
+    "title": "SAP HANA Native Storage Extension (NSE): Hot vs. Warm vs. Cold Data Tiering",
+    "summary": "RISE S/4HANA PCE pricing scales directly with HANA RAM tier — SAP HANA Native Storage Extension (NSE) lets you keep rarely accessed historical partitions on disk while still queryable via SQL.",
+    "bullets": [
+      "Hot Tier (Column-Loadable): Loaded fully into HANA in-memory column store for sub-millisecond transactional and operational queries — highest RAM cost.",
+      "Warm Tier (NSE Page-Loadable): Stored on disk and paged on demand into a dedicated NSE Buffer Cache (typically ~10% of HANA memory) — slashes RAM footprint without external database infrastructure.",
+      "Cold Tier (SAP IQ / ILM Archiving): Offloads closed multi-year legal archives completely out of the primary HANA database for maximum TCO control."
+    ],
+    "comparison": {
+      "leftHeader": "HANA Data Tier",
+      "rightHeader": "Storage & Load Unit",
+      "rows": [
+        ["Hot (Active Ops)", "In-Memory Column Store (COLUMN LOADABLE)"],
+        ["Warm (Historical / Logs)", "Disk + NSE Buffer Cache (PAGE LOADABLE)"],
+        ["Cold (Compliance Archive)", "External Archive / SAP IQ / ILM Store"]
+      ]
+    },
+    "pitfall": "Keeping 10 years of application logs, IDoc payloads, and closed billing print tables in Hot HANA RAM — forcing an expensive RISE memory-tier upgrade prematurely.",
+    "source": {
+      "label": "SAP Community Official Blog: SAP HANA Native Storage Extension (NSE) (Sept 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810"
+    },
+    "mitrPrompt": "Which S/4HANA PCE and IS-U tables are the best candidates for SAP HANA Native Storage Extension (NSE) warm tiering vs. SARA archiving?"
+  },
+  {
+    "id": "w1-b10",
+    "worldId": "w1",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Fiori UX Architecture in PCE",
+    "tags": ["Fiori", "Embedded FES", "Spaces & Pages", "Work Zone"],
+    "title": "S/4HANA PCE Fiori Architecture: Embedded FES, Rapid Activation & Spaces/Pages",
+    "summary": "Modern S/4HANA PCE deployments abandon legacy standalone Fiori Hub servers in favor of Embedded Fiori Frontend Server (FES) paired with SAP Build Work Zone as the enterprise entry point.",
+    "bullets": [
+      "Embedded Deployment: Runs the Fiori Frontend Server (SAP Gateway / OData V2 & V4) directly inside S/4HANA PCE — cutting latency, simplifying upgrades, and aligning UI5 versions automatically.",
+      "SAP Fiori Rapid Activation: Automated task lists (such as SAP_FIORI_CONTENT_ACTIVATION) activate standard SAP Business Roles, OData services, and ICF nodes in hours instead of weeks.",
+      "Spaces & Pages (replacing deprecated Classic Home Page Groups): Organize role-based Fiori tiles cleanly by workflow tab, then federate into SAP Build Work Zone alongside BTP & CX apps."
+    ],
+    "pitfall": "Standing up a separate standalone Fiori Hub server on RISE PCE or cloning outdated Classic Home Page Groups instead of adopting Spaces & Pages + Build Work Zone.",
+    "source": {
+      "label": "SAP S/4HANA Cloud Private Edition Fiori & Operations Guide",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE"
+    },
+    "mitrPrompt": "Explain the SAP Fiori Rapid Activation workflow and how Embedded FES federates Spaces & Pages into SAP Build Work Zone."
+  },
+  {
+    "id": "w1-s09",
+    "worldId": "w1",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "HANA Memory Sizing",
+    "tags": ["HANA NSE", "RISE TCO", "Page-Loadable"],
+    "prompt": "Configure SAP HANA Native Storage Extension (NSE) page-loadable warm tiering on large historical/log tables so RISE HANA RAM stays right-sized without losing SQL query access.",
+    "context": "Controlling HANA memory growth in RISE S/4HANA PCE.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "HANA NSE keeps warm historical tables on disk and loads only accessed pages into the NSE buffer cache — avoiding unnecessary RISE memory tier upgrades while staying 100% SQL-accessible.",
+    "source": { "label": "SAP Community Official Blog: HANA NSE (Sept 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810" },
+    "mitrPrompt": "How do we size the NSE buffer cache and identify top NSE candidate tables using HANA NSE Advisor in S/4HANA PCE?"
+  },
+  {
+    "id": "w1-s10",
+    "worldId": "w1",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Fiori Deployment Topology",
+    "tags": ["Embedded FES", "Fiori Hub", "Work Zone"],
+    "prompt": "Provision a separate standalone Fiori Frontend Hub server in RISE PCE just to run S/4HANA Fiori apps instead of using Embedded FES + SAP Build Work Zone.",
+    "context": "Designing the target Fiori UX architecture for S/4HANA PCE.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "SAP recommends Embedded FES inside S/4HANA PCE paired with SAP Build Work Zone as the central multi-system entry point — standalone Fiori Hub adds upgrade coupling and extra RISE infrastructure cost.",
+    "source": { "label": "SAP S/4HANA Fiori Deployment Recommendations", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "mitrPrompt": "Compare Embedded FES + Build Work Zone vs. legacy Standalone Fiori Hub architecture for S/4HANA PCE."
+  },
+  {
+    "id": "w1-d07",
+    "worldId": "w1",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "RISE HANA TCO Optimization",
+    "tags": ["HANA NSE", "Data Archiving", "RISE TCO"],
+    "title": "HANA Memory Reaches 82% Utilization 18 Months After RISE Go-Live",
+    "scenario": "Your RISE S/4HANA PCE database is approaching its licensed HANA RAM threshold because application logs, change documents, and multi-year IS-U billing partitions are all loaded hot in memory. Someone proposes doubling your RISE memory tier immediately.",
+    "options": [
+      { "label": "Run HANA NSE Advisor to move warm historical/log partitions to Page-Loadable NSE storage + schedule ILM/SARA archiving for closed cold data", "detail": "Reclaims 30–50% of active HANA RAM while preserving seamless SQL access to warm data and avoiding a premature RISE tier upgrade." },
+      { "label": "Immediately double the RISE HANA memory contract without analyzing table growth", "detail": "Locks in massive recurring annual cloud spend for unarchived technical logs." },
+      { "label": "Manually delete rows from standard SAP finance tables using SQL", "detail": "Corrupts referential integrity and violates audit compliance." }
+    ],
+    "correctIndex": 0,
+    "rationale": "Combining HANA NSE warm data tiering (Page-Loadable) with automated ILM/SARA cold archiving eliminates dead RAM bloat safely and delivers immediate RISE TCO savings.",
+    "whyOthersFail": "Doubling RAM ignores uncontrolled log/history growth; direct SQL deletion violates SAP support and financial audit controls.",
+    "source": { "label": "SAP Community Official Blog: HANA NSE (Sept 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810" },
+    "mitrPrompt": "Create a RISE S/4HANA PCE HANA memory optimization plan combining HANA NSE Advisor, partitioning, and ILM archiving."
+  },
+  {
+    "id": "w1-d08",
+    "worldId": "w1",
+    "tier": "foundations",
+    "type": "dilemma",
+    "topic": "Enterprise UX Entry Point",
+    "tags": ["Fiori", "Embedded FES", "Work Zone", "Spaces & Pages"],
+    "title": "Unifying S/4HANA PCE Fiori Apps, BTP Extensions & Service Cloud v2",
+    "scenario": "Business users complain they have to bookmark separate URLs for S/4HANA PCE Fiori, custom BTP CAP apps, and SAP Build Process Automation approvals. Architects debate building a standalone Fiori Hub vs. SAP Build Work Zone.",
+    "options": [
+      { "label": "Run Embedded Fiori FES inside S/4HANA PCE and federate S/4HANA Spaces & Pages + BTP apps + Task Center into SAP Build Work Zone", "detail": "Follows SAP's strategic central entry point architecture with one SSO URL, UXC Shell Bar, and unified Joule access." },
+      { "label": "Deploy a standalone on-prem Fiori Hub server to proxy every cloud app", "detail": "Legacy hub topology that cannot cleanly federate modern BTP SaaS apps or Joule." },
+      { "label": "Keep users on classic SAP GUI Logon Pad and email links to web apps", "detail": "Blocks modern Fiori analytical apps and destroys cloud adoption." }
+    ],
+    "correctIndex": 0,
+    "rationale": "Embedded FES handles S/4HANA OData/Fiori natively while SAP Build Work Zone (Standard or Advanced) acts as the cloud-native central launchpad unifying S/4HANA, BTP, Task Center, and Joule.",
+    "whyOthersFail": "Standalone Fiori Hub is outdated for multi-cloud landscapes; SAP GUI cannot launch modern Fiori Elements or BTP extensions.",
+    "source": { "label": "SAP S/4HANA PCE Fiori & Build Work Zone Architecture", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "mitrPrompt": "Walk through federating S/4HANA PCE Embedded Fiori content (CDM / Content Federation) into SAP Build Work Zone."
+  },
+  {
+    "id": "w1-f11",
+    "worldId": "w1",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "HANA NSE Tiering",
+    "tags": ["HANA NSE", "Page-Loadable", "Buffer Cache"],
+    "codeBadge": "HANA NSE",
+    "front": "How does SAP HANA Native Storage Extension (NSE) reduce HANA RAM usage compared to standard in-memory tables?",
+    "hint": "Column-loadable vs. Page-loadable.",
+    "back": "Hot tables are column-loadable (fully in RAM). NSE marks warm tables/partitions as page-loadable on disk, streaming only needed pages into a bounded NSE Buffer Cache on demand.",
+    "source": { "label": "SAP Community Official Blog: HANA NSE (Sept 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810" },
+    "mitrPrompt": "Explain the difference between COLUMN LOADABLE and PAGE LOADABLE load units in SAP HANA NSE."
+  },
+  {
+    "id": "w1-f12",
+    "worldId": "w1",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Fiori Architecture",
+    "tags": ["Embedded FES", "Work Zone", "Spaces & Pages"],
+    "codeBadge": "Embedded FES",
+    "front": "Why has Embedded Fiori Frontend Server (FES) + SAP Build Work Zone replaced the classic Standalone Fiori Hub?",
+    "hint": "Think upgrade alignment + multi-cloud federation.",
+    "back": "Embedded FES keeps UI5/OData versions tightly synchronized inside S/4HANA PCE with zero extra hub server overhead, while SAP Build Work Zone federates S/4HANA, BTP, and SaaS apps into one cloud entry point.",
+    "source": { "label": "SAP S/4HANA PCE Fiori Architecture", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "mitrPrompt": "Explain Fiori Content Federation from Embedded FES to SAP Build Work Zone Standard Edition."
   }
 ]

@@ -5,7 +5,13 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "Clean Core Levels A–D",
-    "tags": ["Clean Core", "Level A", "Level B", "Level C", "Level D"],
+    "tags": [
+      "Clean Core",
+      "Level A",
+      "Level B",
+      "Level C",
+      "Level D"
+    ],
     "title": "SAP's Clean Core Extensibility Levels (A, B, C, D)",
     "summary": "SAP evolved Clean Core governance for S/4HANA PCE into four pragmatic levels (A through D) — measuring upgrade stability rather than banning classic ABAP blindly.",
     "bullets": [
@@ -17,10 +23,22 @@
       "leftHeader": "Clean Core Level",
       "rightHeader": "Upgrade Risk & Approach",
       "rows": [
-        ["Level A", "Lowest — ABAP Cloud, C1 APIs, Key User, BTP side-by-side"],
-        ["Level B", "Low-Med — Approved classic APIs & stable BAdIs"],
-        ["Level C", "Med-High — Internal SAP objects (governed exception)"],
-        ["Level D", "Highest — Core modifications, direct table updates"]
+        [
+          "Level A",
+          "Lowest — ABAP Cloud, C1 APIs, Key User, BTP side-by-side"
+        ],
+        [
+          "Level B",
+          "Low-Med — Approved classic APIs & stable BAdIs"
+        ],
+        [
+          "Level C",
+          "Med-High — Internal SAP objects (governed exception)"
+        ],
+        [
+          "Level D",
+          "Highest — Core modifications, direct table updates"
+        ]
       ]
     },
     "pitfall": "Treating Level B as a failure in S/4HANA PCE. In industry solutions like IS-U, Level B classic APIs wrapped cleanly are officially endorsed until SAP releases Level A C1 successors.",
@@ -36,7 +54,11 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "3-Tier Extensibility",
-    "tags": ["3-Tier Model", "ABAP Cloud", "Wrappers"],
+    "tags": [
+      "3-Tier Model",
+      "ABAP Cloud",
+      "Wrappers"
+    ],
     "title": "The 3-Tier Extensibility Model on S/4HANA PCE",
     "summary": "When building custom logic inside S/4HANA PCE, the 3-Tier Model isolates legacy dependencies behind governed wrappers so your new code stays cloud-ready.",
     "bullets": [
@@ -57,7 +79,13 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "RAP Fundamentals",
-    "tags": ["RAP", "CDS", "BDEF", "EML", "OData V4"],
+    "tags": [
+      "RAP",
+      "CDS",
+      "BDEF",
+      "EML",
+      "OData V4"
+    ],
     "title": "ABAP RESTful Application Programming Model (RAP) in 60 Seconds",
     "summary": "RAP is SAP's strategic on-stack programming model for building upgrade-safe OData V4/V2 services, Fiori Elements apps, and Web APIs in S/4HANA PCE.",
     "bullets": [
@@ -69,9 +97,18 @@
       "leftHeader": "Classic ECC Dev",
       "rightHeader": "Modern RAP on S/4 PCE",
       "rows": [
-        ["SEGW + DPC_EXT / MPC_EXT", "CDS + BDEF + Service Binding (OData V4)"],
-        ["BAPI / Direct Table UPDATE", "EML (MODIFY ENTITIES) on RAP BO"],
-        ["SE80 SAP GUI Workbench", "ABAP Development Tools (ADT) in Eclipse"]
+        [
+          "SEGW + DPC_EXT / MPC_EXT",
+          "CDS + BDEF + Service Binding (OData V4)"
+        ],
+        [
+          "BAPI / Direct Table UPDATE",
+          "EML (MODIFY ENTITIES) on RAP BO"
+        ],
+        [
+          "SE80 SAP GUI Workbench",
+          "ABAP Development Tools (ADT) in Eclipse"
+        ]
       ]
     },
     "pitfall": "Building new OData services in legacy SEGW instead of RAP. SEGW is classic ABAP (non-Tier 1) and misses built-in draft handling, EML reuse, and OData V4 optimizations.",
@@ -87,7 +124,12 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "CAP Fundamentals",
-    "tags": ["CAP", "CDS", "Node.js", "Side-by-Side"],
+    "tags": [
+      "CAP",
+      "CDS",
+      "Node.js",
+      "Side-by-Side"
+    ],
     "title": "SAP CAP: When to Build Side-by-Side on BTP",
     "summary": "The SAP Cloud Application Programming Model (CAP) is SAP's opinionated Node.js/Java framework for decoupled side-by-side apps and extensions running on SAP BTP.",
     "bullets": [
@@ -108,7 +150,12 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "Fiori & SAPUI5",
-    "tags": ["Fiori Elements", "SAPUI5", "BAS", "Fiori Tools"],
+    "tags": [
+      "Fiori Elements",
+      "SAPUI5",
+      "BAS",
+      "Fiori Tools"
+    ],
     "title": "Fiori Elements vs. Freestyle SAPUI5 & Business Application Studio",
     "summary": "SAP Fiori Elements delivers ~80% of enterprise apps (List Report, Object Page, Analytical List) purely from CDS/OData annotations — slashing UI maintenance cost.",
     "bullets": [
@@ -129,7 +176,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "Released Objects & Contracts",
-    "tags": ["C0", "C1", "C2", "Cloudification Repository"],
+    "tags": [
+      "C0",
+      "C1",
+      "C2",
+      "Cloudification Repository"
+    ],
     "title": "SAP Release Contracts (C0, C1, C2) & Cloudification Repository",
     "summary": "Every cloud-safe SAP object carries an explicit release contract telling you whether it can be extended, called by ABAP Cloud, or exposed remotely.",
     "bullets": [
@@ -150,7 +202,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "Key User Extensibility",
-    "tags": ["Key User", "Custom Fields", "Adapt UI", "Custom Logic"],
+    "tags": [
+      "Key User",
+      "Custom Fields",
+      "Adapt UI",
+      "Custom Logic"
+    ],
     "title": "Key User Extensibility: Low-Code Clean Core Level A",
     "summary": "Key User Extensibility lets functional leads and architects extend standard Fiori apps, CDS views, forms, and APIs directly in the browser — 100% upgrade-safe (Level A).",
     "bullets": [
@@ -171,18 +228,23 @@
     "tier": "architect",
     "type": "brief",
     "topic": "SAP Build & Work Zone",
-    "tags": ["SAP Build", "Work Zone", "Process Automation", "Build Code"],
-    "title": "SAP Build Suite & Build Work Zone in a Clean Core Landscape",
-    "summary": "SAP Build unifies pro-code (Build Code / BAS + Joule), low-code apps (Build Apps), workflow automation (Build Process Automation), and the central enterprise entry point (Build Work Zone).",
-    "bullets": [
-      "SAP Build Work Zone (Standard or Advanced) acts as the unified Fiori launchpad federating apps from S/4HANA PCE, BTP CAP apps, Service Cloud v2, and SuccessFactors in one portal.",
-      "SAP Build Process Automation replaces legacy on-prem SAP Workflow / BPM for cross-system approvals (e.g., Service Cloud v2 case -> S/4HANA PCE credit approval).",
-      "SAP Build Code equips CAP/UI5 developers in BAS with Joule code generation, automated test scaffolding, and standard BTP CI/CD pipelines."
+    "tags": [
+      "SAP Build",
+      "Work Zone",
+      "Process Automation",
+      "Build Code"
     ],
-    "pitfall": "Forcing users to bookmark 5 separate cloud launchpads (S/4 PCE Fiori, Service Cloud v2, BTP apps, Ariba) instead of federating them cleanly in SAP Build Work Zone.",
+    "title": "SAP Build Suite & Build Work Zone in a Clean Core Landscape",
+    "summary": "SAP Build unifies pro-code app development (SAP Build Code + Joule), workflow automation (SAP Build Process Automation), business sites (SAP Build Work Zone), and Joule Studio — note that standalone SAP Build Apps was retired in March 2026.",
+    "bullets": [
+      "Unified SAP Build Strategy (2026): Following the March 2026 retirement of standalone SAP Build Apps, SAP consolidated application development into SAP Build (pro-code SAP Build Code with Joule, CAP, and Fiori/UI5) plus Build Process Automation and Build Work Zone.",
+      "SAP Build Process Automation replaces legacy on-prem SAP Workflow/BPM with visual Processes, Forms, Business Rules (Decisions), and OpenAPI Actions triggered by S/4HANA PCE or Service Cloud v2 events.",
+      "SAP Build Work Zone (Standard & Advanced) federates apps via the Common Data Model (CDM) and UI Integration Cards — rendering identically in desktop browsers and SAP Mobile Start."
+    ],
+    "pitfall": "Starting a net-new project on retired SAP Build Apps instead of SAP Build Code (CAP/UI5 + Joule) or SAP Build Process Automation.",
     "source": {
-      "label": "SAP-docs/btp-build-work-zone-advanced & btp-business-application-studio",
-      "url": "https://github.com/SAP-docs/btp-build-work-zone-advanced"
+      "label": "SAP Community Official Blog — SAP Build Apps Deprecation & Unified SAP Build (2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-build-apps-deprecation-and-the-path-forward/bc-p/14408183"
     },
     "mitrPrompt": "How does SAP Build Work Zone federate S/4HANA PCE Fiori tiles alongside BTP apps and Service Cloud v2?"
   },
@@ -193,13 +255,25 @@
     "type": "swipe",
     "mode": "clean-core-abcd",
     "topic": "Clean Core Classifier",
-    "tags": ["Level A", "RAP", "C1 API"],
+    "tags": [
+      "Level A",
+      "RAP",
+      "C1 API"
+    ],
     "prompt": "Build a new S/4HANA PCE custom extension in ABAP Cloud (Language Version 5) using RAP and C1-released CDS views.",
     "context": "Classify this extension under SAP's Clean Core Extensibility Levels (A–D).",
-    "options": ["Level A", "Level B", "Level C", "Level D"],
+    "options": [
+      "Level A",
+      "Level B",
+      "Level C",
+      "Level D"
+    ],
     "correctIndex": 0,
     "explanation": "Level A! ABAP Cloud + RAP + C1-released APIs are 100% cloud-compliant with the lowest possible upgrade risk.",
-    "source": { "label": "SAP Clean Core Levels A–D Guide", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "SAP Clean Core Levels A–D Guide",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "What makes an on-stack ABAP extension qualify strictly as Clean Core Level A in S/4HANA PCE?"
   },
   {
@@ -209,13 +283,25 @@
     "type": "swipe",
     "mode": "clean-core-abcd",
     "topic": "Clean Core Classifier",
-    "tags": ["Level D", "Modification", "Direct Update"],
+    "tags": [
+      "Level D",
+      "Modification",
+      "Direct Update"
+    ],
     "prompt": "Clone and modify a standard SAP function module via repair key, and run a direct SQL UPDATE on standard table VBAK.",
     "context": "Classify this extension under SAP's Clean Core Extensibility Levels (A–D).",
-    "options": ["Level A", "Level B", "Level C", "Level D"],
+    "options": [
+      "Level A",
+      "Level B",
+      "Level C",
+      "Level D"
+    ],
     "correctIndex": 3,
     "explanation": "Level D (Not Clean Core)! Standard SAP modifications and direct writes to standard tables carry maximum upgrade breakage and data-corruption risk.",
-    "source": { "label": "SAP Clean Core Levels A–D Guide", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "SAP Clean Core Levels A–D Guide",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "How do we detect and prioritize Level D modifications using ATC in S/4HANA PCE?"
   },
   {
@@ -225,13 +311,25 @@
     "type": "swipe",
     "mode": "clean-core-abcd",
     "topic": "Clean Core Classifier",
-    "tags": ["Level B", "Classic BAPI", "IS-U"],
+    "tags": [
+      "Level B",
+      "Classic BAPI",
+      "IS-U"
+    ],
     "prompt": "Call an officially released classic SAP BAPI / stable classic BAdI in S/4HANA PCE because no C1-released ABAP Cloud API exists yet for that IS-U object.",
     "context": "Classify this extension under SAP's Clean Core Extensibility Levels (A–D).",
-    "options": ["Level A", "Level B", "Level C", "Level D"],
+    "options": [
+      "Level A",
+      "Level B",
+      "Level C",
+      "Level D"
+    ],
     "correctIndex": 1,
     "explanation": "Level B (Approved Classic)! SAP officially recommends Level B classic APIs/BAdIs (ideally wrapped cleanly) when a Level A C1 API does not yet exist.",
-    "source": { "label": "ABAP Extensibility Guide (Aug 2025/2026)", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "ABAP Extensibility Guide (Aug 2025/2026)",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "Explain how Level B classic APIs work with Tier 2 wrappers for IS-U processes in S/4HANA PCE."
   },
   {
@@ -241,13 +339,24 @@
     "type": "swipe",
     "mode": "clean-core-abcd",
     "topic": "Clean Core Classifier",
-    "tags": ["Level C", "Internal Object"],
+    "tags": [
+      "Level C",
+      "Internal Object"
+    ],
     "prompt": "Consume an unreleased internal SAP function module or internal table that is not marked obsolete, documented as a governed exception pending SAP API release.",
     "context": "Classify this extension under SAP's Clean Core Extensibility Levels (A–D).",
-    "options": ["Level A", "Level B", "Level C", "Level D"],
+    "options": [
+      "Level A",
+      "Level B",
+      "Level C",
+      "Level D"
+    ],
     "correctIndex": 2,
     "explanation": "Level C (Conditional)! Calling internal unreleased SAP objects carries medium-to-high upgrade risk and must be isolated behind a wrapper and tracked for retirement.",
-    "source": { "label": "SAP Clean Core Levels A–D Guide", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "SAP Clean Core Levels A–D Guide",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "What governance rules should we enforce whenever a project requests a Clean Core Level C exception?"
   },
   {
@@ -257,13 +366,25 @@
     "type": "swipe",
     "mode": "clean-core-abcd",
     "topic": "Clean Core Classifier",
-    "tags": ["Level A", "CAP", "Side-by-Side"],
+    "tags": [
+      "Level A",
+      "CAP",
+      "Side-by-Side"
+    ],
     "prompt": "Build a decoupled vendor self-service portal in SAP CAP (Node.js) on BTP calling C2-released S/4HANA OData V4 APIs.",
     "context": "Classify this extension under SAP's Clean Core Extensibility Levels (A–D).",
-    "options": ["Level A", "Level B", "Level C", "Level D"],
+    "options": [
+      "Level A",
+      "Level B",
+      "Level C",
+      "Level D"
+    ],
     "correctIndex": 0,
     "explanation": "Level A! Side-by-side BTP extensions consuming C2-released APIs keep the S/4HANA core completely untouched and upgrade-independent.",
-    "source": { "label": "SAP BTP Developer's Guide", "url": "https://github.com/SAP-docs/btp-developer-guide" },
+    "source": {
+      "label": "SAP BTP Developer's Guide",
+      "url": "https://github.com/SAP-docs/btp-developer-guide"
+    },
     "mitrPrompt": "How do we connect a BTP CAP app securely to S/4HANA PCE OData V4 APIs using Destinations and Principal Propagation?"
   },
   {
@@ -273,13 +394,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "ABAP Tooling",
-    "tags": ["ADT", "SE80", "RAP"],
+    "tags": [
+      "ADT",
+      "SE80",
+      "RAP"
+    ],
     "prompt": "Use ABAP Development Tools (ADT) in Eclipse to create CDS View Entities, RAP Behavior Definitions, and Service Bindings.",
     "context": "Choosing developer IDE tooling for S/4HANA PCE.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "Modern ABAP Cloud, CDS View Entities, and RAP artifacts cannot even be created or edited in classic SAP GUI SE80 — ADT in Eclipse is mandatory.",
-    "source": { "label": "SAP-samples/cloud-abap-rap", "url": "https://github.com/SAP-samples/cloud-abap-rap" },
+    "source": {
+      "label": "SAP-samples/cloud-abap-rap",
+      "url": "https://github.com/SAP-samples/cloud-abap-rap"
+    },
     "mitrPrompt": "List the essential ADT setup steps and ATC plugins every ABAP developer needs for S/4HANA PCE."
   },
   {
@@ -289,13 +420,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "OData Services",
-    "tags": ["SEGW", "RAP", "OData V4"],
+    "tags": [
+      "SEGW",
+      "RAP",
+      "OData V4"
+    ],
     "prompt": "Create a brand-new net-new REST/OData integration API in S/4HANA PCE using classic SEGW Gateway Builder and DPC_EXT classes.",
     "context": "Evaluating API implementation pattern for a new custom integration.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "SEGW is classic ABAP (legacy). All net-new OData V4/V2 Web APIs in S/4HANA PCE should be built with RAP Service Definitions and Service Bindings.",
-    "source": { "label": "SAP-samples/abap-platform-rap100", "url": "https://github.com/SAP-samples/abap-platform-rap100" },
+    "source": {
+      "label": "SAP-samples/abap-platform-rap100",
+      "url": "https://github.com/SAP-samples/abap-platform-rap100"
+    },
     "mitrPrompt": "Show the minimal steps to expose a custom OData V4 Web API in S/4HANA PCE using RAP instead of SEGW."
   },
   {
@@ -305,13 +446,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "UI5 Governance",
-    "tags": ["SAPUI5", "UI5 Linter", "Fiori Elements"],
+    "tags": [
+      "SAPUI5",
+      "UI5 Linter",
+      "Fiori Elements"
+    ],
     "prompt": "Run UI5 Linter in CI/CD and start from OData V4 Fiori Elements + Flexible Programming Model before writing custom Freestyle UI5 views.",
     "context": "Setting UI development standards for custom S/4HANA apps.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "Fiori Elements minimizes custom UI code, and UI5 Linter automatically catches deprecated SAPUI5 APIs before upgrades break your apps.",
-    "source": { "label": "SAP-docs/sapui5", "url": "https://github.com/SAP-docs/sapui5" },
+    "source": {
+      "label": "SAP-docs/sapui5",
+      "url": "https://github.com/SAP-docs/sapui5"
+    },
     "mitrPrompt": "How does UI5 Linter help keep custom Fiori apps upgrade-safe across SAPUI5 2.x transitions?"
   },
   {
@@ -320,19 +471,39 @@
     "tier": "foundations",
     "type": "matcher",
     "topic": "Legacy Dev Detox",
-    "tags": ["RAP", "ADT", "BAS", "Key User"],
+    "tags": [
+      "RAP",
+      "ADT",
+      "BAS",
+      "Key User"
+    ],
     "title": "Legacy Detox: Classic ABAP -> Modern SAP Cloud Dev",
     "instruction": "Match each classic ECC development habit to its modern S/4HANA PCE / BTP successor.",
     "leftLabel": "Legacy Habit",
     "rightLabel": "Cloud-Ready Successor",
     "pairs": [
-      { "left": "SE80 ABAP Workbench", "right": "ADT (ABAP Dev Tools in Eclipse)" },
-      { "left": "SEGW OData Gateway Project", "right": "RAP Service Definition + Binding" },
-      { "left": "SAP Web IDE (Neo)", "right": "SAP Business Application Studio (BAS)" },
-      { "left": "CMOD / SMOD User Exits", "right": "Key User Cloud BAdIs / Released BAdIs" }
+      {
+        "left": "SE80 ABAP Workbench",
+        "right": "ADT (ABAP Dev Tools in Eclipse)"
+      },
+      {
+        "left": "SEGW OData Gateway Project",
+        "right": "RAP Service Definition + Binding"
+      },
+      {
+        "left": "SAP Web IDE (Neo)",
+        "right": "SAP Business Application Studio (BAS)"
+      },
+      {
+        "left": "CMOD / SMOD User Exits",
+        "right": "Key User Cloud BAdIs / Released BAdIs"
+      }
     ],
     "explanation": "Rewiring these four developer defaults immediately puts every new project on the Clean Core Level A/B track.",
-    "source": { "label": "SAP BTP Developer's Guide", "url": "https://github.com/SAP-docs/btp-developer-guide" },
+    "source": {
+      "label": "SAP BTP Developer's Guide",
+      "url": "https://github.com/SAP-docs/btp-developer-guide"
+    },
     "mitrPrompt": "Create an onboarding checklist for classic ECC ABAP developers transitioning to ADT, ABAP Cloud, and RAP."
   },
   {
@@ -341,19 +512,39 @@
     "tier": "architect",
     "type": "matcher",
     "topic": "RAP Architecture Pieces",
-    "tags": ["CDS", "BDEF", "EML", "Service Binding"],
+    "tags": [
+      "CDS",
+      "BDEF",
+      "EML",
+      "Service Binding"
+    ],
     "title": "Anatomy of a RAP Service",
     "instruction": "Match each RAP building block to its exact architectural role.",
     "leftLabel": "RAP Artifact",
     "rightLabel": "Role",
     "pairs": [
-      { "left": "CDS View Entity", "right": "Defines data model, associations & UI annotations" },
-      { "left": "Behavior Definition (BDEF)", "right": "Declares CRUD, Draft, Actions & Validations" },
-      { "left": "EML (MODIFY ENTITIES)", "right": "Transactional ABAP syntax to invoke a RAP BO" },
-      { "left": "Service Binding", "right": "Publishes the service as OData V4 UI or Web API" }
+      {
+        "left": "CDS View Entity",
+        "right": "Defines data model, associations & UI annotations"
+      },
+      {
+        "left": "Behavior Definition (BDEF)",
+        "right": "Declares CRUD, Draft, Actions & Validations"
+      },
+      {
+        "left": "EML (MODIFY ENTITIES)",
+        "right": "Transactional ABAP syntax to invoke a RAP BO"
+      },
+      {
+        "left": "Service Binding",
+        "right": "Publishes the service as OData V4 UI or Web API"
+      }
     ],
     "explanation": "RAP cleanly separates data modeling (CDS), transactional behavior (BDEF/EML), and protocol exposure (Service Binding).",
-    "source": { "label": "SAP-samples/abap-platform-rap100", "url": "https://github.com/SAP-samples/abap-platform-rap100" },
+    "source": {
+      "label": "SAP-samples/abap-platform-rap100",
+      "url": "https://github.com/SAP-samples/abap-platform-rap100"
+    },
     "mitrPrompt": "Explain the full RAP lifecycle from CDS View Entity to OData V4 Service Binding with a short code skeleton."
   },
   {
@@ -362,19 +553,39 @@
     "tier": "architect",
     "type": "matcher",
     "topic": "Release Contracts",
-    "tags": ["C0", "C1", "C2", "Clean Core"],
+    "tags": [
+      "C0",
+      "C1",
+      "C2",
+      "Clean Core"
+    ],
     "title": "SAP Cloud Release Contracts & Tiers",
     "instruction": "Match each SAP release contract or extensibility tier to its exact meaning.",
     "leftLabel": "Contract / Tier",
     "rightLabel": "Definition",
     "pairs": [
-      { "left": "C0 Contract", "right": "SAP object explicitly open for safe extensions" },
-      { "left": "C1 Contract", "right": "Released for internal ABAP Cloud consumption" },
-      { "left": "C2 Contract", "right": "Released remote API safe for external systems" },
-      { "left": "Tier 2 Wrapper", "right": "Thin classic wrapper exposing missing API to Tier 1" }
+      {
+        "left": "C0 Contract",
+        "right": "SAP object explicitly open for safe extensions"
+      },
+      {
+        "left": "C1 Contract",
+        "right": "Released for internal ABAP Cloud consumption"
+      },
+      {
+        "left": "C2 Contract",
+        "right": "Released remote API safe for external systems"
+      },
+      {
+        "left": "Tier 2 Wrapper",
+        "right": "Thin classic wrapper exposing missing API to Tier 1"
+      }
     ],
     "explanation": "C0/C1/C2 release contracts are the technical foundation that lets SAP guarantee zero-breakage upgrades.",
-    "source": { "label": "SAP Clean Core Extensibility Guide", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "SAP Clean Core Extensibility Guide",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "How do we verify C0, C1, and C2 release contracts in S/4HANA PCE before writing a custom extension?"
   },
   {
@@ -383,18 +594,34 @@
     "tier": "foundations",
     "type": "dilemma",
     "topic": "On-Stack vs Side-by-Side",
-    "tags": ["RAP", "CAP", "Business Logic"],
+    "tags": [
+      "RAP",
+      "CAP",
+      "Business Logic"
+    ],
     "title": "Where Should Custom S/4HANA Business Logic Live?",
     "scenario": "You need a custom validation and enrichment routine that reads 6 tightly coupled IS-U billing/contract tables in S/4HANA PCE on every invoice posting. Should this logic live on-stack in S/4HANA PCE or inside external middleware / BTP?",
     "options": [
-      { "label": "Keep tightly coupled transactional logic on-stack in S/4HANA PCE (RAP / ABAP Cloud)", "detail": "Eliminates chatty remote round-trips, preserves DB transaction atomicity, and exposes a clean API outward." },
-      { "label": "Move the 6-table validation logic into an external ESB (e.g., webMethods)", "detail": "Have the ESB query 6 SAP tables remotely before allowing postings." },
-      { "label": "Replicate all 6 IS-U tables into a side-by-side BTP database", "detail": "Maintain dual persistence just to keep S/4HANA empty." }
+      {
+        "label": "Keep tightly coupled transactional logic on-stack in S/4HANA PCE (RAP / ABAP Cloud)",
+        "detail": "Eliminates chatty remote round-trips, preserves DB transaction atomicity, and exposes a clean API outward."
+      },
+      {
+        "label": "Move the 6-table validation logic into an external ESB (e.g., webMethods)",
+        "detail": "Have the ESB query 6 SAP tables remotely before allowing postings."
+      },
+      {
+        "label": "Replicate all 6 IS-U tables into a side-by-side BTP database",
+        "detail": "Maintain dual persistence just to keep S/4HANA empty."
+      }
     ],
     "correctIndex": 0,
     "rationale": "SAP's Clean Core architecture recommends on-stack ABAP Cloud / RAP for tightly coupled, data-intensive transactional logic — keeping middleware focused on orchestration/routing, not ERP business rules.",
     "whyOthersFail": "Embedding ERP domain logic inside an ESB creates brittle latency and transactional inconsistency; replicating 6 core billing tables to BTP adds huge sync cost with zero benefit.",
-    "source": { "label": "SAP Architecture Center & Clean Core Guide", "url": "https://architecture.learning.sap.com/" },
+    "source": {
+      "label": "SAP Architecture Center & Clean Core Guide",
+      "url": "https://architecture.learning.sap.com/"
+    },
     "mitrPrompt": "Validate our architectural rule to keep custom ERP business logic inside S/4HANA PCE while external middleware handles custom integration routing."
   },
   {
@@ -403,18 +630,34 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "Missing C1 API",
-    "tags": ["Tier 2 Wrapper", "Level B", "IS-U"],
+    "tags": [
+      "Tier 2 Wrapper",
+      "Level B",
+      "IS-U"
+    ],
     "title": "No C1-Released API Exists for an IS-U Object",
     "scenario": "A developer building a new Tier 1 ABAP Cloud RAP service in S/4HANA PCE needs to update a Utilities IS-U object, but the Cloudification Repository confirms no C1-released API exists yet — only an officially released classic BAPI.",
     "options": [
-      { "label": "Abandon ABAP Cloud and build the entire app in classic Level D ABAP", "detail": "Drop Clean Core standards for the whole project." },
-      { "label": "Create a thin Tier 2 (Level B) wrapper around the classic BAPI, release it C1 locally, and consume it from Tier 1", "detail": "Isolates the classic dependency in one governed class while 95% of the app stays pure Level A ABAP Cloud." },
-      { "label": "Run a direct SQL UPDATE on the underlying IS-U table", "detail": "Skip the BAPI completely for speed." }
+      {
+        "label": "Abandon ABAP Cloud and build the entire app in classic Level D ABAP",
+        "detail": "Drop Clean Core standards for the whole project."
+      },
+      {
+        "label": "Create a thin Tier 2 (Level B) wrapper around the classic BAPI, release it C1 locally, and consume it from Tier 1",
+        "detail": "Isolates the classic dependency in one governed class while 95% of the app stays pure Level A ABAP Cloud."
+      },
+      {
+        "label": "Run a direct SQL UPDATE on the underlying IS-U table",
+        "detail": "Skip the BAPI completely for speed."
+      }
     ],
     "correctIndex": 1,
     "rationale": "This is the exact purpose of Tier 2 Cloud API Enablement (Clean Core Level B): isolate the classic BAPI in a thin, documented wrapper so the rest of your RAP app stays pure ABAP Cloud and can easily switch when SAP releases a C1 successor.",
     "whyOthersFail": "Abandoning ABAP Cloud spreads legacy debt everywhere; direct SQL updates on standard SAP tables are Level D and risk corrupting IS-U consistency.",
-    "source": { "label": "ABAP Extensibility Guide (Clean Core Levels A–D)", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "ABAP Extensibility Guide (Clean Core Levels A–D)",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "Walk through the exact ADT steps to build a Tier 2 Level B wrapper class with a custom C1 release contract in S/4HANA PCE."
   },
   {
@@ -423,18 +666,34 @@
     "tier": "foundations",
     "type": "dilemma",
     "topic": "UI Choice",
-    "tags": ["Key User", "Fiori Elements", "Freestyle UI5"],
+    "tags": [
+      "Key User",
+      "Fiori Elements",
+      "Freestyle UI5"
+    ],
     "title": "Business Requests 3 Custom Fields on Sales/Service Screen",
     "scenario": "Operations asks to add 3 regulatory tracking fields to a standard S/4HANA Fiori app and include them in the OData API and PDF output form.",
     "options": [
-      { "label": "Use Key User Extensibility (Custom Fields & Adapt UI)", "detail": "Adds the 3 fields once and automatically extends UI, OData API, and form templates at Level A." },
-      { "label": "Clone the standard SAP Fiori app into a custom Z-Freestyle SAPUI5 app", "detail": "Copy thousands of lines of SAP UI5 code into BAS." },
-      { "label": "Modify the standard SAP DDIC table via append + classic screen exit", "detail": "Use classic SE11 + CMOD." }
+      {
+        "label": "Use Key User Extensibility (Custom Fields & Adapt UI)",
+        "detail": "Adds the 3 fields once and automatically extends UI, OData API, and form templates at Level A."
+      },
+      {
+        "label": "Clone the standard SAP Fiori app into a custom Z-Freestyle SAPUI5 app",
+        "detail": "Copy thousands of lines of SAP UI5 code into BAS."
+      },
+      {
+        "label": "Modify the standard SAP DDIC table via append + classic screen exit",
+        "detail": "Use classic SE11 + CMOD."
+      }
     ],
     "correctIndex": 0,
     "rationale": "Key User Custom Fields is Level A Clean Core and propagates fields cleanly across DB, UI, OData API, and forms without writing or maintaining cloned UI code.",
     "whyOthersFail": "Cloning standard Fiori apps breaks automatic SAP UI updates and doubles maintenance; classic SE11/CMOD exits are legacy debt.",
-    "source": { "label": "SAP Clean Core Extensibility Guide", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "SAP Clean Core Extensibility Guide",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "Explain how Key User Custom Fields propagate to OData APIs and Adobe Forms in S/4HANA PCE."
   },
   {
@@ -443,18 +702,34 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "Side-by-Side Portal",
-    "tags": ["CAP", "BTP", "Clean Core"],
+    "tags": [
+      "CAP",
+      "BTP",
+      "Clean Core"
+    ],
     "title": "Building an External Contractor Self-Service Portal",
     "scenario": "Your utility wants 500 external field contractors to upload inspection photos, track work orders from S/4HANA PCE, and view Service Cloud v2 tickets — without giving them direct S/4HANA GUI/Fiori named-user access.",
     "options": [
-      { "label": "Build a side-by-side CAP + Fiori Elements/UI5 app on SAP BTP (consuming C2 APIs from S/4 PCE & Service Cloud v2)", "detail": "Keeps external users off the ERP core, scales independently, and uses IAS for external B2B identity." },
-      { "label": "Expose S/4HANA PCE directly on the public internet and create 500 SU01 users", "detail": "Save BTP effort by putting contractors directly inside ERP." },
-      { "label": "Build an ABAP Web Dynpro screen inside S/4HANA PCE", "detail": "Use classic Web Dynpro for external users." }
+      {
+        "label": "Build a side-by-side CAP + Fiori Elements/UI5 app on SAP BTP (consuming C2 APIs from S/4 PCE & Service Cloud v2)",
+        "detail": "Keeps external users off the ERP core, scales independently, and uses IAS for external B2B identity."
+      },
+      {
+        "label": "Expose S/4HANA PCE directly on the public internet and create 500 SU01 users",
+        "detail": "Save BTP effort by putting contractors directly inside ERP."
+      },
+      {
+        "label": "Build an ABAP Web Dynpro screen inside S/4HANA PCE",
+        "detail": "Use classic Web Dynpro for external users."
+      }
     ],
     "correctIndex": 0,
     "rationale": "Multi-system external-facing portals are the textbook Side-by-Side BTP (CAP) use case — decoupling security, scaling, and UX from your core ERP while federating S/4HANA PCE and Service Cloud v2 cleanly via APIs.",
     "whyOthersFail": "Exposing S/4HANA PCE directly to 500 external contractors creates licensing and security risks; Web Dynpro is legacy.",
-    "source": { "label": "SAP Architecture Center & BTP Developer's Guide", "url": "https://github.com/SAP-docs/btp-developer-guide" },
+    "source": {
+      "label": "SAP Architecture Center & BTP Developer's Guide",
+      "url": "https://github.com/SAP-docs/btp-developer-guide"
+    },
     "mitrPrompt": "Design a Clean Core side-by-side BTP CAP architecture for an external contractor portal integrating with S/4HANA PCE and Service Cloud v2."
   },
   {
@@ -463,12 +738,19 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "Clean Core Levels",
-    "tags": ["Level A", "Level B", "Clean Core"],
+    "tags": [
+      "Level A",
+      "Level B",
+      "Clean Core"
+    ],
     "codeBadge": "Levels A–D",
     "front": "In SAP's Clean Core Extensibility Levels (A–D), what is the key difference between Level A and Level B?",
     "hint": "ABAP Cloud vs. approved classic APIs.",
     "back": "Level A uses strictly ABAP Cloud (C1 APIs), Key User tools, or Side-by-Side BTP. Level B uses officially approved classic SAP APIs and stable BAdIs when a Level A API is not yet available.",
-    "source": { "label": "SAP Clean Core Levels A–D (2025/2026)", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "SAP Clean Core Levels A–D (2025/2026)",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "Give concrete examples of Level A, B, C, and D extensions in an S/4HANA PCE environment."
   },
   {
@@ -477,12 +759,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "ABAP Cloud",
-    "tags": ["ABAP Cloud", "Language Version 5"],
+    "tags": [
+      "ABAP Cloud",
+      "Language Version 5"
+    ],
     "codeBadge": "ABAP Lang v5",
     "front": "What does setting 'ABAP for Cloud Development' (Language Version 5) on a package enforce at compile time?",
     "hint": "The compiler itself acts as your Clean Core guardrail.",
     "back": "The compiler strictly blocks calls to unreleased SAP objects, classic Dynpro/GUI statements, and direct reads of non-released SAP tables — allowing only C1-released APIs and cloud-safe ABAP syntax.",
-    "source": { "label": "SAP-samples/cloud-abap-rap", "url": "https://github.com/SAP-samples/cloud-abap-rap" },
+    "source": {
+      "label": "SAP-samples/cloud-abap-rap",
+      "url": "https://github.com/SAP-samples/cloud-abap-rap"
+    },
     "mitrPrompt": "How do we set up dedicated ABAP Cloud (Language Version 5) software components/packages alongside classic packages in S/4HANA PCE?"
   },
   {
@@ -491,12 +779,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "RAP EML",
-    "tags": ["RAP", "EML"],
+    "tags": [
+      "RAP",
+      "EML"
+    ],
     "codeBadge": "EML",
     "front": "What is EML in SAP RAP, and what classic ABAP pattern does it replace?",
     "hint": "READ ENTITIES / MODIFY ENTITIES.",
     "back": "Entity Manipulation Language — type-safe ABAP syntax (READ ENTITIES / MODIFY ENTITIES) for calling RAP Business Objects transactionally, replacing classic BAPI calls and direct table updates.",
-    "source": { "label": "SAP-samples/abap-platform-rap100", "url": "https://github.com/SAP-samples/abap-platform-rap100" },
+    "source": {
+      "label": "SAP-samples/abap-platform-rap100",
+      "url": "https://github.com/SAP-samples/abap-platform-rap100"
+    },
     "mitrPrompt": "Show a short ABAP Cloud EML example calling a released S/4HANA RAP Business Object like I_SalesOrderTP."
   },
   {
@@ -505,12 +799,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "CAP CDS",
-    "tags": ["CAP", "CDS"],
+    "tags": [
+      "CAP",
+      "CDS"
+    ],
     "codeBadge": "@sap/cds",
     "front": "What are the two supported runtime languages for SAP Cloud Application Programming Model (CAP)?",
     "hint": "One is JavaScript/TypeScript, the other is enterprise JVM.",
     "back": "Node.js (JavaScript/TypeScript) and Java — both driven from the same declarative CDS (.cds) domain and service models.",
-    "source": { "label": "SAP BTP Developer's Guide", "url": "https://github.com/SAP-docs/btp-developer-guide" },
+    "source": {
+      "label": "SAP BTP Developer's Guide",
+      "url": "https://github.com/SAP-docs/btp-developer-guide"
+    },
     "mitrPrompt": "Compare CAP Node.js vs. CAP Java for side-by-side BTP extensions."
   },
   {
@@ -519,12 +819,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Release Contracts",
-    "tags": ["C1", "C2", "API"],
+    "tags": [
+      "C1",
+      "C2",
+      "API"
+    ],
     "codeBadge": "C1 vs C2",
     "front": "When building an external integration (CPI or webMethods) into S/4HANA PCE, which release contract matters most: C1 or C2?",
     "hint": "Internal ABAP vs. remote protocol stability.",
     "back": "C2 (Use Remotely) — C2 guarantees remote API stability (OData, SOAP, Business Events) across upgrades, whereas C1 is for system-internal ABAP Cloud consumption.",
-    "source": { "label": "SAP Clean Core Extensibility Guide", "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556" },
+    "source": {
+      "label": "SAP Clean Core Extensibility Guide",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
     "mitrPrompt": "How do we find C2-released APIs and Business Events for S/4HANA PCE on SAP Business Accelerator Hub?"
   },
   {
@@ -533,12 +840,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Managed vs Unmanaged RAP",
-    "tags": ["RAP", "Managed", "Unmanaged"],
+    "tags": [
+      "RAP",
+      "Managed",
+      "Unmanaged"
+    ],
     "codeBadge": "RAP Modes",
     "front": "When do you choose Unmanaged RAP over Managed RAP in S/4HANA PCE?",
     "hint": "Greenfield custom tables vs. wrapping legacy BAPIs.",
     "back": "Use Managed RAP for new custom tables (RAP handles CRUD/draft automatically). Use Unmanaged RAP when wrapping existing legacy business logic or classic BAPIs that own the save sequence.",
-    "source": { "label": "SAP-samples/abap-platform-rap-workshops", "url": "https://github.com/SAP-samples/abap-platform-rap-workshops" },
+    "source": {
+      "label": "SAP-samples/abap-platform-rap-workshops",
+      "url": "https://github.com/SAP-samples/abap-platform-rap-workshops"
+    },
     "mitrPrompt": "Compare Managed, Unmanaged, and Managed-with-Unmanaged-Save RAP scenarios for S/4HANA PCE."
   },
   {
@@ -547,12 +861,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Fiori Authorization",
-    "tags": ["DCL", "CDS", "Access Control"],
+    "tags": [
+      "DCL",
+      "CDS",
+      "Access Control"
+    ],
     "codeBadge": "CDS DCL",
     "front": "How are row-level authorizations enforced inside CDS View Entities and RAP services?",
     "hint": "Not manual AUTHORITY-CHECK loops in ABAP!",
     "back": "Via Data Control Language (DCL) Access Controls attached directly to CDS View Entities — pushing authorization predicates straight down to HANA SQL automatically.",
-    "source": { "label": "SAP-samples/cloud-abap-rap", "url": "https://github.com/SAP-samples/cloud-abap-rap" },
+    "source": {
+      "label": "SAP-samples/cloud-abap-rap",
+      "url": "https://github.com/SAP-samples/cloud-abap-rap"
+    },
     "mitrPrompt": "Show an example of a CDS DCL Access Control integrating with PFCG authorization objects in S/4HANA PCE."
   },
   {
@@ -561,12 +882,560 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "ATC Clean Core Check",
-    "tags": ["ATC", "ABAP_CLOUD_DEVELOPMENT_DEFAULT"],
+    "tags": [
+      "ATC",
+      "ABAP_CLOUD_DEVELOPMENT_DEFAULT"
+    ],
     "codeBadge": "ATC Clean Core",
     "front": "Which ATC check variant validates whether custom code complies with ABAP Cloud / Clean Core rules?",
     "hint": "Runs right inside ADT and CI/CD quality gates.",
     "back": "ABAP_CLOUD_DEVELOPMENT_DEFAULT (alongside the Clean Core / Cloud Readiness ATC variants) — flags unreleased SAP API usage, Level C/D patterns, and upgrade risks automatically.",
-    "source": { "label": "Custom Code Migration & Clean Core Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "Custom Code Migration & Clean Core Guide",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE"
+    },
     "mitrPrompt": "How do we configure ATC quality gates in DEV/QAS to enforce Clean Core Levels A and B automatically?"
+  },
+  {
+    "id": "w2-b09",
+    "worldId": "w2",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "RAP Data Modeling",
+    "tags": [
+      "RAP",
+      "CDS View Entity",
+      "Composition",
+      "Projection"
+    ],
+    "title": "RAP Layering: Interface Views, Compositions & Projection Views",
+    "summary": "Every clean RAP application separates reusable domain data models from UI/API-specific projections using three crisp CDS layers.",
+    "bullets": [
+      "CDS View Entities (define view entity) replace legacy DDIC-based CDS Views (define view with @AbapCatalog.sqlViewName) — faster activation, stricter syntax checks, and zero redundant SE11 SQL views.",
+      "Root & Child Compositions (define root view entity ... composition [0..*] of ...) model parent-child business objects (e.g., Service Order Header -> Items) with automatic lifecycle lock & draft propagation.",
+      "Projection Views (define root view entity ... provider contract transactional_query as projection on ...) expose only the exact fields, value helps, and UI annotations needed for a specific OData V4 service."
+    ],
+    "comparison": {
+      "leftHeader": "Legacy DDIC CDS View",
+      "rightHeader": "Modern CDS View Entity",
+      "rows": [
+        [
+          "Creates extra DDIC SQL view in SE11",
+          "Direct HANA DB view, zero DDIC overhead"
+        ],
+        [
+          "Loose client/type checks",
+          "Strict ABAP Cloud checks & better HANA pushdown"
+        ],
+        [
+          "Hard to evolve independently per app",
+          "Clean Interface -> Projection separation"
+        ]
+      ]
+    },
+    "pitfall": "Putting UI annotations or app-specific field filtering directly onto your base Interface CDS View instead of keeping them cleanly inside the Projection View + Metadata Extension (MDE).",
+    "source": {
+      "label": "SAP-samples/abap-platform-rap100 & ABAP Cloud Docs",
+      "url": "https://github.com/SAP-samples/abap-platform-rap100"
+    },
+    "mitrPrompt": "Show the 3-layer RAP CDS structure (Interface View, Projection View, Metadata Extension) with a clean Root-Child composition example."
+  },
+  {
+    "id": "w2-b10",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "RAP Behavior & Lifecycle",
+    "tags": [
+      "RAP",
+      "BDEF",
+      "Determinations",
+      "Validations",
+      "Draft"
+    ],
+    "title": "Inside a RAP Behavior Definition: Determinations, Validations & Draft",
+    "summary": "The RAP Behavior Definition (BDEF) orchestrates the entire transactional lifecycle declaratively — eliminating manual ENQUEUE/DEQUEUE locks and spaghetti SAVE logic.",
+    "bullets": [
+      "strict ( 2 ): Mandatory in modern ABAP Cloud BDEFs; enforces explicit draft actions (Edit, Activate, Discard, Resume, Prepare), clean EML authorization checks, and upgrade-safe syntax.",
+      "Determinations vs. Validations: Determinations automatically compute or default fields (on modify or on save); Validations check business rules (always on save) and block commit cleanly via FAILED + REPORTED.",
+      "Draft Scope & Early/Late Numbering: Managed Draft persists work-in-progress edits safely in draft tables across sessions; Early Numbering assigns keys immediately (great for UUIDs), while Late Numbering assigns gap-free document numbers only at final save."
+    ],
+    "pitfall": "Trying to run a Validation on modify (not supported for transactional integrity) or modifying database tables inside a Validation instead of returning clean messages in REPORTED.",
+    "source": {
+      "label": "SAP BTP ABAP Environment & RAP Docs (2025–2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-abap-environment-release-2511/ba-p/14257787"
+    },
+    "mitrPrompt": "Explain the exact RAP Save Sequence (Finalize -> CheckBeforeSave -> AdjustNumbers -> Save) and when to use Early vs. Late Numbering."
+  },
+  {
+    "id": "w2-b11",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "RAP Events & Side Effects",
+    "tags": [
+      "RAP",
+      "Business Events",
+      "Side Effects",
+      "CL_ABAP_BEHAVIOR_EVENT_HANDLER"
+    ],
+    "title": "Reactive RAP: Side Effects & Native RAP Business Events",
+    "summary": "Modern RAP apps deliver instant reactive UIs via Side Effects and publish decoupled CloudEvents natively straight from the RAP save phase.",
+    "bullets": [
+      "Field-Level & Global Side Effects: Declared directly in the BDEF (side effects { field Quantity affects field TotalPrice; }), instructing Fiori Elements OData V4 UIs to recalculate and reload dependent fields immediately without page refresh.",
+      "RAP Business Events: Declared with 'event StatusChanged parameter Z_D_EventPayload;' in the BDEF and raised in save_modified via RAISE ENTITY EVENT — automatically emitted to SAP Event Mesh via Enterprise Event Enablement.",
+      "Local Event Consumption: Other ABAP Cloud modules inside S/4HANA PCE can react asynchronously by inheriting from CL_ABAP_BEHAVIOR_EVENT_HANDLER — decoupling modules cleanly!"
+    ],
+    "pitfall": "Triggering synchronous HTTP calls inside a RAP save_modified handler instead of raising a RAP Business Event (if the external system is slow or down, synchronous calls inside save break your LUW commit!).",
+    "source": {
+      "label": "SAP Official Blog — Working with RAP BO Events End-to-End & Release 2511",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/working-with-rap-bo-events-end-to-end-event-driven-architecture-event/ba-p/14018775"
+    },
+    "mitrPrompt": "Show an end-to-end RAP Business Event declaration, RAISE ENTITY EVENT in save_modified, and local CL_ABAP_BEHAVIOR_EVENT_HANDLER example."
+  },
+  {
+    "id": "w2-b12",
+    "worldId": "w2",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "SAP Build Code & Lobby",
+    "tags": [
+      "SAP Build",
+      "Build Code",
+      "Storyboard",
+      "Joule for Developers"
+    ],
+    "title": "SAP Build Code: Turnkey Pro-Code Studio Powered by Joule",
+    "summary": "SAP Build Code packages Business Application Studio (BAS), CAP/UI5 productivity tools, Storyboard visual modeling, and Joule AI code generation into one unified cloud developer workspace.",
+    "bullets": [
+      "SAP Build Lobby: Single governance entry point managing all SAP Build Code apps, Build Process Automation workflows, Work Zone sites, and Joule Studio projects with shared environments and lifecycle.",
+      "Storyboard & Service Center: Visually inspect CAP entities, external S/4HANA OData services from Business Accelerator Hub, and Fiori UI pages while editing real full-fidelity TypeScript/CDS code underneath.",
+      "Joule Code Generation & HANA Migration Assistant: Generates CAP data models, service handlers, sample data, and unit tests from natural language — and converts legacy HANA XSJS/XSODATA into clean CAP services."
+    ],
+    "pitfall": "Treating SAP Build Code as a toy low-code tool — underneath Storyboard it is 100% standard Git-backed CAP/Node.js/Java/SAPUI5 pro-code ready for enterprise CI/CD and cTMS.",
+    "source": {
+      "label": "SAP Official Blog — Product Updates for SAP Build Code",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/product-updates-for-sap-build-code-june-2025-edition/ba-p/14135599"
+    },
+    "mitrPrompt": "Explain how SAP Build Lobby, SAP Build Code (BAS + Joule), and cTMS work together for enterprise CAP/Fiori delivery."
+  },
+  {
+    "id": "w2-b13",
+    "worldId": "w2",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "SAP Build Process Automation",
+    "tags": [
+      "Build Process Automation",
+      "Decisions",
+      "Actions",
+      "Visibility"
+    ],
+    "title": "SAP Build Process Automation: Workflows, Decisions & OpenAPI Actions",
+    "summary": "SAP Build Process Automation (SBPA) replaces classic on-prem SAP Business Workflow and RPA with a unified cloud orchestration engine across S/4HANA PCE, Service Cloud v2, and third-party apps.",
+    "bullets": [
+      "Core Building Blocks: Processes (visual multi-step approvals), Forms (browser approval tasks in SAP Task Center), Decisions (BRF+-style business rule tables), and Automations (unattended/attended bots).",
+      "Actions Projects: Import OpenAPI/OData specs from S/4HANA PCE or Service Cloud v2 once as reusable Actions — letting workflow builders call ERP APIs safely via BTP Destinations with zero hardcoded auth.",
+      "Process Visibility & Triggers: Trigger workflows automatically from S/4HANA Business Events or Service Cloud v2 Autoflow, and track end-to-end SLA bottlenecks in real-time Visibility Dashboards."
+    ],
+    "pitfall": "Building RPA UI-scraping bots to click through SAP GUI screens when an official S/4HANA OData/REST API Action already exists (APIs are 100x faster and never break on UI updates!).",
+    "source": {
+      "label": "SAP Build Process Automation & Task Center Docs",
+      "url": "https://github.com/SAP-docs/btp-task-center"
+    },
+    "mitrPrompt": "Design a Clean Core approval workflow using S/4HANA PCE Events -> SAP Build Process Automation -> SAP Task Center -> OData Action callback."
+  },
+  {
+    "id": "w2-b14",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Work Zone CDM & Cards",
+    "tags": [
+      "Build Work Zone",
+      "CDM",
+      "UI Integration Cards",
+      "Mobile Start"
+    ],
+    "title": "SAP Build Work Zone: Common Data Model & UI Integration Cards",
+    "summary": "SAP Build Work Zone unifies S/4HANA PCE Fiori apps, BTP CAP apps, and third-party micro-experiences through the Common Data Model (CDM) and declarative UI Integration Cards.",
+    "bullets": [
+      "Content Federation: Exposes S/4HANA PCE Fiori catalogs/spaces into Work Zone automatically via Content Channels — users see one single enterprise shell bar (updated UXC Shell Bar in 2026) with SSO.",
+      "Common Data Model (cdm.json): Declarative JSON descriptor defining apps, tiles, roles, and Spaces & Pages across Standard and Advanced editions.",
+      "UI Integration Cards: Lightweight declarative JSON/UI5 micro-widgets (lists, KPIs, timelines) that render natively in Work Zone browsers AND as native mobile widgets inside SAP Mobile Start."
+    ],
+    "pitfall": "Building heavy standalone dashboard apps for simple 5-row operational summaries (like open high-priority cases) that a declarative UI Integration Card delivers natively in Work Zone and SAP Mobile Start.",
+    "source": {
+      "label": "SAP Official Blog — Pro-Code Extensions for Work Zone & Mobile Start (2025–2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/building-pro-code-extensions-for-sap-mobile-start-leveraging-mobile-native/ba-p/14272832"
+    },
+    "mitrPrompt": "Compare SAP Build Work Zone Standard vs. Advanced Edition and explain Content Federation from S/4HANA PCE."
+  },
+  {
+    "id": "w2-s09",
+    "worldId": "w2",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "SAP Build Strategy",
+    "tags": [
+      "SAP Build",
+      "Build Code",
+      "Build Apps"
+    ],
+    "prompt": "Start a brand-new enterprise BTP extension on standalone SAP Build Apps instead of unified SAP Build (Build Code / CAP / Process Automation).",
+    "context": "Choosing a BTP development platform in 2026.",
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
+    "correctIndex": 0,
+    "explanation": "SAP officially retired standalone SAP Build Apps in March 2026. All new BTP app extensions should use unified SAP Build (Build Code with CAP/UI5 + Joule, Build Process Automation, and Work Zone).",
+    "source": {
+      "label": "SAP Official Blog — SAP Build Apps Deprecation (Mar 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-build-apps-deprecation-and-the-path-forward/bc-p/14408183"
+    },
+    "mitrPrompt": "Summarize SAP's 2026 unified SAP Build portfolio after the retirement of SAP Build Apps."
+  },
+  {
+    "id": "w2-s10",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "RAP Transaction Safety",
+    "tags": [
+      "RAP",
+      "save_modified",
+      "Business Events"
+    ],
+    "prompt": "Make a synchronous outbound HTTP REST call to a third-party server directly inside a RAP save_modified method.",
+    "context": "Notifying an external system when a RAP Business Object saves.",
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
+    "correctIndex": 0,
+    "explanation": "Synchronous remote calls inside RAP save_modified violate LUW atomicity and hang DB locks if the remote server slows down. Raise a native RAP Business Event (RAISE ENTITY EVENT) instead!",
+    "source": {
+      "label": "SAP Official Blog — Working with RAP BO Events End-to-End",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/working-with-rap-bo-events-end-to-end-event-driven-architecture-event/ba-p/14018775"
+    },
+    "mitrPrompt": "Why does SAP forbid remote HTTP calls inside the RAP save sequence, and how do RAP Business Events solve it?"
+  },
+  {
+    "id": "w2-s11",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Process Automation",
+    "tags": [
+      "Build Process Automation",
+      "API Actions",
+      "RPA"
+    ],
+    "prompt": "Use SAP Build Process Automation Actions backed by C2-released S/4HANA OData/REST APIs rather than fragile screen-scraping RPA bots wherever an API exists.",
+    "context": "Automating cross-system ERP updates.",
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
+    "correctIndex": 1,
+    "explanation": "API-first Actions in SAP Build Process Automation are deterministic, fast, secure via BTP Destinations, and immune to UI layout changes; reserve UI RPA strictly for legacy third-party systems with zero APIs.",
+    "source": {
+      "label": "SAP BTP Guidance Framework & SAP Build Docs",
+      "url": "https://github.com/SAP-docs/btp-developer-guide"
+    },
+    "mitrPrompt": "How do you create reusable OpenAPI/OData Actions projects in SAP Build Process Automation calling S/4HANA PCE?"
+  },
+  {
+    "id": "w2-s12",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "clean-core-abcd",
+    "topic": "Clean Core Classifier",
+    "tags": [
+      "RAP",
+      "strict(2)",
+      "CDS View Entity"
+    ],
+    "prompt": "Define a new CDS View Entity + Managed RAP BDEF with 'strict ( 2 )', Draft, and DCL Access Control in an ABAP Cloud package.",
+    "context": "Classify this extension under SAP's Clean Core Extensibility Levels (A–D).",
+    "options": [
+      "Level A",
+      "Level B",
+      "Level C",
+      "Level D"
+    ],
+    "correctIndex": 0,
+    "explanation": "Level A! CDS View Entities + strict(2) RAP + DCL Access Control inside an ABAP Cloud package is the gold-standard Level A on-stack pattern.",
+    "source": {
+      "label": "SAP Clean Core Levels A–D Guide",
+      "url": "https://www.sap.com/documents/clean-core-extensibility-for-sap-s4hana-cloud-1125556"
+    },
+    "mitrPrompt": "Explain what 'strict ( 2 )' enforces inside a RAP Behavior Definition and why it matters for Clean Core."
+  },
+  {
+    "id": "w2-m04",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "matcher",
+    "topic": "RAP Behavioral Hooks",
+    "tags": [
+      "Determinations",
+      "Validations",
+      "Side Effects",
+      "Actions"
+    ],
+    "title": "RAP Behavior Definition Hooks Matcher",
+    "instruction": "Match each RAP BDEF construct to its exact transactional responsibility.",
+    "leftLabel": "RAP BDEF Construct",
+    "rightLabel": "Transactional Purpose",
+    "pairs": [
+      {
+        "left": "Determination",
+        "right": "Auto-calculates or defaults fields on modify/save"
+      },
+      {
+        "left": "Validation",
+        "right": "Checks business rules on save & blocks invalid commit"
+      },
+      {
+        "left": "Side Effect",
+        "right": "Reloads dependent OData V4 UI fields reactively"
+      },
+      {
+        "left": "Business Event",
+        "right": "Publishes async CloudEvents cleanly after save"
+      }
+    ],
+    "explanation": "Mastering these four BDEF constructs covers 90% of real-world RAP enterprise business logic.",
+    "source": {
+      "label": "SAP BTP ABAP Environment & RAP Docs",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-abap-environment-release-2511/ba-p/14257787"
+    },
+    "mitrPrompt": "Compare RAP Determinations, Validations, Actions, and Feature Control with short ABAP Cloud snippets."
+  },
+  {
+    "id": "w2-m05",
+    "worldId": "w2",
+    "tier": "foundations",
+    "type": "matcher",
+    "topic": "SAP Build Portfolio",
+    "tags": [
+      "Build Code",
+      "Build Process Automation",
+      "Work Zone",
+      "Joule Studio"
+    ],
+    "title": "Inside the Unified SAP Build Suite (2026)",
+    "instruction": "Match each SAP Build capability to what teams build with it.",
+    "leftLabel": "SAP Build Pillar",
+    "rightLabel": "Primary Output",
+    "pairs": [
+      {
+        "left": "SAP Build Code",
+        "right": "Pro-code CAP & SAPUI5 apps with Joule copilot"
+      },
+      {
+        "left": "Build Process Automation",
+        "right": "Cross-system approval workflows, rules & forms"
+      },
+      {
+        "left": "Build Work Zone",
+        "right": "Unified enterprise Fiori launchpad & UI Cards"
+      },
+      {
+        "left": "Joule Studio",
+        "right": "Custom Joule skills & autonomous AI agents"
+      }
+    ],
+    "explanation": "All four pillars live inside the unified SAP Build Lobby with shared governance, BTP Destinations, and cTMS transport support.",
+    "source": {
+      "label": "SAP Official Blog — Unified SAP Build (2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-build-apps-deprecation-and-the-path-forward/bc-p/14408183"
+    },
+    "mitrPrompt": "How do SAP Build Code, Build Process Automation, Work Zone, and Joule Studio share governance inside SAP Build Lobby?"
+  },
+  {
+    "id": "w2-d05",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "RAP EML & Error Handling",
+    "tags": [
+      "RAP",
+      "EML",
+      "FAILED",
+      "REPORTED",
+      "Draft"
+    ],
+    "title": "Handling Validation Errors Cleanly in a RAP OData V4 Service",
+    "scenario": "A developer implementing a RAP validation for a custom billing adjustment BO raises a classic ABAP MESSAGE TYPE 'E' inside the validation method, crashing the entire OData V4 draft session.",
+    "options": [
+      {
+        "label": "Populate the FAILED and REPORTED response structures using %tky, %state_area, and new_message() so Fiori highlights the exact invalid field cleanly",
+        "detail": "Follows the RAP contract: keeps the Draft session alive, marks the offending field red in Fiori Elements, and supports multi-error feedback."
+      },
+      {
+        "label": "Keep MESSAGE TYPE 'E' and tell users to refresh the browser",
+        "detail": "Causes ABAP short dumps in RAP runtime and loses unsaved draft edits."
+      },
+      {
+        "label": "Move all validation exclusively into JavaScript on the frontend",
+        "detail": "Bypassed immediately by any direct API/ESB caller."
+      }
+    ],
+    "correctIndex": 0,
+    "rationale": "Classic MESSAGE TYPE 'E' is forbidden inside RAP behavior implementations. Populating FAILED + REPORTED (with %state_area for draft message cleanup and %element for field highlighting) is the core RAP error contract.",
+    "whyOthersFail": "Classic MESSAGE E triggers runtime dumps in RAP; frontend-only validation leaves OData Web APIs unprotected.",
+    "source": {
+      "label": "SAP-samples/abap-platform-rap100",
+      "url": "https://github.com/SAP-samples/abap-platform-rap100"
+    },
+    "mitrPrompt": "Show a clean RAP validation method example populating FAILED, REPORTED, %state_area, and %element for Fiori Elements OData V4."
+  },
+  {
+    "id": "w2-d06",
+    "worldId": "w2",
+    "tier": "foundations",
+    "type": "dilemma",
+    "topic": "Cross-System Workflow",
+    "tags": [
+      "Build Process Automation",
+      "Task Center",
+      "Workflow"
+    ],
+    "title": "Multi-Step Credit & Billing Adjustment Approval Across CX & ERP",
+    "scenario": "When a Service Cloud v2 agent flags a billing credit over $5,000, it must route to a Finance Manager (via desktop or mobile), check an approval matrix, and post the credit memo in S/4HANA PCE.",
+    "options": [
+      {
+        "label": "Use Service Cloud v2 Autoflow/Event -> SAP Build Process Automation (Decisions + Approval Form in SAP Task Center) -> S/4HANA PCE OData Action",
+        "detail": "Clean Core Level A, zero ERP core workflow modifications, unified mobile/desktop inbox in SAP Task Center."
+      },
+      {
+        "label": "Build a classic SWDD SAP Business Workflow inside S/4HANA PCE and email SAP GUI shortcuts",
+        "detail": "Locks cross-system CX approvals into legacy ERP workflow and forces managers into SAP GUI."
+      },
+      {
+        "label": "Approve via manual Outlook email threads and re-key into S/4HANA",
+        "detail": "Zero audit trail and high manual error rate."
+      }
+    ],
+    "correctIndex": 0,
+    "rationale": "Cross-system approvals spanning CX and ERP belong in SAP Build Process Automation + SAP Task Center — keeping approval rules declarative (Decisions) and executing S/4HANA postings via released APIs.",
+    "whyOthersFail": "Classic SWDD workflow couples CX logic into ERP core; manual emails fail SOX/audit compliance.",
+    "source": {
+      "label": "SAP Build Process Automation & Task Center Docs",
+      "url": "https://github.com/SAP-docs/btp-task-center"
+    },
+    "mitrPrompt": "Explain how SAP Task Center aggregates approvals from both S/4HANA PCE Flexible Workflow and SAP Build Process Automation."
+  },
+  {
+    "id": "w2-f09",
+    "worldId": "w2",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "RAP Projection",
+    "tags": [
+      "RAP",
+      "Projection View",
+      "transactional_query"
+    ],
+    "codeBadge": "Projection View",
+    "front": "Why does RAP introduce a Projection View layer on top of your base Interface CDS View?",
+    "hint": "Separates reusable core data model from service-specific UI/API exposure.",
+    "back": "It lets one reusable core Interface BO power multiple tailored OData V4 apps/APIs (e.g., an Admin app vs. a Read-Only external API) with different fields, annotations, and exposed actions.",
+    "source": {
+      "label": "SAP-samples/abap-platform-rap100",
+      "url": "https://github.com/SAP-samples/abap-platform-rap100"
+    },
+    "mitrPrompt": "Explain the difference between a RAP Interface BDEF and a RAP Projection BDEF (use action / use etag / use draft)."
+  },
+  {
+    "id": "w2-f10",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "RAP Numbering",
+    "tags": [
+      "RAP",
+      "Early Numbering",
+      "Late Numbering"
+    ],
+    "codeBadge": "Early vs Late",
+    "front": "In RAP, when should you choose Late Numbering over Early Numbering?",
+    "hint": "Think audit-required gap-free legal document numbers (like invoices).",
+    "back": "Choose Late Numbering when business/legal rules require gap-free sequential IDs (assigned inside adjust_numbers right before DB commit); choose Early Numbering for UUIDs or immediate keys needed during draft.",
+    "source": {
+      "label": "SAP-samples/abap-platform-rap-workshops",
+      "url": "https://github.com/SAP-samples/abap-platform-rap-workshops"
+    },
+    "mitrPrompt": "Explain how RAP adjust_numbers works with Late Numbering and Draft tables."
+  },
+  {
+    "id": "w2-f11",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "RAP Side Effects",
+    "tags": [
+      "RAP",
+      "Side Effects",
+      "OData V4"
+    ],
+    "codeBadge": "Side Effects",
+    "front": "What do RAP Global & Field-Level Side Effects do in a Fiori Elements OData V4 app?",
+    "hint": "Reactive UI updates without manual browser refresh.",
+    "back": "Declared in the BDEF, Side Effects tell the Fiori Elements UI exactly which dependent fields, totals, or child entities to reload automatically whenever a user edits a source field or runs an action.",
+    "source": {
+      "label": "SAP BTP ABAP Environment Release 2511",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-abap-environment-release-2511/ba-p/14257787"
+    },
+    "mitrPrompt": "Show syntax examples for Field-Level, Action, and Global Side Effects in a RAP BDEF."
+  },
+  {
+    "id": "w2-f12",
+    "worldId": "w2",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "SAP Build Task Center",
+    "tags": [
+      "SAP Task Center",
+      "Work Zone",
+      "Build Process Automation"
+    ],
+    "codeBadge": "Task Center",
+    "front": "What problem does SAP Task Center solve across S/4HANA PCE, Build Process Automation, and SuccessFactors?",
+    "hint": "One single inbox for approvers.",
+    "back": "It federates workflow approvals from S/4HANA PCE, SAP Build Process Automation, SuccessFactors, and Ariba into one unified inbox inside SAP Build Work Zone and SAP Mobile Start.",
+    "source": {
+      "label": "SAP-docs/btp-task-center",
+      "url": "https://github.com/SAP-docs/btp-task-center"
+    },
+    "mitrPrompt": "Explain how to connect S/4HANA PCE Flexible Workflow and SAP Build Process Automation into SAP Task Center."
+  },
+  {
+    "id": "w2-f13",
+    "worldId": "w2",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "ABAP Cloud Jobs",
+    "tags": [
+      "IF_APJ_RT_RUN",
+      "Application Jobs",
+      "ABAP Cloud"
+    ],
+    "codeBadge": "IF_APJ_RT_RUN",
+    "front": "What ABAP Cloud interface replaces classic SE38/SM36 background batch reports in S/4HANA PCE?",
+    "hint": "Managed via Fiori Application Jobs.",
+    "back": "IF_APJ_RT_RUN (Application Jobs framework) — lets ABAP Cloud classes run as governed, cloud-safe background jobs scheduled and monitored through standard Fiori Application Jobs apps.",
+    "source": {
+      "label": "SAP Official Blog — ABAP Sessions at Devtoberfest 2026",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/abap-sessions-at-devtoberfest-2026/ba-p/14481756"
+    },
+    "mitrPrompt": "Show how to build a Clean Core Application Job class implementing IF_APJ_RT_RUN in ABAP Cloud."
   }
 ]

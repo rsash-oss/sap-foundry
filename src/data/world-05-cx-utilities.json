@@ -395,5 +395,203 @@
     "back": "BRF+ (Business Rule Framework plus) — manages decision tables for print, email, EDI/XML channels, and Adobe Forms cleanly in S/4HANA PCE.",
     "source": { "label": "S/4HANA PCE Operations & Conversion Guides", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
     "mitrPrompt": "Compare BRF+ Output Control vs. classic NAST and explain how OPD transaction configures output rules in S/4HANA PCE."
+  },
+  {
+    "id": "w5-b07",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "Event-Driven Service Cloud v2",
+    "tags": ["Service Cloud v2", "Event Mesh", "CAP", "REST APIs"],
+    "title": "Event-Driven Service Cloud v2 & Side-by-Side BTP CAP Extensions",
+    "summary": "Because Service Cloud v2 is microservices-native, real-time extensions subscribe to Case/Service Request events via Event Mesh instead of polling REST APIs or writing monolith add-ons.",
+    "bullets": [
+      "Service Cloud v2 publishes CloudEvents on Case creation, priority escalation, or status changes — consumed in real time by BTP CAP services, Integration Suite, or Joule AI agents.",
+      "Side-by-side BTP CAP apps handle complex cross-system logic (e.g., querying S/4HANA PCE IS-U outage telemetry + updating a Service Cloud v2 Case via REST API) without coupling to CX internals.",
+      "Combining S/4HANA Sales/Service events with Service Cloud v2 Case events in Event Mesh powers real-time AI grounding for customer care assistants."
+    ],
+    "pitfall": "Writing a 1-minute scheduled polling job that hammers Service Cloud v2 REST APIs looking for updated Cases instead of subscribing to native Case events.",
+    "source": {
+      "label": "SAP TechEd Official Blog: Real-Time Event Grounding with S/4HANA & Service Cloud v2 (2025)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-teched-berlin-2025-real-time-data-for-ai-agents-grounding-with-event/ba-p/14252572"
+    },
+    "mitrPrompt": "Design an event-driven architecture connecting SAP Service Cloud v2 Case events -> Integration Suite Event Mesh -> BTP CAP -> S/4HANA PCE."
+  },
+  {
+    "id": "w5-b08",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Hybrid CX-ERP Observability",
+    "tags": ["Cloud ALM", "Business Service", "CPI", "Service Cloud v2"],
+    "title": "End-to-End Integration Monitoring in SAP Cloud ALM (S/4HANA -> CPI -> Service Cloud v2)",
+    "summary": "When a customer case or Business Partner sync fails somewhere between S/4HANA PCE, Integration Suite, and Service Cloud v2, SAP Cloud ALM Business Services pinpoint the exact broken hop in seconds.",
+    "bullets": [
+      "Model a single Cloud ALM Business Service linking your S/4HANA PCE tenant, Cloud Integration (CPI) tenant, and Service Cloud v2 tenant into one visual message-flow topology.",
+      "Cloud ALM correlates HTTP/IDoc/OData/CPI message statuses end-to-end — surfacing failed payloads, retry counts, and latency spikes without logging into three separate admin consoles.",
+      "Attach automated alerting rules (email, ServiceNow, Teams, or Alert Notification) to Business Service exceptions so ops catches broken BP or Case syncs before call-center agents do."
+    ],
+    "pitfall": "Monitoring S/4HANA PCE, CPI, and Service Cloud v2 in three isolated silos where nobody notices a silently failing CPI mapping until customers escalate.",
+    "source": {
+      "label": "SAP Community Official Blog: Cloud ALM Business Service for S/4HANA -> CPI -> Service Cloud v2 (July 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-create-a-business-service-in-sap-cloud-alm-integration-monitoring/ba-p/14435742"
+    },
+    "mitrPrompt": "Walk me through setting up a Cloud ALM Integration Monitoring Business Service spanning S/4HANA PCE -> CPI -> Service Cloud v2."
+  },
+  {
+    "id": "w5-b09",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Utilities IS-U Data Model",
+    "tags": ["IS-U", "Meter-to-Cash", "FI-CA", "ACDOCA"],
+    "title": "SAP Utilities (IS-U) Meter-to-Cash Technical Architecture on S/4HANA PCE",
+    "summary": "Understanding IS-U's clean separation between technical grid assets, commercial customer accounts, and FI-CA sub-ledger accounting is essential for every Utilities S/4HANA architect.",
+    "bullets": [
+      "Technical Master Data: Connection Object (building) -> Premise (apartment/unit) -> Point of Delivery (PoD) -> Installation -> Device/Smart Meter (Register).",
+      "Business Master Data: Business Partner (BUT000) -> Contract Account (FKKVKP) -> Utility Contract (EVER) linking the commercial customer to the technical Installation.",
+      "Billing & Financial Flow: Smart meter reads (AMI/MDUS) -> IS-U Billing -> Invoicing -> FI-CA Customer Sub-ledger (DFKKOP) -> Summarized Reconciliation Keys -> Universal Journal (ACDOCA)."
+    ],
+    "pitfall": "Confusing Premise (physical service location) with Business Partner (customer) during Service Cloud v2 integration — causing move-in/move-out bugs when a new tenant moves into the same Premise.",
+    "source": {
+      "label": "SAP S/4HANA Utilities Architecture & Conversion Guide",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE"
+    },
+    "mitrPrompt": "Explain how SAP IS-U Business Partner, Contract Account, Premise, and Installation map into Service Cloud v2 entities."
+  },
+  {
+    "id": "w5-s07",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "CX Integration Pattern",
+    "tags": ["Service Cloud v2", "Events", "Polling"],
+    "prompt": "Subscribe a BTP CAP extension to Service Cloud v2 Case lifecycle events via Event Mesh instead of polling Service Cloud v2 REST APIs every 30 seconds.",
+    "context": "Triggering real-time follow-up actions when high-priority customer cases are created.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "Event-driven subscriptions react in sub-second real time, eliminate wasted API rate-limit consumption, and decouple CX from downstream ERP/AI consumers cleanly.",
+    "source": { "label": "SAP TechEd Official Blog: Event-Driven CX & AI (2025)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-teched-berlin-2025-real-time-data-for-ai-agents-grounding-with-event/ba-p/14252572" },
+    "mitrPrompt": "How do we configure Service Cloud v2 event subscriptions to SAP Integration Suite Event Mesh?"
+  },
+  {
+    "id": "w5-s08",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Cross-Cloud Monitoring",
+    "tags": ["Cloud ALM", "Business Service", "Observability"],
+    "prompt": "Group S/4HANA PCE, Integration Suite (CPI), and Service Cloud v2 into a single SAP Cloud ALM Integration Monitoring Business Service for unified message-flow tracing.",
+    "context": "Designing Day-2 operations for hybrid ERP + CX flows.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "A unified Cloud ALM Business Service visualizes S/4HANA -> CPI -> Service Cloud v2 message flows in one topology map and triggers immediate exception alerts across hops.",
+    "source": { "label": "SAP Community Official Blog: Cloud ALM Business Service (July 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-create-a-business-service-in-sap-cloud-alm-integration-monitoring/ba-p/14435742" },
+    "mitrPrompt": "What telemetry metrics and alert thresholds should we enable on our S/4HANA -> CPI -> Service Cloud v2 Cloud ALM Business Service?"
+  },
+  {
+    "id": "w5-m03",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "matcher",
+    "topic": "Service Cloud v2 Toolkit",
+    "tags": ["Autoflow", "Mashups", "CAP", "CPI"],
+    "title": "Service Cloud v2 Extension & Integration Matcher",
+    "instruction": "Match each Service Cloud v2 capability to the architectural job it is built for.",
+    "leftLabel": "Service Cloud v2 Pattern",
+    "rightLabel": "Best Architectural Fit",
+    "pairs": [
+      { "left": "Autoflow Rules", "right": "Low-code conditional field updates, emails & webhooks" },
+      { "left": "UI Mashup", "right": "Render live S/4HANA or BTP screens with zero sync lag" },
+      { "left": "Event Mesh + BTP CAP", "right": "Complex side-by-side multi-system logic on Case events" },
+      { "left": "Standard CPI Package", "right": "SAP-maintained BP, Product & Service Order sync to PCE" }
+    ],
+    "explanation": "Combining these four native CX patterns replaces brittle legacy CRM/C4C custom code while keeping Service Cloud v2 upgrade-safe.",
+    "source": { "label": "SAP Service Cloud Version 2 Extensibility & Integration Guide", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "Give a quick decision matrix for choosing between Autoflow, UI Mashups, BTP CAP, and CPI when extending Service Cloud v2."
+  },
+  {
+    "id": "w5-d03",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "Side-by-Side CX Extension",
+    "tags": ["Service Cloud v2", "CAP", "Mashup", "IS-U"],
+    "title": "Building a Live Outage & Credit-Check Panel for Customer Care Agents",
+    "scenario": "Utility agents handling Service Cloud v2 Cases need live smart-meter status from S/4HANA PCE IS-U plus real-time credit eligibility from an external bureau. Someone proposes syncing all meter telemetry nightly into custom CX fields.",
+    "options": [
+      { "label": "Build a BTP CAP side-by-side microservice aggregating live S/4HANA PCE + credit bureau APIs, embedded in Agent Desktop as a UI Mashup", "detail": "Shows sub-second real-time truth with zero stale sync bloat inside Service Cloud v2." },
+      { "label": "Run a nightly batch job copying 2 million meter readings into Service Cloud v2 custom fields", "detail": "Data is up to 24 hours stale during outages and bloats CX storage." },
+      { "label": "Make agents open SAP GUI and a separate web portal manually on every call", "detail": "Destroys average handle time (AHT) and defeats Agent Desktop." }
+    ],
+    "correctIndex": 0,
+    "rationale": "A BTP CAP aggregator surfaced via a Service Cloud v2 UI Mashup delivers real-time multi-system visibility inside Agent Desktop with zero data duplication and 100% Clean Core compliance.",
+    "whyOthersFail": "Nightly batch replication is useless for live outages and inflates storage costs; forcing agents across 3 disconnected apps ruins customer experience.",
+    "source": { "label": "SAP Service Cloud Version 2 Agent Console & BTP Extensibility", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "Outline the BTP CAP + OAuth/Principal Propagation + UI Mashup architecture for an Agent Desktop outage & billing panel."
+  },
+  {
+    "id": "w5-d04",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "Hybrid Operations Triage",
+    "tags": ["Cloud ALM", "CPI", "Service Cloud v2", "S/4HANA PCE"],
+    "title": "Business Partner Updates Silently Failing Between S/4HANA PCE and Service Cloud v2",
+    "scenario": "Customer care agents report that newly created customers in S/4HANA PCE are missing in Service Cloud v2. Support teams spend 45 minutes guessing whether the failure happened in S/4HANA, CPI, or Service Cloud v2.",
+    "options": [
+      { "label": "Model an end-to-end SAP Cloud ALM Business Service (S/4HANA -> CPI -> Service Cloud v2) with automated exception alerts", "detail": "Visualizes the exact failing hop, payload status, and root-cause error code in one pane within seconds." },
+      { "label": "Ask Basis, CPI, and CX admins to manually log into 3 separate consoles after every user complaint", "detail": "Reactive, slow, and leaves blind spots across system boundaries." },
+      { "label": "Turn off BP replication and re-type customers manually into Service Cloud v2", "detail": "Creates guaranteed master-data drift and duplicate accounts." }
+    ],
+    "correctIndex": 0,
+    "rationale": "SAP Cloud ALM Integration Monitoring correlates message flows across S/4HANA PCE, Integration Suite, and Service Cloud v2 in a single Business Service topology — cutting MTTR from hours to minutes.",
+    "whyOthersFail": "Siloed manual triage slows outage resolution; manual re-entry breaks BP/Contract Account integrity.",
+    "source": { "label": "SAP Community Official Blog: Cloud ALM Business Service (July 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-create-a-business-service-in-sap-cloud-alm-integration-monitoring/ba-p/14435742" },
+    "mitrPrompt": "How do we connect S/4HANA PCE, Integration Suite, and Service Cloud v2 to SAP Cloud ALM Integration Monitoring?"
+  },
+  {
+    "id": "w5-f07",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "CX Real-Time Events",
+    "tags": ["Service Cloud v2", "Event Mesh", "CloudEvents"],
+    "codeBadge": "CX Events",
+    "front": "How should external BTP apps or AI agents react to Service Cloud v2 Case changes without polling?",
+    "hint": "Push, don't poll.",
+    "back": "Subscribe to Service Cloud v2's native CloudEvents published via SAP Integration Suite Event Mesh — triggering BTP CAP services, Build workflows, or AI grounding in real time.",
+    "source": { "label": "SAP TechEd Official Blog (2025)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-teched-berlin-2025-real-time-data-for-ai-agents-grounding-with-event/ba-p/14252572" },
+    "mitrPrompt": "List the standard Service Cloud v2 Case and Registered Product events available for Event Mesh subscriptions."
+  },
+  {
+    "id": "w5-f08",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "IS-U Object Model",
+    "tags": ["IS-U", "Premise", "Installation", "FI-CA"],
+    "codeBadge": "IS-U Hierarchy",
+    "front": "In SAP Utilities (IS-U), what separates the physical service location from the paying customer?",
+    "hint": "One stays put when tenants move out; the other changes.",
+    "back": "Technical Master Data (Connection Object -> Premise -> Installation -> Smart Meter) stays fixed at the physical location, while Business Partner -> Contract Account -> Utility Contract represent the moving commercial customer.",
+    "source": { "label": "SAP S/4HANA Utilities Architecture", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "mitrPrompt": "Explain how Move-In and Move-Out processes update IS-U Contract Accounts while preserving Premise and Device history."
+  },
+  {
+    "id": "w5-f09",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Cloud ALM Flow Map",
+    "tags": ["Cloud ALM", "Business Service", "Integration Monitoring"],
+    "codeBadge": "Cloud ALM Flow",
+    "front": "What does creating a Business Service in SAP Cloud ALM Integration Monitoring unlock for S/4HANA + CPI + Service Cloud v2?",
+    "hint": "One visual map instead of 3 disconnected consoles.",
+    "back": "It renders a unified end-to-end message flow topology (S/4HANA -> CPI -> Service Cloud v2), correlates cross-system failures, and triggers automated alerts on broken hops.",
+    "source": { "label": "SAP Community Official Blog: Cloud ALM Business Service (July 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-create-a-business-service-in-sap-cloud-alm-integration-monitoring/ba-p/14435742" },
+    "mitrPrompt": "Show the prerequisites for enabling Cloud ALM Integration Monitoring on S/4HANA PCE, CPI, and Service Cloud v2."
   }
 ]

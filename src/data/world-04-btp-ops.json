@@ -415,5 +415,248 @@
     "back": "A single versioned deployment package built from mta.yaml that bundles all app modules (UI5, CAP service, HDI DB, service bindings) so CI/CD and cTMS deploy them atomically across tiers.",
     "source": { "label": "SAP-docs/btp-continuous-integration-and-delivery", "url": "https://github.com/SAP-docs/btp-continuous-integration-and-delivery" },
     "mitrPrompt": "Explain how mta.yaml and mtaext extension descriptors handle environment-specific config across DEV/QAS/PRD."
+  },
+  {
+    "id": "w4-b07",
+    "worldId": "w4",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "XSUAA Authorization Model",
+    "tags": ["XSUAA", "xs-security.json", "Role Collections", "JWT"],
+    "title": "BTP XSUAA Security Anatomy: Scopes, Role Templates, Attributes & Role Collections",
+    "summary": "Every Cloud Foundry CAP or UI5 app delegates authentication and fine-grained authorization to XSUAA using a declarative xs-security.json descriptor.",
+    "bullets": [
+      "Scopes ($XSAPPNAME.Display, $XSAPPNAME.Approve) are the atomic permissions your CAP @requires / @restrict annotations check inside incoming OAuth2 JWTs.",
+      "Role Templates bundle related Scopes plus optional Attributes (e.g., Country or CompanyCode) so admins can instantiate dynamic attribute-filtered Roles in the BTP Cockpit.",
+      "Role Collections group Roles across one or more apps and map cleanly to Corporate IdP / IAS user groups — never assign individual users manually in production."
+    ],
+    "comparison": {
+      "leftHeader": "XSUAA Layer",
+      "rightHeader": "Who Owns It",
+      "rows": [
+        ["Scopes & Role Templates", "Developer (in xs-security.json)"],
+        ["Attribute-Filtered Roles", "BTP Subaccount Security Admin"],
+        ["Role Collection -> IAS Group", "Identity / IAM Governance Team"]
+      ]
+    },
+    "pitfall": "Hardcoding user email checks or creating 50 separate Role Templates per region instead of using a single Attribute-based Role Template in xs-security.json.",
+    "source": {
+      "label": "SAP Community Official Blog: BTP XSUAA Security Configuration (Feb 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-xsuaa-security-configuration-comparison-attribute-based-vs/ba-p/14330535"
+    },
+    "mitrPrompt": "Show a clean xs-security.json example with Scopes, an Attribute-based Role Template, and CAP @restrict enforcement."
+  },
+  {
+    "id": "w4-b08",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "BTP Token Exchange & Destinations",
+    "tags": ["OAuth2SAMLBearerAssertion", "IAS", "jwt-bearer", "Destination Service"],
+    "title": "BTP Destination Auth Patterns & Cross-Subaccount Named-User Token Exchange",
+    "summary": "Choosing the right BTP Destination authentication type determines whether backend SAP systems see a generic technical client or the real human user's audit identity.",
+    "bullets": [
+      "OAuth2ClientCredentials: Machine-to-machine background flows (cron jobs, async CPI queues) with zero human user context.",
+      "OAuth2SAMLBearerAssertion / PrincipalPropagation: User-centric interactive flows where BTP exchanges the user's JWT into a backend OAuth/SAML assertion or short-lived X.509 cert via Cloud Connector.",
+      "Cross-Subaccount Named-User Attribution (2026 pattern): Uses a two-hop IAS -> XSUAA jwt-bearer token exchange so a user authenticated in Subaccount A invokes APIs in Subaccount B under their own named sub claim and target Role Collections."
+    ],
+    "pitfall": "Using OAuth2ClientCredentials with a high-privilege technical service key for an interactive user portal — erasing named-user audit attribution across subaccounts.",
+    "source": {
+      "label": "SAP Community Official Blog: Two-Hop IAS Token Exchange Across BTP Subaccounts (Aug 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/named-user-attribution-across-btp-subaccounts-a-two-hop-ias-token-exchange/ba-p/14471049"
+    },
+    "mitrPrompt": "Compare OAuth2ClientCredentials, OAuth2SAMLBearerAssertion, PrincipalPropagation, and two-hop IAS jwt-bearer token exchange in SAP BTP."
+  },
+  {
+    "id": "w4-b09",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Zero-Downtime BTP Deployments",
+    "tags": ["Blue-Green", "MTA", "AppRouter", "mtaext"],
+    "title": "Managed AppRouter, mtaext Overrides & Blue-Green MTA Deployments",
+    "summary": "Production BTP extensions achieve near-zero downtime and lean Cloud Foundry memory footprints by combining Managed AppRouter, immutable MTARs, and Blue-Green rollouts.",
+    "bullets": [
+      "Managed AppRouter (via SAP Build Work Zone / HTML5 App Repo) serves Fiori HTML5 apps centrally without running a separate Node.js AppRouter container per app.",
+      "Keep one immutable MTAR build artifact across DEV -> QAS -> PRD and inject environment-specific routes, memory quotas, or destination names via .mtaext extension descriptors in cTMS.",
+      "Blue-Green MTA deployment (cf bg-deploy) stages new 'idle' app instances, validates health checks, swaps live routes atomically, and deletes old instances with zero user downtime."
+    ],
+    "pitfall": "Re-compiling different MTAR packages for QAS and PRD or running a dedicated 256MB Standalone AppRouter for every tiny Fiori utility app.",
+    "source": {
+      "label": "SAP-docs/btp-continuous-integration-and-delivery & btp-best-practices-guide",
+      "url": "https://github.com/SAP-docs/btp-best-practices-guide"
+    },
+    "mitrPrompt": "Explain how to structure a CI/CD + cTMS pipeline using immutable MTARs, .mtaext files, Managed AppRouter, and cf bg-deploy."
+  },
+  {
+    "id": "w4-s07",
+    "worldId": "w4",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "BTP AppRouter Strategy",
+    "tags": ["Managed AppRouter", "Work Zone", "HTML5"],
+    "prompt": "Deploy standard Fiori HTML5 extensions to the HTML5 Application Repository behind SAP Build Work Zone's Managed AppRouter instead of running a separate Standalone AppRouter container for each app.",
+    "context": "Optimizing Cloud Foundry runtime memory and SSO across 10 BTP apps.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "Managed AppRouter eliminates redundant Node.js proxy containers, reduces CF memory spend, and automatically unifies SSO and Launchpad navigation.",
+    "source": { "label": "SAP-docs/btp-best-practices-guide", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "mitrPrompt": "When do we actually need a Standalone AppRouter instead of SAP Build Work Zone's Managed AppRouter?"
+  },
+  {
+    "id": "w4-s08",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Cross-Subaccount Security",
+    "tags": ["IAS", "XSUAA", "jwt-bearer", "Audit"],
+    "prompt": "Use a two-hop IAS + XSUAA jwt-bearer token exchange so interactive BTP apps preserve named-user identity and target Role Collections when calling APIs in a separate BTP subaccount.",
+    "context": "Enforcing least-privilege auditability across multi-subaccount BTP landscapes.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "Two-hop IAS -> XSUAA jwt-bearer exchange passes the real user's sub claim and validates target subaccount Role Collections (returning 403 if unauthorized), avoiding shared technical service keys.",
+    "source": { "label": "SAP Community Official Blog (Aug 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/named-user-attribution-across-btp-subaccounts-a-two-hop-ias-token-exchange/ba-p/14471049" },
+    "mitrPrompt": "Walk me through the two-hop IAS -> XSUAA jwt-bearer token exchange flow between two BTP subaccounts."
+  },
+  {
+    "id": "w4-s09",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "MTA Release Engineering",
+    "tags": ["MTA", "mtaext", "cTMS"],
+    "prompt": "Edit hostnames and database URLs directly inside mta.yaml and rebuild a brand-new MTAR archive separately for QAS and PRD.",
+    "context": "Promoting a CAP extension through DEV -> QAS -> PRD.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "Rebuilding per environment breaks binary immutability and auditability. Build ONE MTAR in CI and apply tier-specific .mtaext extension descriptors inside cTMS.",
+    "source": { "label": "SAP-docs/btp-cloud-transport-management", "url": "https://github.com/SAP-docs/btp-cloud-transport-management" },
+    "mitrPrompt": "Show an example .mtaext file used by cTMS to override destinations and memory limits between QAS and PRD."
+  },
+  {
+    "id": "w4-m03",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "matcher",
+    "topic": "BTP Destination Auth Types",
+    "tags": ["OAuth2ClientCredentials", "OAuth2SAMLBearerAssertion", "PrincipalPropagation", "mTLS"],
+    "title": "BTP Destination Authentication Matcher",
+    "instruction": "Match each BTP Destination authentication type to the exact integration scenario it solves.",
+    "leftLabel": "Destination Auth Type",
+    "rightLabel": "Ideal Scenario",
+    "pairs": [
+      { "left": "OAuth2ClientCredentials", "right": "Machine-to-machine async jobs & technical APIs" },
+      { "left": "OAuth2SAMLBearerAssertion", "right": "User-centric OAuth token exchange to cloud/S4 APIs" },
+      { "left": "PrincipalPropagation", "right": "Flow human user cert via Cloud Connector to PCE" },
+      { "left": "ClientCertificateAuthentication", "right": "High-security mTLS technical system-to-system calls" }
+    ],
+    "explanation": "Selecting the exact Destination Auth Type ensures human calls preserve PFCG/XSUAA audit trails while background jobs stay automated and secure.",
+    "source": { "label": "SAP Community Official Blog: OAuth2 SAML Bearer Assertion (Sept 2025)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/demystifying-the-oauth2-saml-bearer-assertion-usage-in-sap-integration/ba-p/14177915" },
+    "mitrPrompt": "Give a decision table for choosing the right BTP Destination authentication type for S/4HANA PCE, Service Cloud v2, and external APIs."
+  },
+  {
+    "id": "w4-d04",
+    "worldId": "w4",
+    "tier": "foundations",
+    "type": "dilemma",
+    "topic": "BTP Memory & UX Efficiency",
+    "tags": ["Managed AppRouter", "Work Zone", "Cloud Foundry"],
+    "title": "12 Small Fiori Apps Burning 4 GB of Cloud Foundry Memory",
+    "scenario": "Each of your team's 12 lightweight BTP Fiori extensions was scaffolded with its own Standalone AppRouter instance, consuming gigabytes of CF runtime memory and forcing users to bookmark 12 separate URLs.",
+    "options": [
+      { "label": "Switch to HTML5 Application Repository + SAP Build Work Zone Managed AppRouter", "detail": "Eliminates 12 redundant AppRouter containers, unifies all tiles under one portal URL, and slashes CF memory spend." },
+      { "label": "Buy more Cloud Foundry runtime GB entitlements and keep 12 Standalone AppRouters", "detail": "Pays recurring cloud credits for unnecessary proxy overhead." },
+      { "label": "Disable XSUAA authentication so AppRouter isn't needed", "detail": "Exposes enterprise business apps publicly without auth." }
+    ],
+    "correctIndex": 0,
+    "rationale": "SAP Build Work Zone's Managed AppRouter + HTML5 App Repository hosts and routes dozens of UI5 apps centrally with unified SSO and zero per-app proxy containers.",
+    "whyOthersFail": "Buying extra CF RAM wastes CPEA credits on idle Node.js proxies; disabling XSUAA creates a critical security breach.",
+    "source": { "label": "SAP-docs/btp-best-practices-guide", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "mitrPrompt": "How do we migrate an existing CAP + UI5 MTA from Standalone AppRouter to Build Work Zone Managed AppRouter?"
+  },
+  {
+    "id": "w4-d05",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "Fine-Grained XSUAA Security",
+    "tags": ["XSUAA", "Attributes", "CAP", "@restrict"],
+    "title": "Isolating 15 Regional Utility Districts in One BTP CAP App",
+    "scenario": "A BTP CAP field-inspection app serves 15 regional districts. Users must only view/edit records for their assigned district. A developer proposes creating 15 separate hard-coded XSUAA scopes and Role Templates in xs-security.json.",
+    "options": [
+      { "label": "Define ONE Role Template with a dynamic 'District' XSUAA Attribute and enforce it via CAP @restrict (where: 'district = $user.District')", "detail": "Zero code changes when new districts are added; admins simply instantiate Roles per district value in BTP Cockpit." },
+      { "label": "Hardcode 15 separate scopes in xs-security.json and redeploy whenever a district changes", "detail": "Couples organizational master data to application source code." },
+      { "label": "Hide other districts only in the Fiori UI filter bar", "detail": "Trivially bypassed by calling the OData API directly." }
+    ],
+    "correctIndex": 0,
+    "rationale": "XSUAA Attributes combined with CAP @restrict instance-level authorization decouple org-unit values from code while enforcing row-level security directly inside the backend SQL query.",
+    "whyOthersFail": "Hardcoded scopes create permanent maintenance churn; UI-only filtering fails API security penetration tests.",
+    "source": { "label": "SAP Community Official Blog: BTP XSUAA Security Configuration (Feb 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-xsuaa-security-configuration-comparison-attribute-based-vs/ba-p/14330535" },
+    "mitrPrompt": "Show how to configure an XSUAA attribute in xs-security.json and enforce row-level security with CAP @restrict."
+  },
+  {
+    "id": "w4-d06",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "Zero-Downtime Releases",
+    "tags": ["Blue-Green", "MTA", "HDI", "CI/CD"],
+    "title": "Deploying a BTP CAP Release During Business Hours Without Dropping Users",
+    "scenario": "Your customer-care agents use a BTP CAP + Fiori mashup 24/7 inside Service Cloud v2. Standard cf deploy restarts the app and causes 90-second HTTP 502 errors on every release.",
+    "options": [
+      { "label": "Use Blue-Green MTA deployment (cf bg-deploy) with backward-compatible HANA HDI schema evolution", "detail": "Starts new instances on an idle route, verifies health, switches live traffic atomically, and drains old instances cleanly." },
+      { "label": "Keep using standard cf deploy and warn agents to expect 502 errors mid-call", "detail": "Disrupts live customer calls on every weekly deployment." },
+      { "label": "Stop deploying improvements for 6 months at a time", "detail": "Creates risky giant-bang releases." }
+    ],
+    "correctIndex": 0,
+    "rationale": "Blue-Green MTA deployment paired with additive/backward-compatible HDI schema updates delivers true zero-downtime cloud releases with instant rollback if the idle route fails smoke tests.",
+    "whyOthersFail": "Standard cf deploy breaks active user sessions; batching 6 months of changes multiplies release failure risk.",
+    "source": { "label": "SAP-docs/btp-continuous-integration-and-delivery", "url": "https://github.com/SAP-docs/btp-continuous-integration-and-delivery" },
+    "mitrPrompt": "Explain how to enable Blue-Green deployment (cf bg-deploy) in SAP CI/CD and handle backward-compatible HANA HDI updates."
+  },
+  {
+    "id": "w4-f07",
+    "worldId": "w4",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "XSUAA Hierarchy",
+    "tags": ["XSUAA", "xs-security.json", "Role Collection"],
+    "codeBadge": "xs-security.json",
+    "front": "What is the 4-level authorization hierarchy inside SAP BTP XSUAA?",
+    "hint": "From code-level permission up to user group assignment.",
+    "back": "Scopes (atomic code checks) -> Role Templates (developer blueprints + attributes) -> Roles (configured instances) -> Role Collections (assigned to IAS user groups).",
+    "source": { "label": "SAP Community Official Blog: BTP XSUAA (Feb 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-xsuaa-security-configuration-comparison-attribute-based-vs/ba-p/14330535" },
+    "mitrPrompt": "Explain how XSUAA Scopes, Role Templates, Roles, and Role Collections map to SAP IAS groups."
+  },
+  {
+    "id": "w4-f08",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "SAML Bearer Flow",
+    "tags": ["OAuth2SAMLBearerAssertion", "BTP", "Principal Propagation"],
+    "codeBadge": "OAuth2SAMLBearer",
+    "front": "What does the BTP Destination type OAuth2SAMLBearerAssertion do at runtime?",
+    "hint": "Bridges a BTP user JWT to a backend OAuth2 token.",
+    "back": "It exchanges the logged-in user's BTP JWT for a SAML assertion and requests a scoped OAuth2 access token from the target system (S/4HANA, SuccessFactors, or API) preserving the exact human user identity.",
+    "source": { "label": "SAP Community Official Blog: OAuth2 SAML Bearer (Sept 2025)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/demystifying-the-oauth2-saml-bearer-assertion-usage-in-sap-integration/ba-p/14177915" },
+    "mitrPrompt": "Troubleshoot the most common trust and claim-mapping errors in OAuth2SAMLBearerAssertion BTP Destinations."
+  },
+  {
+    "id": "w4-f09",
+    "worldId": "w4",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Managed AppRouter",
+    "tags": ["Managed AppRouter", "Work Zone", "HTML5"],
+    "codeBadge": "Managed AppRouter",
+    "front": "Why does SAP recommend Managed AppRouter (via Build Work Zone) over Standalone AppRouter for most Fiori BTP apps?",
+    "hint": "Think CF memory footprint + central SSO.",
+    "back": "Managed AppRouter is operated centrally by SAP as part of Build Work Zone — serving HTML5 App Repo UIs with unified SSO, zero per-app Node.js memory cost, and automatic patching.",
+    "source": { "label": "SAP-docs/btp-best-practices-guide", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "mitrPrompt": "Compare Managed AppRouter vs. Standalone AppRouter architecture, routing rules, and cost on SAP BTP."
   }
 ]

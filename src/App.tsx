@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BottomNav, type MainTab } from './components/BottomNav';
+import { HowToUseModal } from './components/HowToUseModal';
 import { SessionRunner } from './components/SessionRunner';
 import { TodayView } from './components/TodayView';
 import { VaultView } from './components/VaultView';
@@ -24,6 +25,7 @@ export default function App() {
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [tab, setTab] = useState<MainTab>('today');
   const [activeSession, setActiveSession] = useState<BuiltSession | null>(null);
+  const [showGuide, setShowGuide] = useState(false);
 
   // Sync Dark/Light theme class & PWA theme-color meta tag
   useEffect(() => {
@@ -142,6 +144,7 @@ export default function App() {
             onSelectMinutes={handleSelectMinutes}
             onStartQuest={handleStartQuest}
             onStartReview={handleStartReview}
+            onOpenGuide={() => setShowGuide(true)}
           />
         )}
         {tab === 'worlds' && (
@@ -156,11 +159,13 @@ export default function App() {
             onToggleHaptics={handleToggleHaptics}
             onImportProgress={(imported) => setProgress(imported)}
             onResetProgress={() => setProgress(createDefaultProgress())}
+            onOpenGuide={() => setShowGuide(true)}
           />
         )}
       </main>
 
       <BottomNav active={tab} onSelect={setTab} dueCount={dueCount} />
+      <HowToUseModal open={showGuide} onClose={() => setShowGuide(false)} />
     </div>
   );
 }
