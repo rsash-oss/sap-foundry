@@ -5,7 +5,12 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "BTP Account Model",
-    "tags": ["Global Account", "Directory", "Subaccount", "CPEA"],
+    "tags": [
+      "Global Account",
+      "Directory",
+      "Subaccount",
+      "CPEA"
+    ],
     "title": "SAP BTP Account Hierarchy: Global Account, Directories & Subaccounts",
     "summary": "A clean BTP account model isolates DEV/QAS/PRD workloads, controls cloud spend, and maps cleanly to your S/4HANA PCE 3-system landscape.",
     "bullets": [
@@ -17,15 +22,24 @@
       "leftHeader": "Bad BTP Setup",
       "rightHeader": "Clean BTP Governance",
       "rows": [
-        ["One giant subaccount for DEV + PRD", "Separate Subaccounts per tier (DEV / QAS / PRD)"],
-        ["Manual click-ops setup", "Terraform Provider for SAP BTP (IaC)"],
-        ["Shared global admin accounts", "Least-privilege IAS groups & Directory roles"]
+        [
+          "One giant subaccount for DEV + PRD",
+          "Separate Subaccounts per tier (DEV / QAS / PRD)"
+        ],
+        [
+          "Manual click-ops setup",
+          "Terraform Provider for SAP BTP (IaC)"
+        ],
+        [
+          "Shared global admin accounts",
+          "Least-privilege IAS groups & Directory roles"
+        ]
       ]
     },
     "pitfall": "Putting DEV/QAS and PRD apps inside the same BTP Subaccount — they share Destinations, IAS trust, and quota limits, turning a QAS experiment into a PRD outage.",
     "source": {
-      "label": "SAP-docs/btp-cloud-platform & btp-best-practices-guide",
-      "url": "https://github.com/SAP-docs/btp-best-practices-guide"
+      "label": "SAP-docs/btp-best-practices-guide · subaccounts-or-spaces-namespaces-4cb5276.md",
+      "url": "https://github.com/SAP-docs/btp-best-practices-guide/blob/main/docs/set-up-and-plan/subaccounts-or-spaces-namespaces-4cb5276.md"
     },
     "mitrPrompt": "Design a clean BTP Global Account, Directory, and Subaccount topology aligned to our S/4HANA PCE 3-system landscape."
   },
@@ -35,7 +49,11 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "BTP Runtimes",
-    "tags": ["Cloud Foundry", "Kyma", "ABAP Environment"],
+    "tags": [
+      "Cloud Foundry",
+      "Kyma",
+      "ABAP Environment"
+    ],
     "title": "Cloud Foundry vs. Kyma vs. BTP ABAP Environment",
     "summary": "SAP BTP offers three strategic application runtimes (replacing retired Neo) — choosing the right one depends on your team's skills and workload complexity.",
     "bullets": [
@@ -45,8 +63,8 @@
     ],
     "pitfall": "Picking Kyma just because Kubernetes sounds trendy when your team only runs standard CAP/UI5 extensions that Cloud Foundry deploys with 10x less operational overhead.",
     "source": {
-      "label": "SAP-docs/btp-runtime-comparison-guide",
-      "url": "https://github.com/SAP-docs/btp-runtime-comparison-guide"
+      "label": "SAP-docs/btp-runtime-comparison-guide · comparison-sap-btp-kyma-runtime-and-sap-btp-cloud-foundry-runtime-de5c964.md",
+      "url": "https://github.com/SAP-docs/btp-runtime-comparison-guide/blob/main/docs/comparison-sap-btp-kyma-runtime-and-sap-btp-cloud-foundry-runtime-de5c964.md"
     },
     "mitrPrompt": "Compare BTP Cloud Foundry vs. Kyma runtime costs, ops effort, and ideal use cases for our roadmap."
   },
@@ -56,7 +74,12 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "Identity & Security",
-    "tags": ["IAS", "IPS", "XSUAA", "Principal Propagation"],
+    "tags": [
+      "IAS",
+      "IPS",
+      "XSUAA",
+      "Principal Propagation"
+    ],
     "title": "SAP Cloud Identity Services: IAS, IPS & Principal Propagation",
     "summary": "SAP Cloud Identity Services (IAS + IPS) act as the single authentication hub connecting your Corporate IdP (Entra ID / Okta) cleanly to S/4HANA PCE, BTP, and Service Cloud v2.",
     "bullets": [
@@ -66,8 +89,8 @@
     ],
     "pitfall": "Using a single technical service user with broad authorizations for interactive BTP apps instead of Principal Propagation — breaking audit trails and bypassing SAP row-level security.",
     "source": {
-      "label": "SAP-docs/btp-cloud-identity-services",
-      "url": "https://github.com/SAP-docs/btp-cloud-identity-services"
+      "label": "SAP-docs/btp-cloud-identity-services · identity-provisioning-api-4433374.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-identity-services/blob/main/docs/Development/identity-provisioning-api-4433374.md"
     },
     "mitrPrompt": "Diagram how Microsoft Entra ID/Okta -> SAP IAS/IPS -> BTP XSUAA -> Principal Propagation -> S/4HANA PCE works end-to-end."
   },
@@ -77,7 +100,11 @@
     "tier": "architect",
     "type": "brief",
     "topic": "Connectivity & Private Link",
-    "tags": ["Cloud Connector", "Private Link", "Destinations"],
+    "tags": [
+      "Cloud Connector",
+      "Private Link",
+      "Destinations"
+    ],
     "title": "SAP Cloud Connector, Destinations & Private Link Service",
     "summary": "Connecting SAP BTP securely to S/4HANA PCE and on-prem networks relies on outbound reverse-invoke tunnels or private hyperscaler backbones — never opening inbound ERP firewall ports.",
     "bullets": [
@@ -87,8 +114,8 @@
     ],
     "pitfall": "Deploying only a single Cloud Connector instance for production instead of a Master + Shadow High-Availability pair — creating a single point of failure for every BTP integration.",
     "source": {
-      "label": "SAP-docs/btp-connectivity & btp-private-link-service",
-      "url": "https://github.com/SAP-docs/btp-private-link-service"
+      "label": "SAP-docs/btp-private-link-service · what-is-sap-private-link-service-3eb3bc7.md",
+      "url": "https://github.com/SAP-docs/btp-private-link-service/blob/main/docs/what-is-sap-private-link-service-3eb3bc7.md"
     },
     "mitrPrompt": "Compare SAP Cloud Connector (HA Master/Shadow) vs. SAP BTP Private Link Service for connecting BTP to US-hosted RISE S/4HANA PCE."
   },
@@ -98,7 +125,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "DevOps & Transports",
-    "tags": ["cTMS", "CI/CD", "gCTS", "Terraform"],
+    "tags": [
+      "cTMS",
+      "CI/CD",
+      "gCTS",
+      "Terraform"
+    ],
     "title": "Modern SAP DevOps: cTMS, BTP CI/CD & Terraform for BTP",
     "summary": "Cloud extensions and Integration Suite iFlows need the same auditability and DEV -> QAS -> PRD transport discipline as ABAP STMS — powered by SAP Cloud Transport Management (cTMS).",
     "bullets": [
@@ -108,8 +140,8 @@
     ],
     "pitfall": "Manually exporting and uploading CPI iFlow ZIP files between DEV, QAS, and PRD — guaranteeing configuration drift and audit findings.",
     "source": {
-      "label": "SAP-docs/btp-cloud-transport-management & terraform-landingpage-for-btp",
-      "url": "https://github.com/SAP-docs/btp-cloud-transport-management"
+      "label": "SAP-docs/btp-cloud-transport-management · what-is-sap-cloud-transport-management-5fef9d6.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-transport-management/blob/main/docs/what-is-sap-cloud-transport-management-5fef9d6.md"
     },
     "mitrPrompt": "Show how SAP CI/CD, cTMS, and Cloud ALM work together to transport CPI iFlows and BTP apps across DEV/QAS/PRD."
   },
@@ -119,7 +151,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "Observability & Secrets",
-    "tags": ["Cloud ALM", "Cloud Logging", "Credential Store", "Audit Log"],
+    "tags": [
+      "Cloud ALM",
+      "Cloud Logging",
+      "Credential Store",
+      "Audit Log"
+    ],
     "title": "BTP Operations: Cloud ALM, Cloud Logging & Credential Store",
     "summary": "Enterprise BTP operations unify health alerting, centralized logs, encrypted secrets, and immutable security audit trails across every subaccount.",
     "bullets": [
@@ -129,8 +166,8 @@
     ],
     "pitfall": "Storing third-party API secrets inside plain CF user-provided environment variables or unencrypted Destination descriptions instead of SAP Credential Store.",
     "source": {
-      "label": "SAP-docs/btp-credential-store & btp-cloud-logging",
-      "url": "https://github.com/SAP-docs/btp-credential-store"
+      "label": "SAP-docs/btp-credential-store · create-edit-and-delete-a-credential-2a5423f.md",
+      "url": "https://github.com/SAP-docs/btp-credential-store/blob/main/docs/admin-and-ops/create-edit-and-delete-a-credential-2a5423f.md"
     },
     "mitrPrompt": "Design a Day-2 observability & secret-management architecture combining Cloud ALM, Cloud Logging, and BTP Credential Store."
   },
@@ -141,13 +178,22 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "BTP Subaccounts",
-    "tags": ["Subaccount", "Governance"],
+    "tags": [
+      "Subaccount",
+      "Governance"
+    ],
     "prompt": "Deploy DEV, QAS, and PRD Integration Suite and CAP extensions into three separate BTP Subaccounts with isolated Destinations and entitlements.",
     "context": "Designing BTP account governance.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "Separate Subaccounts per lifecycle tier isolate destinations, security trust, quotas, and blast radius cleanly across DEV, QAS, and PRD.",
-    "source": { "label": "SAP-docs/btp-best-practices-guide", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "source": {
+      "label": "SAP-docs/btp-best-practices-guide · subaccounts-or-spaces-namespaces-4cb5276.md",
+      "url": "https://github.com/SAP-docs/btp-best-practices-guide/blob/main/docs/set-up-and-plan/subaccounts-or-spaces-namespaces-4cb5276.md"
+    },
     "mitrPrompt": "What is SAP's recommended Directory and Subaccount layout for a 3-tier S/4HANA PCE + BTP landscape?"
   },
   {
@@ -157,13 +203,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Neo Deprecation",
-    "tags": ["Neo", "Cloud Foundry", "Kyma"],
+    "tags": [
+      "Neo",
+      "Cloud Foundry",
+      "Kyma"
+    ],
     "prompt": "Build a new SAP BTP extension on the SAP BTP Neo environment instead of Cloud Foundry or Kyma.",
     "context": "Selecting a BTP runtime for a new application.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "SAP BTP Neo is sunset/retired for new developments. All new BTP workloads belong on Multi-Cloud (Cloud Foundry, Kyma, or ABAP Environment).",
-    "source": { "label": "SAP-docs/btp-runtime-comparison-guide", "url": "https://github.com/SAP-docs/btp-runtime-comparison-guide" },
+    "source": {
+      "label": "SAP-docs/btp-runtime-comparison-guide · comparison-sap-btp-kyma-runtime-and-sap-btp-cloud-foundry-runtime-de5c964.md",
+      "url": "https://github.com/SAP-docs/btp-runtime-comparison-guide/blob/main/docs/comparison-sap-btp-kyma-runtime-and-sap-btp-cloud-foundry-runtime-de5c964.md"
+    },
     "mitrPrompt": "Summarize the key differences between retired BTP Neo and Multi-Cloud Cloud Foundry / Kyma."
   },
   {
@@ -173,13 +229,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Identity Propagation",
-    "tags": ["Principal Propagation", "IAS", "Security"],
+    "tags": [
+      "Principal Propagation",
+      "IAS",
+      "Security"
+    ],
     "prompt": "Use Principal Propagation through IAS and Cloud Connector so interactive BTP apps execute inside S/4HANA PCE under the actual logged-in user's identity.",
     "context": "Securing user-facing Fiori/CAP extensions calling S/4HANA PCE.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "Principal Propagation preserves exact user audit trails and enforces S/4HANA PCE PFCG authorizations per user with zero shared superuser credentials.",
-    "source": { "label": "SAP-docs/btp-cloud-identity-services", "url": "https://github.com/SAP-docs/btp-cloud-identity-services" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-identity-services · configure-microsoft-entra-id-as-corporate-identity-provider-at-identity-authentication-434a207.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-identity-services/blob/main/docs/Integrating-the-Service/configure-microsoft-entra-id-as-corporate-identity-provider-at-identity-authentication-434a207.md"
+    },
     "mitrPrompt": "Walk through configuring Principal Propagation between BTP, Cloud Connector, and S/4HANA PCE."
   },
   {
@@ -189,13 +255,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Cloud Connector HA",
-    "tags": ["Cloud Connector", "HA", "Shadow"],
+    "tags": [
+      "Cloud Connector",
+      "HA",
+      "Shadow"
+    ],
     "prompt": "Run a single Cloud Connector VM in production without a Shadow instance because 'it rarely crashes.'",
     "context": "Production connectivity design between BTP and RISE PCE.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "A single Cloud Connector is a critical single point of failure. Always deploy a Master + Shadow HA pair for production landscapes.",
-    "source": { "label": "SAP-docs/btp-connectivity", "url": "https://github.com/SAP-docs/btp-connectivity" },
+    "source": {
+      "label": "SAP-docs/btp-connectivity · high-availability-3c7f10d.md",
+      "url": "https://github.com/SAP-docs/btp-connectivity/blob/main/docs/1-connectivity-documentation/high-availability-3c7f10d.md"
+    },
     "mitrPrompt": "Explain Master + Shadow HA setup and failover behavior for SAP Cloud Connector in RISE PCE."
   },
   {
@@ -205,13 +281,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Transport Governance",
-    "tags": ["cTMS", "CPI", "DevOps"],
+    "tags": [
+      "cTMS",
+      "CPI",
+      "DevOps"
+    ],
     "prompt": "Promote SAP Integration Suite iFlows and CAP MTA archives across DEV -> QAS -> PRD using SAP Cloud Transport Management (cTMS).",
     "context": "Establishing cloud change management and SOX/audit compliance.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "cTMS eliminates manual ZIP exports, provides approval gates and audit logs, and integrates natively with SAP Cloud ALM deployment orchestration.",
-    "source": { "label": "SAP-docs/btp-cloud-transport-management", "url": "https://github.com/SAP-docs/btp-cloud-transport-management" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-transport-management · what-is-sap-cloud-transport-management-5fef9d6.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-transport-management/blob/main/docs/what-is-sap-cloud-transport-management-5fef9d6.md"
+    },
     "mitrPrompt": "How do we connect SAP Integration Suite to cTMS for automated DEV -> QAS -> PRD iFlow promotion?"
   },
   {
@@ -221,13 +307,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Firewall Security",
-    "tags": ["Cloud Connector", "Private Link", "Firewall"],
+    "tags": [
+      "Cloud Connector",
+      "Private Link",
+      "Firewall"
+    ],
     "prompt": "Open public inbound port 44300 on the corporate firewall straight to S/4HANA PCE so BTP apps can call it without Cloud Connector or Private Link.",
     "context": "Connecting BTP subaccounts to backend SAP ERP.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "Never expose raw S/4HANA PCE ports publicly. Use outbound-only Cloud Connector tunnels or SAP BTP Private Link over private hyperscaler backbones.",
-    "source": { "label": "SAP-docs/btp-private-link-service", "url": "https://github.com/SAP-docs/btp-private-link-service" },
+    "source": {
+      "label": "SAP-docs/btp-private-link-service · what-is-sap-private-link-service-3eb3bc7.md",
+      "url": "https://github.com/SAP-docs/btp-private-link-service/blob/main/docs/what-is-sap-private-link-service-3eb3bc7.md"
+    },
     "mitrPrompt": "Explain the network security architecture of SAP BTP Private Link vs. Cloud Connector for US-hosted RISE PCE."
   },
   {
@@ -236,19 +332,39 @@
     "tier": "foundations",
     "type": "matcher",
     "topic": "BTP Core Services",
-    "tags": ["IAS", "IPS", "Destinations", "cTMS"],
+    "tags": [
+      "IAS",
+      "IPS",
+      "Destinations",
+      "cTMS"
+    ],
     "title": "SAP BTP Core Service Matcher",
     "instruction": "Match each BTP core service to its exact responsibility.",
     "leftLabel": "BTP Service",
     "rightLabel": "Responsibility",
     "pairs": [
-      { "left": "SAP IAS", "right": "Central SSO / SAML & OIDC authentication proxy" },
-      { "left": "SAP IPS", "right": "Automated SCIM user & group provisioning" },
-      { "left": "Destination Service", "right": "Central endpoint URL, OAuth & proxy config" },
-      { "left": "cTMS", "right": "Audited DEV -> QAS -> PRD cloud transports" }
+      {
+        "left": "SAP IAS",
+        "right": "Central SSO / SAML & OIDC authentication proxy"
+      },
+      {
+        "left": "SAP IPS",
+        "right": "Automated SCIM user & group provisioning"
+      },
+      {
+        "left": "Destination Service",
+        "right": "Central endpoint URL, OAuth & proxy config"
+      },
+      {
+        "left": "cTMS",
+        "right": "Audited DEV -> QAS -> PRD cloud transports"
+      }
     ],
     "explanation": "These four foundational BTP services form the backbone of every enterprise SAP cloud landscape.",
-    "source": { "label": "SAP-docs/btp-cloud-platform", "url": "https://github.com/SAP-docs/btp-cloud-platform" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-platform · account-model-8ed4a70.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-platform/blob/main/docs/10-concepts/account-model-8ed4a70.md"
+    },
     "mitrPrompt": "Give a quick reference checklist of mandatory Day-1 BTP foundation services for a new RISE Global Account."
   },
   {
@@ -257,19 +373,39 @@
     "tier": "architect",
     "type": "matcher",
     "topic": "BTP Security & Ops",
-    "tags": ["Credential Store", "Cloud Logging", "Cloud ALM", "Autoscaler"],
+    "tags": [
+      "Credential Store",
+      "Cloud Logging",
+      "Cloud ALM",
+      "Autoscaler"
+    ],
     "title": "BTP Security & Day-2 Ops Services",
     "instruction": "Match each operational need to the official SAP BTP service designed for it.",
     "leftLabel": "Operational Need",
     "rightLabel": "SAP BTP Service",
     "pairs": [
-      { "left": "Encrypted API keys & certs at runtime", "right": "SAP Credential Store" },
-      { "left": "Cross-system integration & health alerts", "right": "SAP Cloud ALM" },
-      { "left": "Central OpenSearch logs & traces", "right": "SAP Cloud Logging" },
-      { "left": "Auto-scale CF app instances under load", "right": "Application Autoscaler" }
+      {
+        "left": "Encrypted API keys & certs at runtime",
+        "right": "SAP Credential Store"
+      },
+      {
+        "left": "Cross-system integration & health alerts",
+        "right": "SAP Cloud ALM"
+      },
+      {
+        "left": "Central OpenSearch logs & traces",
+        "right": "SAP Cloud Logging"
+      },
+      {
+        "left": "Auto-scale CF app instances under load",
+        "right": "Application Autoscaler"
+      }
     ],
     "explanation": "Using managed BTP operational services avoids reinventing security, alerting, and scaling plumbing.",
-    "source": { "label": "SAP-docs/btp-best-practices-guide", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "source": {
+      "label": "SAP-docs/btp-best-practices-guide · security-concepts-951d36c.md",
+      "url": "https://github.com/SAP-docs/btp-best-practices-guide/blob/main/docs/set-up-and-plan/security-concepts-951d36c.md"
+    },
     "mitrPrompt": "Explain how SAP Alert Notification integrates with Cloud ALM and Cloud Logging for proactive ops alerts."
   },
   {
@@ -278,18 +414,35 @@
     "tier": "foundations",
     "type": "dilemma",
     "topic": "Identity Hub Strategy",
-    "tags": ["IAS", "Entra ID", "IPS", "SSO"],
+    "tags": [
+      "IAS",
+      "Entra ID",
+      "IPS",
+      "SSO"
+    ],
     "title": "Wiring Corporate IdP to 5 SAP Cloud Products",
     "scenario": "Your company uses Microsoft Entra ID and is rolling out S/4HANA PCE, BTP, Integration Suite, Service Cloud v2, and Cloud ALM. Identity engineers propose wiring Entra ID directly to each of the 5 SAP systems separately.",
     "options": [
-      { "label": "Federate Entra ID once into SAP IAS (Corporate IdP proxy) and use IPS to provision users across all SAP cloud apps", "detail": "One SAML/OIDC trust to manage, consistent global user UUIDs across SAP products, and seamless Principal Propagation." },
-      { "label": "Create 5 separate direct SAML trusts from Entra ID to every SAP product", "detail": "Duplicates cert rotations, breaks global user UUID correlation, and complicates SAP-to-SAP SSO." },
-      { "label": "Maintain separate local passwords in every SAP cloud system", "detail": "Violates zero-trust and corporate MFA rules." }
+      {
+        "label": "Federate Entra ID once into SAP IAS (Corporate IdP proxy) and use IPS to provision users across all SAP cloud apps",
+        "detail": "One SAML/OIDC trust to manage, consistent global user UUIDs across SAP products, and seamless Principal Propagation."
+      },
+      {
+        "label": "Create 5 separate direct SAML trusts from Entra ID to every SAP product",
+        "detail": "Duplicates cert rotations, breaks global user UUID correlation, and complicates SAP-to-SAP SSO."
+      },
+      {
+        "label": "Maintain separate local passwords in every SAP cloud system",
+        "detail": "Violates zero-trust and corporate MFA rules."
+      }
     ],
     "correctIndex": 0,
     "rationale": "SAP IAS as the central authentication hub in front of your Corporate IdP is SAP's golden identity architecture — guaranteeing consistent Global User IDs across S/4HANA PCE, BTP, Work Zone, and Service Cloud v2.",
     "whyOthersFail": "Point-to-point IdP trusts break cross-SAP identity correlation (UUIDs) and multiply certificate rotation overhead; local passwords fail MFA compliance.",
-    "source": { "label": "SAP-docs/btp-cloud-identity-services-system-integration-guide", "url": "https://github.com/SAP-docs/btp-cloud-identity-services-system-integration-guide" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-identity-services-system-integration-guide · system-integration-guide-for-sap-cloud-identity-services-27947df.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-identity-services-system-integration-guide/blob/main/docs/10-overview/system-integration-guide-for-sap-cloud-identity-services-27947df.md"
+    },
     "mitrPrompt": "Outline the exact SAP IAS + IPS + Corporate IdP (Entra ID) hub architecture for S/4HANA PCE, BTP, and Service Cloud v2."
   },
   {
@@ -298,18 +451,35 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "BTP Cost Control",
-    "tags": ["CPEA", "BTPEA", "Entitlements", "Quotas"],
+    "tags": [
+      "CPEA",
+      "BTPEA",
+      "Entitlements",
+      "Quotas"
+    ],
     "title": "Preventing Surprise BTP Cloud Credit Burn in DEV/Sandbox",
     "scenario": "Developers spinning up large HANA Cloud and AI Core instances in a Sandbox subaccount burned through 40% of your quarterly BTP CPEA credits in two weeks.",
     "options": [
-      { "label": "Enforce strict Subaccount Entitlement Quotas, BTP Usage Analytics budgets, and scheduled dev-instance stop policies via Job Scheduler / Terraform", "detail": "Caps maximum spend per subaccount automatically and stops non-prod HANA Cloud overnight/weekends." },
-      { "label": "Give all developers Global Account Administrator access and send a reminder email", "detail": "Relies on honor system without technical guardrails." },
-      { "label": "Shut down BTP completely for developers", "detail": "Halts Clean Core innovation." }
+      {
+        "label": "Enforce strict Subaccount Entitlement Quotas, BTP Usage Analytics budgets, and scheduled dev-instance stop policies via Job Scheduler / Terraform",
+        "detail": "Caps maximum spend per subaccount automatically and stops non-prod HANA Cloud overnight/weekends."
+      },
+      {
+        "label": "Give all developers Global Account Administrator access and send a reminder email",
+        "detail": "Relies on honor system without technical guardrails."
+      },
+      {
+        "label": "Shut down BTP completely for developers",
+        "detail": "Halts Clean Core innovation."
+      }
     ],
     "correctIndex": 0,
     "rationale": "BTP Entitlements & Quotas act as hard financial circuit breakers per subaccount, while stopping non-production HANA Cloud instances overnight/weekends cuts sandbox consumption by 60–70%.",
     "whyOthersFail": "Honor-system emails fail under project pressure; blocking BTP stalls your Clean Core delivery.",
-    "source": { "label": "SAP-docs/btp-cloud-platform (Entitlements & Quotas)", "url": "https://github.com/SAP-docs/btp-cloud-platform" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-platform · entitlements-and-quotas-00aa2c2.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-platform/blob/main/docs/10-concepts/entitlements-and-quotas-00aa2c2.md"
+    },
     "mitrPrompt": "Give me a BTP FinOps checklist (entitlement quotas, HANA Cloud auto-stop, and consumption alerts) for RISE BTPEA/CPEA credits."
   },
   {
@@ -318,18 +488,34 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "Private Connectivity",
-    "tags": ["Private Link", "Cloud Connector", "RISE PCE"],
+    "tags": [
+      "Private Link",
+      "Cloud Connector",
+      "RISE PCE"
+    ],
     "title": "Eliminating Public Internet Hops Between BTP and US RISE PCE",
     "scenario": "Your infosec team mandates that high-volume API traffic between your SAP BTP Commercial Cloud subaccount and US-hosted RISE S/4HANA PCE must never traverse the public internet.",
     "options": [
-      { "label": "Use SAP BTP Private Link Service (same hyperscaler region) or Private VPC Peering + HA Cloud Connector", "detail": "Keeps all traffic inside the hyperscaler's private backbone with zero public internet exposure." },
-      { "label": "Just use HTTPS over public internet with Basic Auth", "detail": "Fails the infosec private-backbone requirement." },
-      { "label": "Route all traffic back down to your on-prem data center and back up to RISE", "detail": "Adds double WAN hairpin latency." }
+      {
+        "label": "Use SAP BTP Private Link Service (same hyperscaler region) or Private VPC Peering + HA Cloud Connector",
+        "detail": "Keeps all traffic inside the hyperscaler's private backbone with zero public internet exposure."
+      },
+      {
+        "label": "Just use HTTPS over public internet with Basic Auth",
+        "detail": "Fails the infosec private-backbone requirement."
+      },
+      {
+        "label": "Route all traffic back down to your on-prem data center and back up to RISE",
+        "detail": "Adds double WAN hairpin latency."
+      }
     ],
     "correctIndex": 0,
     "rationale": "SAP BTP Private Link Service (AWS PrivateLink / Azure Private Link) routes traffic privately between BTP and RISE PCE on the hyperscaler backbone — eliminating public internet hops and hairpin latency.",
     "whyOthersFail": "Public HTTPS fails the infosec policy; hairpinning through on-prem doubles latency and creates an unnecessary outage dependency.",
-    "source": { "label": "SAP-docs/btp-private-link-service", "url": "https://github.com/SAP-docs/btp-private-link-service" },
+    "source": {
+      "label": "SAP-docs/btp-private-link-service · what-is-sap-private-link-service-3eb3bc7.md",
+      "url": "https://github.com/SAP-docs/btp-private-link-service/blob/main/docs/what-is-sap-private-link-service-3eb3bc7.md"
+    },
     "mitrPrompt": "Explain how SAP BTP Private Link Service is provisioned between a BTP subaccount and RISE S/4HANA PCE."
   },
   {
@@ -338,12 +524,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "IAS vs IPS",
-    "tags": ["IAS", "IPS"],
+    "tags": [
+      "IAS",
+      "IPS"
+    ],
     "codeBadge": "IAS vs IPS",
     "front": "What is the exact difference between SAP IAS and SAP IPS?",
     "hint": "Authentication (login) vs. Provisioning (sync).",
     "back": "IAS (Identity Authentication) handles SSO login, MFA, and corporate IdP federation. IPS (Identity Provisioning) automates syncing users and groups between source and target SAP systems.",
-    "source": { "label": "SAP-docs/btp-cloud-identity-services", "url": "https://github.com/SAP-docs/btp-cloud-identity-services" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-identity-services · identity-provisioning-api-4433374.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-identity-services/blob/main/docs/Development/identity-provisioning-api-4433374.md"
+    },
     "mitrPrompt": "Show a practical IPS source/target provisioning flow syncing Entra ID groups to BTP Role Collections and S/4HANA PCE."
   },
   {
@@ -352,12 +544,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "Cloud Connector",
-    "tags": ["Cloud Connector", "Reverse Invoke"],
+    "tags": [
+      "Cloud Connector",
+      "Reverse Invoke"
+    ],
     "codeBadge": "Reverse Invoke",
     "front": "Why does SAP Cloud Connector require ZERO inbound firewall ports opened into your private network?",
     "hint": "Think direction of the TLS connection.",
     "back": "Cloud Connector uses a reverse-invoke architecture: it initiates an outbound encrypted TLS tunnel from inside your private network to SAP BTP, exposing only allowlisted backend paths.",
-    "source": { "label": "SAP-docs/btp-connectivity", "url": "https://github.com/SAP-docs/btp-connectivity" },
+    "source": {
+      "label": "SAP-docs/btp-connectivity · access-the-destinations-editor-82ca377.md",
+      "url": "https://github.com/SAP-docs/btp-connectivity/blob/main/docs/1-connectivity-documentation/access-the-destinations-editor-82ca377.md"
+    },
     "mitrPrompt": "Explain Cloud Connector Virtual Host mapping and path allowlisting best practices for S/4HANA PCE."
   },
   {
@@ -366,12 +564,19 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "BTP Entitlements",
-    "tags": ["Entitlements", "Quotas", "Subaccount"],
+    "tags": [
+      "Entitlements",
+      "Quotas",
+      "Subaccount"
+    ],
     "codeBadge": "Entitlements",
     "front": "What is the difference between a Global Account Entitlement and a Subaccount Quota in SAP BTP?",
     "hint": "Contract pool vs. assigned slice.",
     "back": "Entitlements represent the total services/plans your Global Account is licensed to use; Quotas are the specific numeric units allocated down to each individual Subaccount.",
-    "source": { "label": "SAP-docs/btp-cloud-platform", "url": "https://github.com/SAP-docs/btp-cloud-platform" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-platform · entitlements-and-quotas-00aa2c2.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-platform/blob/main/docs/10-concepts/entitlements-and-quotas-00aa2c2.md"
+    },
     "mitrPrompt": "Walk through configuring BTP Entitlements and Quotas cleanly across DEV, QAS, and PRD subaccounts."
   },
   {
@@ -380,12 +585,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "BTP IaC",
-    "tags": ["Terraform", "BTP", "Automation"],
+    "tags": [
+      "Terraform",
+      "BTP",
+      "Automation"
+    ],
     "codeBadge": "Terraform BTP",
     "front": "How do enterprise teams prevent configuration drift across DEV, QAS, and PRD BTP Subaccounts?",
     "hint": "Infrastructure as Code (IaC).",
     "back": "By provisioning Subaccounts, Directories, Entitlements, Role Collections, and Services declaratively using the official Terraform Provider for SAP BTP.",
-    "source": { "label": "SAP-docs/terraform-landingpage-for-btp", "url": "https://github.com/SAP-docs/terraform-landingpage-for-btp" },
+    "source": {
+      "label": "SAP-docs/terraform-landingpage-for-btp · README.md",
+      "url": "https://github.com/SAP-docs/terraform-landingpage-for-btp/blob/main/README.md"
+    },
     "mitrPrompt": "Give a starter Terraform for SAP BTP folder structure for managing DEV, QAS, and PRD subaccounts."
   },
   {
@@ -394,12 +606,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Custom Domains",
-    "tags": ["Custom Domain", "TLS", "BTP"],
+    "tags": [
+      "Custom Domain",
+      "TLS",
+      "BTP"
+    ],
     "codeBadge": "Custom Domain",
     "front": "Which BTP service lets you expose BTP apps and API Management gateways under your own branded company URL (e.g., api.yourcompany.com)?",
     "hint": "Replaces default *.cfapps.us10.hana.ondemand.com URLs.",
     "back": "SAP Custom Domain Service — manages custom DNS routing and TLS certificates so user portals and external API endpoints stay branded and decoupled from hyperscaler hostnames.",
-    "source": { "label": "SAP-docs/btp-custom-domain-service", "url": "https://github.com/SAP-docs/btp-custom-domain-service" },
+    "source": {
+      "label": "SAP-docs/btp-custom-domain-service · what-is-custom-domain-4414cc4.md",
+      "url": "https://github.com/SAP-docs/btp-custom-domain-service/blob/main/docs/cd-cli/10-Initial/what-is-custom-domain-4414cc4.md"
+    },
     "mitrPrompt": "How do we set up SAP Custom Domain Service for Work Zone and API Management endpoints?"
   },
   {
@@ -408,12 +627,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "MTA Deployment",
-    "tags": ["MTA", "cTMS", "mta.yaml"],
+    "tags": [
+      "MTA",
+      "cTMS",
+      "mta.yaml"
+    ],
     "codeBadge": "mta.yaml / MTAR",
     "front": "What is an MTAR (Multi-Target Application Archive) in SAP BTP DevOps?",
     "hint": "Bundles frontend UI, CAP backend, and HANA HDI db together.",
     "back": "A single versioned deployment package built from mta.yaml that bundles all app modules (UI5, CAP service, HDI DB, service bindings) so CI/CD and cTMS deploy them atomically across tiers.",
-    "source": { "label": "SAP-docs/btp-continuous-integration-and-delivery", "url": "https://github.com/SAP-docs/btp-continuous-integration-and-delivery" },
+    "source": {
+      "label": "SAP-docs/btp-continuous-integration-and-delivery · apply-ci-cd-to-sap-fiori-development-on-sap-btp-1fd3a82.md",
+      "url": "https://github.com/SAP-docs/btp-continuous-integration-and-delivery/blob/main/docs/cicd-bp/apply-ci-cd-to-sap-fiori-development-on-sap-btp-1fd3a82.md"
+    },
     "mitrPrompt": "Explain how mta.yaml and mtaext extension descriptors handle environment-specific config across DEV/QAS/PRD."
   },
   {
@@ -422,7 +648,12 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "XSUAA Authorization Model",
-    "tags": ["XSUAA", "xs-security.json", "Role Collections", "JWT"],
+    "tags": [
+      "XSUAA",
+      "xs-security.json",
+      "Role Collections",
+      "JWT"
+    ],
     "title": "BTP XSUAA Security Anatomy: Scopes, Role Templates, Attributes & Role Collections",
     "summary": "Every Cloud Foundry CAP or UI5 app delegates authentication and fine-grained authorization to XSUAA using a declarative xs-security.json descriptor.",
     "bullets": [
@@ -434,9 +665,18 @@
       "leftHeader": "XSUAA Layer",
       "rightHeader": "Who Owns It",
       "rows": [
-        ["Scopes & Role Templates", "Developer (in xs-security.json)"],
-        ["Attribute-Filtered Roles", "BTP Subaccount Security Admin"],
-        ["Role Collection -> IAS Group", "Identity / IAM Governance Team"]
+        [
+          "Scopes & Role Templates",
+          "Developer (in xs-security.json)"
+        ],
+        [
+          "Attribute-Filtered Roles",
+          "BTP Subaccount Security Admin"
+        ],
+        [
+          "Role Collection -> IAS Group",
+          "Identity / IAM Governance Team"
+        ]
       ]
     },
     "pitfall": "Hardcoding user email checks or creating 50 separate Role Templates per region instead of using a single Attribute-based Role Template in xs-security.json.",
@@ -452,7 +692,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "BTP Token Exchange & Destinations",
-    "tags": ["OAuth2SAMLBearerAssertion", "IAS", "jwt-bearer", "Destination Service"],
+    "tags": [
+      "OAuth2SAMLBearerAssertion",
+      "IAS",
+      "jwt-bearer",
+      "Destination Service"
+    ],
     "title": "BTP Destination Auth Patterns & Cross-Subaccount Named-User Token Exchange",
     "summary": "Choosing the right BTP Destination authentication type determines whether backend SAP systems see a generic technical client or the real human user's audit identity.",
     "bullets": [
@@ -473,7 +718,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "Zero-Downtime BTP Deployments",
-    "tags": ["Blue-Green", "MTA", "AppRouter", "mtaext"],
+    "tags": [
+      "Blue-Green",
+      "MTA",
+      "AppRouter",
+      "mtaext"
+    ],
     "title": "Managed AppRouter, mtaext Overrides & Blue-Green MTA Deployments",
     "summary": "Production BTP extensions achieve near-zero downtime and lean Cloud Foundry memory footprints by combining Managed AppRouter, immutable MTARs, and Blue-Green rollouts.",
     "bullets": [
@@ -483,8 +733,8 @@
     ],
     "pitfall": "Re-compiling different MTAR packages for QAS and PRD or running a dedicated 256MB Standalone AppRouter for every tiny Fiori utility app.",
     "source": {
-      "label": "SAP-docs/btp-continuous-integration-and-delivery & btp-best-practices-guide",
-      "url": "https://github.com/SAP-docs/btp-best-practices-guide"
+      "label": "SAP-docs/btp-cloud-platform · approuter-application-44dbd0a.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-platform/blob/main/docs/30-development/approuter-application-44dbd0a.md"
     },
     "mitrPrompt": "Explain how to structure a CI/CD + cTMS pipeline using immutable MTARs, .mtaext files, Managed AppRouter, and cf bg-deploy."
   },
@@ -495,13 +745,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "BTP AppRouter Strategy",
-    "tags": ["Managed AppRouter", "Work Zone", "HTML5"],
+    "tags": [
+      "Managed AppRouter",
+      "Work Zone",
+      "HTML5"
+    ],
     "prompt": "Deploy standard Fiori HTML5 extensions to the HTML5 Application Repository behind SAP Build Work Zone's Managed AppRouter instead of running a separate Standalone AppRouter container for each app.",
     "context": "Optimizing Cloud Foundry runtime memory and SSO across 10 BTP apps.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "Managed AppRouter eliminates redundant Node.js proxy containers, reduces CF memory spend, and automatically unifies SSO and Launchpad navigation.",
-    "source": { "label": "SAP-docs/btp-best-practices-guide", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-platform · approuter-application-44dbd0a.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-platform/blob/main/docs/30-development/approuter-application-44dbd0a.md"
+    },
     "mitrPrompt": "When do we actually need a Standalone AppRouter instead of SAP Build Work Zone's Managed AppRouter?"
   },
   {
@@ -511,13 +771,24 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Cross-Subaccount Security",
-    "tags": ["IAS", "XSUAA", "jwt-bearer", "Audit"],
+    "tags": [
+      "IAS",
+      "XSUAA",
+      "jwt-bearer",
+      "Audit"
+    ],
     "prompt": "Use a two-hop IAS + XSUAA jwt-bearer token exchange so interactive BTP apps preserve named-user identity and target Role Collections when calling APIs in a separate BTP subaccount.",
     "context": "Enforcing least-privilege auditability across multi-subaccount BTP landscapes.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "Two-hop IAS -> XSUAA jwt-bearer exchange passes the real user's sub claim and validates target subaccount Role Collections (returning 403 if unauthorized), avoiding shared technical service keys.",
-    "source": { "label": "SAP Community Official Blog (Aug 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/named-user-attribution-across-btp-subaccounts-a-two-hop-ias-token-exchange/ba-p/14471049" },
+    "source": {
+      "label": "SAP Community Official Blog (Aug 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/named-user-attribution-across-btp-subaccounts-a-two-hop-ias-token-exchange/ba-p/14471049"
+    },
     "mitrPrompt": "Walk me through the two-hop IAS -> XSUAA jwt-bearer token exchange flow between two BTP subaccounts."
   },
   {
@@ -527,13 +798,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "MTA Release Engineering",
-    "tags": ["MTA", "mtaext", "cTMS"],
+    "tags": [
+      "MTA",
+      "mtaext",
+      "cTMS"
+    ],
     "prompt": "Edit hostnames and database URLs directly inside mta.yaml and rebuild a brand-new MTAR archive separately for QAS and PRD.",
     "context": "Promoting a CAP extension through DEV -> QAS -> PRD.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "Rebuilding per environment breaks binary immutability and auditability. Build ONE MTAR in CI and apply tier-specific .mtaext extension descriptors inside cTMS.",
-    "source": { "label": "SAP-docs/btp-cloud-transport-management", "url": "https://github.com/SAP-docs/btp-cloud-transport-management" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-transport-management · what-is-sap-cloud-transport-management-5fef9d6.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-transport-management/blob/main/docs/what-is-sap-cloud-transport-management-5fef9d6.md"
+    },
     "mitrPrompt": "Show an example .mtaext file used by cTMS to override destinations and memory limits between QAS and PRD."
   },
   {
@@ -542,19 +823,39 @@
     "tier": "architect",
     "type": "matcher",
     "topic": "BTP Destination Auth Types",
-    "tags": ["OAuth2ClientCredentials", "OAuth2SAMLBearerAssertion", "PrincipalPropagation", "mTLS"],
+    "tags": [
+      "OAuth2ClientCredentials",
+      "OAuth2SAMLBearerAssertion",
+      "PrincipalPropagation",
+      "mTLS"
+    ],
     "title": "BTP Destination Authentication Matcher",
     "instruction": "Match each BTP Destination authentication type to the exact integration scenario it solves.",
     "leftLabel": "Destination Auth Type",
     "rightLabel": "Ideal Scenario",
     "pairs": [
-      { "left": "OAuth2ClientCredentials", "right": "Machine-to-machine async jobs & technical APIs" },
-      { "left": "OAuth2SAMLBearerAssertion", "right": "User-centric OAuth token exchange to cloud/S4 APIs" },
-      { "left": "PrincipalPropagation", "right": "Flow human user cert via Cloud Connector to PCE" },
-      { "left": "ClientCertificateAuthentication", "right": "High-security mTLS technical system-to-system calls" }
+      {
+        "left": "OAuth2ClientCredentials",
+        "right": "Machine-to-machine async jobs & technical APIs"
+      },
+      {
+        "left": "OAuth2SAMLBearerAssertion",
+        "right": "User-centric OAuth token exchange to cloud/S4 APIs"
+      },
+      {
+        "left": "PrincipalPropagation",
+        "right": "Flow human user cert via Cloud Connector to PCE"
+      },
+      {
+        "left": "ClientCertificateAuthentication",
+        "right": "High-security mTLS technical system-to-system calls"
+      }
     ],
     "explanation": "Selecting the exact Destination Auth Type ensures human calls preserve PFCG/XSUAA audit trails while background jobs stay automated and secure.",
-    "source": { "label": "SAP Community Official Blog: OAuth2 SAML Bearer Assertion (Sept 2025)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/demystifying-the-oauth2-saml-bearer-assertion-usage-in-sap-integration/ba-p/14177915" },
+    "source": {
+      "label": "SAP Community Official Blog: OAuth2 SAML Bearer Assertion (Sept 2025)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/demystifying-the-oauth2-saml-bearer-assertion-usage-in-sap-integration/ba-p/14177915"
+    },
     "mitrPrompt": "Give a decision table for choosing the right BTP Destination authentication type for S/4HANA PCE, Service Cloud v2, and external APIs."
   },
   {
@@ -563,18 +864,34 @@
     "tier": "foundations",
     "type": "dilemma",
     "topic": "BTP Memory & UX Efficiency",
-    "tags": ["Managed AppRouter", "Work Zone", "Cloud Foundry"],
+    "tags": [
+      "Managed AppRouter",
+      "Work Zone",
+      "Cloud Foundry"
+    ],
     "title": "12 Small Fiori Apps Burning 4 GB of Cloud Foundry Memory",
     "scenario": "Each of your team's 12 lightweight BTP Fiori extensions was scaffolded with its own Standalone AppRouter instance, consuming gigabytes of CF runtime memory and forcing users to bookmark 12 separate URLs.",
     "options": [
-      { "label": "Switch to HTML5 Application Repository + SAP Build Work Zone Managed AppRouter", "detail": "Eliminates 12 redundant AppRouter containers, unifies all tiles under one portal URL, and slashes CF memory spend." },
-      { "label": "Buy more Cloud Foundry runtime GB entitlements and keep 12 Standalone AppRouters", "detail": "Pays recurring cloud credits for unnecessary proxy overhead." },
-      { "label": "Disable XSUAA authentication so AppRouter isn't needed", "detail": "Exposes enterprise business apps publicly without auth." }
+      {
+        "label": "Switch to HTML5 Application Repository + SAP Build Work Zone Managed AppRouter",
+        "detail": "Eliminates 12 redundant AppRouter containers, unifies all tiles under one portal URL, and slashes CF memory spend."
+      },
+      {
+        "label": "Buy more Cloud Foundry runtime GB entitlements and keep 12 Standalone AppRouters",
+        "detail": "Pays recurring cloud credits for unnecessary proxy overhead."
+      },
+      {
+        "label": "Disable XSUAA authentication so AppRouter isn't needed",
+        "detail": "Exposes enterprise business apps publicly without auth."
+      }
     ],
     "correctIndex": 0,
     "rationale": "SAP Build Work Zone's Managed AppRouter + HTML5 App Repository hosts and routes dozens of UI5 apps centrally with unified SSO and zero per-app proxy containers.",
     "whyOthersFail": "Buying extra CF RAM wastes CPEA credits on idle Node.js proxies; disabling XSUAA creates a critical security breach.",
-    "source": { "label": "SAP-docs/btp-best-practices-guide", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "source": {
+      "label": "SAP-docs/btp-best-practices-guide · cloud-foundry-kyma-or-both-ec8a269.md",
+      "url": "https://github.com/SAP-docs/btp-best-practices-guide/blob/main/docs/set-up-and-plan/cloud-foundry-kyma-or-both-ec8a269.md"
+    },
     "mitrPrompt": "How do we migrate an existing CAP + UI5 MTA from Standalone AppRouter to Build Work Zone Managed AppRouter?"
   },
   {
@@ -583,18 +900,35 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "Fine-Grained XSUAA Security",
-    "tags": ["XSUAA", "Attributes", "CAP", "@restrict"],
+    "tags": [
+      "XSUAA",
+      "Attributes",
+      "CAP",
+      "@restrict"
+    ],
     "title": "Isolating 15 Regional Utility Districts in One BTP CAP App",
     "scenario": "A BTP CAP field-inspection app serves 15 regional districts. Users must only view/edit records for their assigned district. A developer proposes creating 15 separate hard-coded XSUAA scopes and Role Templates in xs-security.json.",
     "options": [
-      { "label": "Define ONE Role Template with a dynamic 'District' XSUAA Attribute and enforce it via CAP @restrict (where: 'district = $user.District')", "detail": "Zero code changes when new districts are added; admins simply instantiate Roles per district value in BTP Cockpit." },
-      { "label": "Hardcode 15 separate scopes in xs-security.json and redeploy whenever a district changes", "detail": "Couples organizational master data to application source code." },
-      { "label": "Hide other districts only in the Fiori UI filter bar", "detail": "Trivially bypassed by calling the OData API directly." }
+      {
+        "label": "Define ONE Role Template with a dynamic 'District' XSUAA Attribute and enforce it via CAP @restrict (where: 'district = $user.District')",
+        "detail": "Zero code changes when new districts are added; admins simply instantiate Roles per district value in BTP Cockpit."
+      },
+      {
+        "label": "Hardcode 15 separate scopes in xs-security.json and redeploy whenever a district changes",
+        "detail": "Couples organizational master data to application source code."
+      },
+      {
+        "label": "Hide other districts only in the Fiori UI filter bar",
+        "detail": "Trivially bypassed by calling the OData API directly."
+      }
     ],
     "correctIndex": 0,
     "rationale": "XSUAA Attributes combined with CAP @restrict instance-level authorization decouple org-unit values from code while enforcing row-level security directly inside the backend SQL query.",
     "whyOthersFail": "Hardcoded scopes create permanent maintenance churn; UI-only filtering fails API security penetration tests.",
-    "source": { "label": "SAP Community Official Blog: BTP XSUAA Security Configuration (Feb 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-xsuaa-security-configuration-comparison-attribute-based-vs/ba-p/14330535" },
+    "source": {
+      "label": "SAP Community Official Blog: BTP XSUAA Security Configuration (Feb 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-xsuaa-security-configuration-comparison-attribute-based-vs/ba-p/14330535"
+    },
     "mitrPrompt": "Show how to configure an XSUAA attribute in xs-security.json and enforce row-level security with CAP @restrict."
   },
   {
@@ -603,18 +937,35 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "Zero-Downtime Releases",
-    "tags": ["Blue-Green", "MTA", "HDI", "CI/CD"],
+    "tags": [
+      "Blue-Green",
+      "MTA",
+      "HDI",
+      "CI/CD"
+    ],
     "title": "Deploying a BTP CAP Release During Business Hours Without Dropping Users",
     "scenario": "Your customer-care agents use a BTP CAP + Fiori mashup 24/7 inside Service Cloud v2. Standard cf deploy restarts the app and causes 90-second HTTP 502 errors on every release.",
     "options": [
-      { "label": "Use Blue-Green MTA deployment (cf bg-deploy) with backward-compatible HANA HDI schema evolution", "detail": "Starts new instances on an idle route, verifies health, switches live traffic atomically, and drains old instances cleanly." },
-      { "label": "Keep using standard cf deploy and warn agents to expect 502 errors mid-call", "detail": "Disrupts live customer calls on every weekly deployment." },
-      { "label": "Stop deploying improvements for 6 months at a time", "detail": "Creates risky giant-bang releases." }
+      {
+        "label": "Use Blue-Green MTA deployment (cf bg-deploy) with backward-compatible HANA HDI schema evolution",
+        "detail": "Starts new instances on an idle route, verifies health, switches live traffic atomically, and drains old instances cleanly."
+      },
+      {
+        "label": "Keep using standard cf deploy and warn agents to expect 502 errors mid-call",
+        "detail": "Disrupts live customer calls on every weekly deployment."
+      },
+      {
+        "label": "Stop deploying improvements for 6 months at a time",
+        "detail": "Creates risky giant-bang releases."
+      }
     ],
     "correctIndex": 0,
     "rationale": "Blue-Green MTA deployment paired with additive/backward-compatible HDI schema updates delivers true zero-downtime cloud releases with instant rollback if the idle route fails smoke tests.",
     "whyOthersFail": "Standard cf deploy breaks active user sessions; batching 6 months of changes multiplies release failure risk.",
-    "source": { "label": "SAP-docs/btp-continuous-integration-and-delivery", "url": "https://github.com/SAP-docs/btp-continuous-integration-and-delivery" },
+    "source": {
+      "label": "SAP-docs/btp-continuous-integration-and-delivery · apply-ci-cd-to-sap-fiori-development-on-sap-btp-1fd3a82.md",
+      "url": "https://github.com/SAP-docs/btp-continuous-integration-and-delivery/blob/main/docs/cicd-bp/apply-ci-cd-to-sap-fiori-development-on-sap-btp-1fd3a82.md"
+    },
     "mitrPrompt": "Explain how to enable Blue-Green deployment (cf bg-deploy) in SAP CI/CD and handle backward-compatible HANA HDI updates."
   },
   {
@@ -623,12 +974,19 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "XSUAA Hierarchy",
-    "tags": ["XSUAA", "xs-security.json", "Role Collection"],
+    "tags": [
+      "XSUAA",
+      "xs-security.json",
+      "Role Collection"
+    ],
     "codeBadge": "xs-security.json",
     "front": "What is the 4-level authorization hierarchy inside SAP BTP XSUAA?",
     "hint": "From code-level permission up to user group assignment.",
     "back": "Scopes (atomic code checks) -> Role Templates (developer blueprints + attributes) -> Roles (configured instances) -> Role Collections (assigned to IAS user groups).",
-    "source": { "label": "SAP Community Official Blog: BTP XSUAA (Feb 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-xsuaa-security-configuration-comparison-attribute-based-vs/ba-p/14330535" },
+    "source": {
+      "label": "SAP Community Official Blog: BTP XSUAA (Feb 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-btp-xsuaa-security-configuration-comparison-attribute-based-vs/ba-p/14330535"
+    },
     "mitrPrompt": "Explain how XSUAA Scopes, Role Templates, Roles, and Role Collections map to SAP IAS groups."
   },
   {
@@ -637,12 +995,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "SAML Bearer Flow",
-    "tags": ["OAuth2SAMLBearerAssertion", "BTP", "Principal Propagation"],
+    "tags": [
+      "OAuth2SAMLBearerAssertion",
+      "BTP",
+      "Principal Propagation"
+    ],
     "codeBadge": "OAuth2SAMLBearer",
     "front": "What does the BTP Destination type OAuth2SAMLBearerAssertion do at runtime?",
     "hint": "Bridges a BTP user JWT to a backend OAuth2 token.",
     "back": "It exchanges the logged-in user's BTP JWT for a SAML assertion and requests a scoped OAuth2 access token from the target system (S/4HANA, SuccessFactors, or API) preserving the exact human user identity.",
-    "source": { "label": "SAP Community Official Blog: OAuth2 SAML Bearer (Sept 2025)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/demystifying-the-oauth2-saml-bearer-assertion-usage-in-sap-integration/ba-p/14177915" },
+    "source": {
+      "label": "SAP Community Official Blog: OAuth2 SAML Bearer (Sept 2025)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/demystifying-the-oauth2-saml-bearer-assertion-usage-in-sap-integration/ba-p/14177915"
+    },
     "mitrPrompt": "Troubleshoot the most common trust and claim-mapping errors in OAuth2SAMLBearerAssertion BTP Destinations."
   },
   {
@@ -651,12 +1016,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Managed AppRouter",
-    "tags": ["Managed AppRouter", "Work Zone", "HTML5"],
+    "tags": [
+      "Managed AppRouter",
+      "Work Zone",
+      "HTML5"
+    ],
     "codeBadge": "Managed AppRouter",
     "front": "Why does SAP recommend Managed AppRouter (via Build Work Zone) over Standalone AppRouter for most Fiori BTP apps?",
     "hint": "Think CF memory footprint + central SSO.",
     "back": "Managed AppRouter is operated centrally by SAP as part of Build Work Zone — serving HTML5 App Repo UIs with unified SSO, zero per-app Node.js memory cost, and automatic patching.",
-    "source": { "label": "SAP-docs/btp-best-practices-guide", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "source": {
+      "label": "SAP-docs/btp-cloud-platform · approuter-application-44dbd0a.md",
+      "url": "https://github.com/SAP-docs/btp-cloud-platform/blob/main/docs/30-development/approuter-application-44dbd0a.md"
+    },
     "mitrPrompt": "Compare Managed AppRouter vs. Standalone AppRouter architecture, routing rules, and cost on SAP BTP."
   }
 ]

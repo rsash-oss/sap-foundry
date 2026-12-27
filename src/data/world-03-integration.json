@@ -63,8 +63,8 @@
     ],
     "pitfall": "Treating Integration Suite as only a 1-to-1 PI/PO lift-and-shift box instead of leveraging API Management, Event Mesh, and standard content packages.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · security-aspects-of-data-data-flow-for-event-mesh-8713813.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite/60-Security/security-aspects-of-data-data-flow-for-event-mesh-8713813.md"
     },
     "mitrPrompt": "Which SAP Integration Suite capabilities should we activate first for S/4HANA PCE and Service Cloud v2?"
   },
@@ -107,8 +107,8 @@
     },
     "pitfall": "Exposing dozens of S/4HANA PCE OData endpoints directly without spike arrest — one misconfigured retry loop in an external ESB can exhaust S/4HANA dialog work processes.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite & SAP Architecture Center",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · security-aspects-of-data-data-flow-for-api-management-27a7f63.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite/60-Security/security-aspects-of-data-data-flow-for-api-management-27a7f63.md"
     },
     "mitrPrompt": "Compare SAP Integration Suite API Management as gateway vs. direct OData exposure for S/4HANA PCE <-> IBM webMethods in our landscape."
   },
@@ -132,8 +132,8 @@
     ],
     "pitfall": "Doing a blind 1:1 technical lift of legacy PI/PO dual-stack/ccBPM interfaces without checking if S/4HANA PCE now offers a native Business Event or modern SOAP/OData web service.",
     "source": {
-      "label": "SAP-docs/btp-process-orchestration-migration-guide",
-      "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide"
+      "label": "SAP-docs/btp-process-orchestration-migration-guide · scenario-and-object-assessment-1e83249.md",
+      "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide/blob/main/docs/70-interface-migration/scenario-and-object-assessment-1e83249.md"
     },
     "mitrPrompt": "Walk through SAP's PI/PO Migration Assessment tool and compare Cloud Integration vs. Edge Integration Cell vs. direct web services for retiring PI/PO."
   },
@@ -158,8 +158,8 @@
     ],
     "pitfall": "Allowing developers to clone 'just one more Z_RFC' during the migration crunch — turning temporary technical debt into permanent post-go-live maintenance.",
     "source": {
-      "label": "SAP API Style Guide & Clean Core Integration Guide",
-      "url": "https://github.com/SAP-docs/api-style-guide"
+      "label": "SAP-docs/api-style-guide · naming-guidelines-for-rest-and-odata-apis-2595734.md",
+      "url": "https://github.com/SAP-docs/api-style-guide/blob/main/docs/20-api-naming-guidelines/naming-guidelines-for-rest-and-odata-apis-2595734.md"
     },
     "mitrPrompt": "Validate our phased RFC retirement roadmap for S/4HANA PCE and list the exact SAP Clean Core API protocols to replace RFC."
   },
@@ -202,8 +202,8 @@
     },
     "pitfall": "Stuffing massive full-document payloads (or sensitive PII) inside notification events instead of keeping thin CloudEvents with OData callback.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite & SAP Architecture Center",
-      "url": "https://architecture.learning.sap.com/"
+      "label": "SAP Architecture Center · Event-Driven Architecture & SAP EDA",
+      "url": "https://architecture.learning.sap.com/docs/ref-arch/59c1f6"
     },
     "mitrPrompt": "Explain how S/4HANA PCE Enterprise Event Enablement works with SAP Event Mesh vs. Advanced Event Mesh."
   },
@@ -229,8 +229,8 @@
     ],
     "pitfall": "Leaving Trace log level enabled on production iFlows or chaining synchronous HTTP calls across 3 systems without timeouts/JMS decoupling.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite (Optimize Performance)",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · apply-the-retry-pattern-with-jms-queue-da17d2d.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/apply-the-retry-pattern-with-jms-queue-da17d2d.md"
     },
     "mitrPrompt": "Share a production checklist for designing resilient, high-throughput SAP Cloud Integration (CPI) iFlows."
   },
@@ -254,8 +254,8 @@
     ],
     "pitfall": "Copying and modifying a standard Service Cloud v2 iFlow into a custom version — forfeiting SAP bug fixes, new fields, and security patches forever.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite (Standard Content Extensibility)",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · optimize-performance-491c80d.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/optimize-performance-491c80d.md"
     },
     "mitrPrompt": "Explain the Pre-Exit / Post-Exit ProcessDirect pattern for lightly enhancing standard SAP Integration Suite iFlows."
   },
@@ -280,8 +280,8 @@
     "correctIndex": 1,
     "explanation": "SAP pre-delivered CPI content with ProcessDirect Exits keeps standard SAP-to-SAP integrations upgrade-safe and cuts build/maintenance effort dramatically.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · optimize-performance-491c80d.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/optimize-performance-491c80d.md"
     },
     "mitrPrompt": "List the standard SAP Business Accelerator Hub integration packages connecting S/4HANA PCE and Service Cloud v2."
   },
@@ -306,8 +306,8 @@
     "correctIndex": 0,
     "explanation": "Net-new interfaces must follow Clean Core principles using OData V4, REST, SOAP, or Business Events — never net-new custom RFCs.",
     "source": {
-      "label": "SAP API Style Guide",
-      "url": "https://github.com/SAP-docs/api-style-guide"
+      "label": "SAP-docs/api-style-guide · naming-guidelines-for-rest-and-odata-apis-2595734.md",
+      "url": "https://github.com/SAP-docs/api-style-guide/blob/main/docs/20-api-naming-guidelines/naming-guidelines-for-rest-and-odata-apis-2595734.md"
     },
     "mitrPrompt": "Explain why SAP recommends OData V4 / REST / Business Events over custom RFCs for net-new S/4HANA PCE interfaces."
   },
@@ -331,8 +331,8 @@
     "correctIndex": 0,
     "explanation": "Frequent polling wastes S/4HANA work processes and adds latency. Subscribe to S/4HANA Business Partner Changed events via Event Mesh instead.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · security-aspects-of-data-data-flow-for-event-mesh-8713813.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite/60-Security/security-aspects-of-data-data-flow-for-event-mesh-8713813.md"
     },
     "mitrPrompt": "Show how to enable Business Partner change events from S/4HANA PCE to SAP Event Mesh."
   },
@@ -357,8 +357,8 @@
     "correctIndex": 1,
     "explanation": "API Management acts as a protective shock absorber and governance gateway in front of S/4HANA PCE — decoupling auth, quotas, and endpoint versions.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · spike-arrest-bf441dc.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/spike-arrest-bf441dc.md"
     },
     "mitrPrompt": "List the essential SAP API Management policies (OAuth2, Spike Arrest, Quota, Threat Protection) to place in front of S/4HANA PCE."
   },
@@ -383,8 +383,8 @@
     "correctIndex": 1,
     "explanation": "JMS decoupling in CPI absorbs S/4HANA PCE maintenance outages smoothly and guarantees zero message loss without waking up senders.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · apply-the-retry-pattern-with-jms-queue-da17d2d.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/apply-the-retry-pattern-with-jms-queue-da17d2d.md"
     },
     "mitrPrompt": "Design a resilient CPI JMS retry and Dead Letter Queue (DLQ) pattern with Cloud ALM alerting."
   },
@@ -409,8 +409,8 @@
     "correctIndex": 0,
     "explanation": "Editing standard iFlows directly breaks automatic SAP package updates. Always keep standard iFlows untouched and add custom mappings inside the ProcessDirect Exit iFlow.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · auditing-and-logging-information-for-trading-partner-management-0503127.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite/60-Security/auditing-and-logging-information-for-trading-partner-management-0503127.md"
     },
     "mitrPrompt": "Walk through configuring a Post-Exit iFlow for custom field mapping between S/4HANA PCE and Service Cloud v2."
   },
@@ -435,8 +435,8 @@
     "correctIndex": 1,
     "explanation": "Migration Assessment gives objective effort estimates and prevents wasting effort migrating obsolete PI/PO interfaces that S/4HANA handles natively.",
     "source": {
-      "label": "SAP-docs/btp-process-orchestration-migration-guide",
-      "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide"
+      "label": "SAP-docs/btp-process-orchestration-migration-guide · scenario-and-object-assessment-1e83249.md",
+      "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide/blob/main/docs/70-interface-migration/scenario-and-object-assessment-1e83249.md"
     },
     "mitrPrompt": "Explain how to connect PI/PO to SAP Integration Suite Migration Assessment and interpret its readiness scores."
   },
@@ -476,8 +476,8 @@
     ],
     "explanation": "Modern SAP integration combines standard iFlows, OData V4/REST APIs, CloudEvents, and token/certificate-based security.",
     "source": {
-      "label": "SAP ISA-M & Integration Suite Docs",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · security-aspects-of-data-data-flow-for-event-mesh-8713813.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite/60-Security/security-aspects-of-data-data-flow-for-event-mesh-8713813.md"
     },
     "mitrPrompt": "Build a migration decision matrix converting our legacy RFC and PI/PO interfaces into modern Clean Core patterns."
   },
@@ -517,8 +517,8 @@
     ],
     "explanation": "Each Integration Suite capability solves a distinct integration style defined in SAP ISA-M.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · security-aspects-of-data-data-flow-for-event-mesh-8713813.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite/60-Security/security-aspects-of-data-data-flow-for-event-mesh-8713813.md"
     },
     "mitrPrompt": "Explain licensing and runtime requirements for Edge Integration Cell vs. standard Cloud Integration."
   },
@@ -558,8 +558,8 @@
     ],
     "explanation": "SAP explicitly recommends OData V4/REST for APIs, SOAP/A2A for reliable async bulk docs, and CloudEvents for decoupled notifications — while phasing out RFC.",
     "source": {
-      "label": "SAP API Style Guide & ISA-M",
-      "url": "https://github.com/SAP-docs/api-style-guide"
+      "label": "SAP-docs/api-style-guide · naming-guidelines-for-rest-and-odata-apis-2595734.md",
+      "url": "https://github.com/SAP-docs/api-style-guide/blob/main/docs/20-api-naming-guidelines/naming-guidelines-for-rest-and-odata-apis-2595734.md"
     },
     "mitrPrompt": "When should we choose S/4HANA SOAP Enterprise Services vs. OData V4 APIs vs. Business Events?"
   },
@@ -632,8 +632,8 @@
     "rationale": "SAP's official PI/PO retirement path for AMI/MDUS evaluates two clean options: SAP Integration Suite (or Edge Integration Cell for on-prem low-latency ground-to-ground traffic) when mediation/routing is needed, or direct S/4HANA SOA Manager web services when the MDUS supports SAP's native Utilities Enterprise Services directly.",
     "whyOthersFail": "Running PI/PO past end-of-life creates severe security/compliance exposure; manual CSVs break real-time AMI remote disconnect/reconnect and smart meter billing SLAs.",
     "source": {
-      "label": "SAP-docs/btp-process-orchestration-migration-guide",
-      "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide"
+      "label": "SAP-docs/btp-process-orchestration-migration-guide · standard-adapter-migration-2622c30.md",
+      "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide/blob/main/docs/30-connectivity/standard-adapter-migration-2622c30.md"
     },
     "mitrPrompt": "Compare SAP Integration Suite (Cloud vs. Edge Integration Cell) vs. Direct SOAP Web Services (SOAMANAGER) for replacing PI/PO on Utilities AMI/MDUS."
   },
@@ -705,8 +705,8 @@
     "rationale": "Regulated cloud boundaries (such as SAP NS2) exist for legal/sovereignty and PII isolation. Keep regulated integrations inside the dedicated NS2 CPI instance and exchange only approved, minimal interfaces (e.g., cost centers, GL postings, non-restricted worker IDs) over documented encrypted channels.",
     "whyOthersFail": "Collapsing NS2 into Commercial Cloud violates compliance mandates; manual file handling introduces severe PII breach risk.",
     "source": {
-      "label": "SAP BTP Multi-Account & Compliance Architecture",
-      "url": "https://github.com/SAP-docs/btp-best-practices-guide"
+      "label": "SAP-docs/btp-best-practices-guide · delivering-applications-b39bae3.md",
+      "url": "https://github.com/SAP-docs/btp-best-practices-guide/blob/main/docs/deploy-and-deliver/delivering-applications-b39bae3.md"
     },
     "mitrPrompt": "Outline the security and data-minimization patterns for integrating Commercial Cloud S/4HANA PCE with an isolated SAP NS2 SuccessFactors + CPI boundary."
   },
@@ -745,8 +745,8 @@
     "hint": "Formerly called SAP API Business Hub.",
     "back": "SAP Business Accelerator Hub (api.sap.com) — the official catalog of all C2-released S/4HANA APIs, Events, and pre-built CPI integration packages.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · optimize-performance-491c80d.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/optimize-performance-491c80d.md"
     },
     "mitrPrompt": "How do we filter SAP Business Accelerator Hub specifically for S/4HANA Cloud Private Edition (PCE) APIs and events?"
   },
@@ -766,8 +766,8 @@
     "hint": "Ground-to-ground traffic + cloud control plane.",
     "back": "It lets you run Integration Suite iFlows and APIs inside your own private Kubernetes cluster (keeping local/low-latency ground-to-ground traffic on-prem) while managing design & monitoring centrally from BTP.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · activate-edge-integration-cell-a8e497f.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Edge_Integration_Cell/activate-edge-integration-cell-a8e497f.md"
     },
     "mitrPrompt": "Explain the Kubernetes prerequisites and pros/cons of Edge Integration Cell for Utilities ground-to-ground integrations."
   },
@@ -787,8 +787,8 @@
     "hint": "Message Processing...",
     "back": "Message Processing Log — tracks iFlow execution status and attachments. Leaving Trace on in production degrades throughput heavily and can expose sensitive payload PII in logs.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · using-script-api-methods-in-groovy-scripts-062f7a7.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/using-script-api-methods-in-groovy-scripts-062f7a7.md"
     },
     "mitrPrompt": "What is the best practice for CPI custom header logging and Cloud ALM Integration Monitoring?"
   },
@@ -807,8 +807,8 @@
     "hint": "Think security, freshness, and payload size.",
     "back": "Thin events carry only object IDs (preventing PII leakage and stale snapshots); authorized subscribers call back to S/4HANA via OData API to fetch exact, fresh fields they are permitted to see.",
     "source": {
-      "label": "SAP Architecture Center — Event-Driven Patterns",
-      "url": "https://architecture.learning.sap.com/"
+      "label": "SAP Architecture Center · Event-Driven Architecture & SAP EDA",
+      "url": "https://architecture.learning.sap.com/docs/ref-arch/59c1f6"
     },
     "mitrPrompt": "Compare thin notification events vs. data-rich events in S/4HANA PCE Enterprise Event Enablement."
   },
@@ -828,8 +828,8 @@
     "hint": "Used heavily for Utilities AMI/MDUS and classic Enterprise Services.",
     "back": "SOAMANAGER — configures Web Service consumer/provider endpoints, WSRM reliable messaging, and bgRFC-backed SRT_MONI monitoring without requiring PI/PO.",
     "source": {
-      "label": "S/4HANA PCE Operations & Integration Docs",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE"
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
     },
     "mitrPrompt": "Explain how SOAMANAGER and SRT_MONI handle reliable SOAP/WSRM messaging in S/4HANA PCE."
   },
@@ -849,8 +849,8 @@
     "hint": "Total volume over hours/days vs. sudden per-second traffic bursts.",
     "back": "Quota limits total API calls over a long window (e.g., 10,000/day per app), while Spike Arrest smooths sudden micro-bursts (e.g., max 20 req/sec) to protect S/4HANA PCE work processes from overload.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · spike-arrest-bf441dc.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/spike-arrest-bf441dc.md"
     },
     "mitrPrompt": "Recommend baseline API Management Spike Arrest and Quota settings protecting an S/4HANA PCE backend."
   },
@@ -870,8 +870,8 @@
     "hint": "In-memory iFlow-to-iFlow call.",
     "back": "The ProcessDirect adapter — enables ultra-fast internal iFlow chaining so you can lightly enhance standard SAP packages without modifying the standard artifact.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · optimize-performance-491c80d.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/optimize-performance-491c80d.md"
     },
     "mitrPrompt": "Show how ProcessDirect Pre-Exit and Post-Exit iFlows are wired and deployed in SAP Integration Suite."
   },
@@ -914,8 +914,8 @@
     },
     "pitfall": "Storing a 5 MB original XML payload in a Message Header instead of an Exchange Property — causing HTTP 431 'Request Header Fields Too Large' failures on the very next HTTP adapter call!",
     "source": {
-      "label": "SAP-docs/btp-integration-suite (Content Modifier & Camel Model)",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · about-headers-and-exchange-properties-0974c4f.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/about-headers-and-exchange-properties-0974c4f.md"
     },
     "mitrPrompt": "Explain CPI Headers vs. Exchange Properties vs. DataStore with a practical Request-Reply enrichment pattern."
   },
@@ -967,8 +967,8 @@
     ],
     "pitfall": "Running a Splitter over 50,000 records with synchronous HTTP receiver calls without batching or JMS throttling — overwhelming both CPI worker threads and the target S/4HANA PCE system.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite (Enterprise Integration Patterns)",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · apply-the-retry-pattern-with-jms-queue-da17d2d.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/apply-the-retry-pattern-with-jms-queue-da17d2d.md"
     },
     "mitrPrompt": "Explain when to choose Iterating Splitter + Gather vs. JMS Queue decoupling vs. DataStore in SAP Cloud Integration."
   },
@@ -1020,8 +1020,8 @@
     ],
     "pitfall": "Hardcoding the S/4HANA PCE hostname directly inside an API Proxy TargetEndpoint instead of referencing a named TargetServer — breaking automated DEV -> QAS -> PRD promotion.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite (API Management Policies)",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · key-value-map-operations-b72dc3f.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/key-value-map-operations-b72dc3f.md"
     },
     "mitrPrompt": "Design a reusable SAP API Management policy template (VerifyJWT + SpikeArrest + TargetServer + KVM) fronting S/4HANA PCE OData APIs."
   },
@@ -1072,8 +1072,8 @@
     "correctIndex": 0,
     "explanation": "Headers are transmitted over the wire to HTTP receivers (causing HTTP 431 errors and data leaks). Always stash temporary payloads in an Exchange Property, which stays strictly internal to CPI!",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · about-headers-and-exchange-properties-0974c4f.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/about-headers-and-exchange-properties-0974c4f.md"
     },
     "mitrPrompt": "Show the exact Content Modifier configuration to save and restore a payload using an Exchange Property in CPI."
   },
@@ -1098,8 +1098,8 @@
     "correctIndex": 1,
     "explanation": "TargetServers and KVMs separate environment-specific URLs/credentials from proxy policies so promotions via cTMS are 100% deterministic.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · key-value-map-operations-b72dc3f.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/key-value-map-operations-b72dc3f.md"
     },
     "mitrPrompt": "Show how to configure TargetServers and Encrypted KVMs in SAP API Management across DEV/QAS/PRD."
   },
@@ -1150,8 +1150,8 @@
     "correctIndex": 1,
     "explanation": "OAuth 2.0 short-lived tokens and X.509 mTLS eliminate static password exposure and align with SAP Zero Trust security baselines.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · security-aspects-of-data-data-flow-for-api-management-27a7f63.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite/60-Security/security-aspects-of-data-data-flow-for-api-management-27a7f63.md"
     },
     "mitrPrompt": "Compare OAuth 2.0 Client Credentials vs. X.509 mTLS vs. Principal Propagation for SAP Integration Suite flows."
   },
@@ -1191,8 +1191,8 @@
     ],
     "explanation": "Picking the right CPI state container prevents HTTP header overflows, memory spikes, and lost async messages.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · about-headers-and-exchange-properties-0974c4f.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/about-headers-and-exchange-properties-0974c4f.md"
     },
     "mitrPrompt": "Compare CPI JMS Queue limits vs. DataStore retention limits and when to use each."
   },
@@ -1228,8 +1228,8 @@
     "rationale": "Streaming Iterating Splitters + JMS chunking + Reader/InputStream parsing is SAP's golden pattern for large files in CPI — keeping memory usage constant regardless of file size.",
     "whyOthersFail": "Throwing memory at an O(N) DOM/String load anti-pattern still crashes under peak billing cycles; manual splitting breaks automation.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite (Optimize Performance)",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · apply-the-retry-pattern-with-jms-queue-da17d2d.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/apply-the-retry-pattern-with-jms-queue-da17d2d.md"
     },
     "mitrPrompt": "Show a streaming Groovy Reader + Iterating Splitter + JMS pattern for handling >50 MB files safely in CPI."
   },
@@ -1284,8 +1284,8 @@
     "hint": "One crosses the network boundary; one never leaves CPI.",
     "back": "Headers are transmitted outbound to external receiver adapters (e.g., HTTP headers); Exchange Properties remain strictly internal inside the iFlow runtime for safe temporary state storage.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · about-headers-and-exchange-properties-0974c4f.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite_Integrations_APIs/about-headers-and-exchange-properties-0974c4f.md"
     },
     "mitrPrompt": "What are the best practices for configuring Allowed Headers in CPI iFlow Runtime Configuration?"
   },
@@ -1304,8 +1304,8 @@
     "hint": "DEV -> QAS -> PRD promotion.",
     "back": "TargetServers decouple proxy policy code from environment hostnames so the exact same API Proxy promotes across DEV, QAS, and PRD via cTMS with zero URL edits.",
     "source": {
-      "label": "SAP-docs/btp-integration-suite",
-      "url": "https://github.com/SAP-docs/btp-integration-suite"
+      "label": "SAP-docs/btp-integration-suite · security-aspects-of-data-data-flow-for-api-management-27a7f63.md",
+      "url": "https://github.com/SAP-docs/btp-integration-suite/blob/main/docs/ISuite/60-Security/security-aspects-of-data-data-flow-for-api-management-27a7f63.md"
     },
     "mitrPrompt": "Explain how TargetServers and Encrypted KVMs simplify cTMS transport of SAP API Management proxies."
   },

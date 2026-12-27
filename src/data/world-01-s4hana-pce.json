@@ -5,7 +5,11 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "RISE with SAP Overview",
-    "tags": ["RISE", "S/4HANA PCE", "ECS"],
+    "tags": [
+      "RISE",
+      "S/4HANA PCE",
+      "ECS"
+    ],
     "title": "What RISE with SAP S/4HANA PCE Actually Is",
     "summary": "S/4HANA Cloud Private Edition (PCE) gives you a single-tenant S/4HANA system managed by SAP Enterprise Cloud Services (ECS) under one contract — combining full functional depth with cloud SLA operations.",
     "bullets": [
@@ -17,15 +21,24 @@
       "leftHeader": "ECC On-Premise",
       "rightHeader": "S/4HANA PCE (RISE)",
       "rows": [
-        ["Customer manages OS, DB, Basis & HA/DR", "SAP ECS manages infra, OS, HANA & technical ops"],
-        ["Any DB (Oracle, DB2, SQL Server)", "SAP HANA in-memory database mandatory"],
-        ["Free-form modifications & user exits", "Clean Core Levels A–D governance expected"]
+        [
+          "Customer manages OS, DB, Basis & HA/DR",
+          "SAP ECS manages infra, OS, HANA & technical ops"
+        ],
+        [
+          "Any DB (Oracle, DB2, SQL Server)",
+          "SAP HANA in-memory database mandatory"
+        ],
+        [
+          "Free-form modifications & user exits",
+          "Clean Core Levels A–D governance expected"
+        ]
       ]
     },
     "pitfall": "Assuming RISE means 'SAP manages everything.' Functional remediation, custom code, interfaces, security roles, and business testing stay strictly on the customer/partner side.",
     "source": {
-      "label": "SAP S/4HANA Cloud Private Edition Operations Guide",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE"
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
     },
     "mitrPrompt": "Explain the exact RISE with SAP S/4HANA PCE architecture boundaries and what changes operationally when moving from non-HANA ECC with IS-U."
   },
@@ -35,7 +48,12 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "Transition Paths",
-    "tags": ["Brownfield", "Bluefield", "SDT", "Greenfield"],
+    "tags": [
+      "Brownfield",
+      "Bluefield",
+      "SDT",
+      "Greenfield"
+    ],
     "title": "Greenfield vs. Brownfield vs. Selective Data Transition",
     "summary": "Choosing your S/4HANA PCE transition path balances business transformation speed against historical data preservation and disruption risk.",
     "bullets": [
@@ -47,15 +65,24 @@
       "leftHeader": "Path",
       "rightHeader": "Best Fit",
       "rows": [
-        ["Brownfield (Conversion)", "Mature ECC + IS-U processes, fast technical move"],
-        ["Bluefield (SDT)", "Need selective history + org/process cleanup"],
-        ["Greenfield", "Heavy legacy debt, full process re-engineering"]
+        [
+          "Brownfield (Conversion)",
+          "Mature ECC + IS-U processes, fast technical move"
+        ],
+        [
+          "Bluefield (SDT)",
+          "Need selective history + org/process cleanup"
+        ],
+        [
+          "Greenfield",
+          "Heavy legacy debt, full process re-engineering"
+        ]
       ]
     },
     "pitfall": "Underestimating Customer-Vendor Integration (CVI) in Brownfield/SDT. Every Customer and Vendor must cleanly map to a Business Partner (BP) before SUM enters execution.",
     "source": {
-      "label": "Conversion Guide for SAP S/4HANA Cloud PCE (2025 FPS02)",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/2b5392466700405a846652799640c164"
+      "label": "SAP Help · Conversion Guide for S/4HANA Cloud Private Edition 2025 (PDF)",
+      "url": "https://help.sap.com/doc/8cec006e962a46049506bc10ed64f557/2025/en-US/CONV_PE2025.pdf"
     },
     "mitrPrompt": "Compare Brownfield vs. Bluefield (Selective Data Transition) for migrating non-HANA ECC with IS-U to S/4HANA PCE."
   },
@@ -65,7 +92,11 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "RISE Roles & Responsibilities",
-    "tags": ["RISE R&R", "ECS", "CAS"],
+    "tags": [
+      "RISE R&R",
+      "ECS",
+      "CAS"
+    ],
     "title": "Mastering the RISE Roles & Responsibilities (R&R) Matrix",
     "summary": "The RISE R&R Matrix is the contractual boundary dividing technical operations between SAP Enterprise Cloud Services (ECS), optional Cloud Application Services (CAS), and the Customer.",
     "bullets": [
@@ -86,7 +117,11 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "Readiness & Simplification",
-    "tags": ["/SDF/RC_START_CHECK", "Simplification List", "SI_CHECK"],
+    "tags": [
+      "/SDF/RC_START_CHECK",
+      "Simplification List",
+      "SI_CHECK"
+    ],
     "title": "SAP Readiness Check & Simplification Item Check",
     "summary": "Before touching any conversion tool, SAP's diagnostic checks surface mandatory functional changes, sizing needs, and custom code incompatibilities.",
     "bullets": [
@@ -96,8 +131,8 @@
     ],
     "pitfall": "Treating Simplification Items as a late cutover task. Finance consistency checks (FIN_AA, FIN_CORR) and CVI cleanup often take months of business data cleansing.",
     "source": {
-      "label": "Conversion Guide & Simplification List for S/4HANA 2025 FPS02",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE"
+      "label": "SAP Help · Conversion Guide & Simplification for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf"
     },
     "mitrPrompt": "List the top Simplification Item Check blockers we should run early on a non-HANA ECC system with IS-U."
   },
@@ -107,7 +142,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "SUM DMO & DMOVE2S4",
-    "tags": ["SUM", "DMO", "DMOVE2S4", "Latency"],
+    "tags": [
+      "SUM",
+      "DMO",
+      "DMOVE2S4",
+      "Latency"
+    ],
     "title": "SUM with DMO & DMOVE2S4: Moving Non-HANA ECC to Cloud PCE",
     "summary": "Database Migration Option (DMO) with System Move (DMOVE2S4) combines Unicode/DB migration to HANA, S/4HANA conversion, and cloud lift into one streamlined technical run.",
     "bullets": [
@@ -119,15 +159,24 @@
       "leftHeader": "Migration Phase",
       "rightHeader": "Downtime Impact",
       "rows": [
-        ["Uptime Processing", "Shadow repo build, cloning & pre-migration (users live)"],
-        ["Business Downtime", "Delta table migration, XPRAs, post-processing"],
-        ["Optimization Lever", "Dedicated ExpressRoute/DirectConnect + doDMO"]
+        [
+          "Uptime Processing",
+          "Shadow repo build, cloning & pre-migration (users live)"
+        ],
+        [
+          "Business Downtime",
+          "Delta table migration, XPRAs, post-processing"
+        ],
+        [
+          "Optimization Lever",
+          "Dedicated ExpressRoute/DirectConnect + doDMO"
+        ]
       ]
     },
     "pitfall": "Ignoring network latency tests between on-prem data center and US RISE PCE hyperscaler before scheduling your first sandbox conversion dress rehearsal.",
     "source": {
-      "label": "Conversion Guide for SAP S/4HANA Cloud PCE (p. 20–22)",
-      "url": "https://help.sap.com/docs/SLTOOLSET"
+      "label": "SAP Help · Conversion Guide for S/4HANA Cloud Private Edition 2025 (PDF)",
+      "url": "https://help.sap.com/doc/8cec006e962a46049506bc10ed64f557/2025/en-US/CONV_PE2025.pdf"
     },
     "mitrPrompt": "Explain DMOVE2S4 network latency, bandwidth, and downtime optimization requirements from our Conversion Guide."
   },
@@ -137,7 +186,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "PCE Operations & bgRFC",
-    "tags": ["SBGRFCCONF", "SBGRFCMON", "SLG1", "Output Control"],
+    "tags": [
+      "SBGRFCCONF",
+      "SBGRFCMON",
+      "SLG1",
+      "Output Control"
+    ],
     "title": "Day-2 PCE Operations: bgRFC, Output Control & Application Logs",
     "summary": "S/4HANA PCE relies heavily on Background RFC (bgRFC) and BRF+ Output Management instead of legacy tRFC/qRFC and NAST for reliable asynchronous processing.",
     "bullets": [
@@ -147,8 +201,8 @@
     ],
     "pitfall": "Forgetting to configure the bgRFC Supervisor Destination after a fresh PCE conversion or client copy — silently stalling invoices, output forms, and background updates.",
     "source": {
-      "label": "Operations Guide for SAP S/4HANA Cloud PCE (p. 11, p. 77)",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE"
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
     },
     "mitrPrompt": "What are the mandatory post-conversion bgRFC and Output Control setup steps in SBGRFCCONF for S/4HANA PCE?"
   },
@@ -158,7 +212,13 @@
     "tier": "architect",
     "type": "brief",
     "topic": "Custom Code Migration",
-    "tags": ["ATC", "SYCM", "SPDD", "SPAU", "Quick Fixes"],
+    "tags": [
+      "ATC",
+      "SYCM",
+      "SPDD",
+      "SPAU",
+      "Quick Fixes"
+    ],
     "title": "Custom Code Remediation: ATC, Usage Data & Quick Fixes",
     "summary": "Before converting ECC to S/4HANA PCE, ABAP Test Cockpit (ATC) scans your Z-code against the Simplification Database so broken tables, field lengths, and missing ORDER BY clauses are fixed systematically.",
     "bullets": [
@@ -168,8 +228,8 @@
     ],
     "pitfall": "Remediating dead custom code that nobody has executed in 2 years, or skipping SPDD/SPAU modification cleanup during conversion (which locks in Level D upgrade debt).",
     "source": {
-      "label": "Custom Code Migration Guide for SAP S/4HANA",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE"
+      "label": "SAP Help · Custom Code Migration Guide for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/9dcbc5e47ba54a5cbb509afaa49dd5a1/2025.002/en-US/CustomCodeMigration_EndtoEnd.pdf"
     },
     "mitrPrompt": "Give me a step-by-step ATC custom code remediation checklist for migrating ECC IS-U custom code to S/4HANA PCE."
   },
@@ -179,7 +239,13 @@
     "tier": "architect",
     "type": "brief",
     "topic": "Upgrade Cadence & Landscapes",
-    "tags": ["FPS", "Release Cycle", "2-System", "3-System", "Mainstream Maintenance"],
+    "tags": [
+      "FPS",
+      "Release Cycle",
+      "2-System",
+      "3-System",
+      "Mainstream Maintenance"
+    ],
     "title": "S/4HANA PCE Release Cadence & 3-System Landscape Strategy",
     "summary": "S/4HANA PCE follows a predictable 2-year major release cycle with 7 years of mainstream maintenance per release, delivered through Feature Package Stacks (FPS).",
     "bullets": [
@@ -189,8 +255,8 @@
     ],
     "pitfall": "Treating PCE upgrades like old 7-year ECC stagnation. Plan a lightweight annual FPS or biennial release upgrade rhythm baked into your IT calendar.",
     "source": {
-      "label": "SAP S/4HANA Cloud Private Edition Release Strategy",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE"
+      "label": "SAP Help · Upgrade Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/49908826699d4fcab6fe550bed34ac8f/2025/en-US/UPGR_PE2025.pdf"
     },
     "mitrPrompt": "Explain the S/4HANA PCE release & FPS maintenance lifecycle and how a 3-system RISE landscape handles upgrades."
   },
@@ -201,13 +267,22 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "RISE Boundaries",
-    "tags": ["RISE R&R", "OS Access"],
+    "tags": [
+      "RISE R&R",
+      "OS Access"
+    ],
     "prompt": "SSH directly into the S/4HANA PCE Linux server as sidadm to drop interface CSV files into /usr/sap/trans/tmp.",
     "context": "Evaluating a legacy batch file interface during RISE PCE migration.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "In RISE S/4HANA PCE, SAP ECS owns the OS layer and customers do not get OS root/sidadm access. Replace file-share drops with Integration Suite SFTP/API flows or cloud object storage.",
-    "source": { "label": "RISE PCE Roles & Responsibilities Matrix", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Trust Center · RISE with SAP PCE Roles & Responsibilities",
+      "url": "https://www.sap.com/about/trust-center/agreements/cloud/cloud-services.html"
+    },
     "mitrPrompt": "What are the best Cloud-Ready replacements for legacy OS-level AL11 file drops in RISE S/4HANA PCE?"
   },
   {
@@ -217,13 +292,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Custom Code Hygiene",
-    "tags": ["SUSG", "SCMON", "ATC"],
+    "tags": [
+      "SUSG",
+      "SCMON",
+      "ATC"
+    ],
     "prompt": "Collect 6–12 months of SUSG/SCMON production usage logs to retire unused Z-programs before ATC remediation.",
     "context": "Preparing ECC custom code inventory for S/4HANA PCE conversion.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "Retiring unused Z-code using SUSG/SCMON data cuts remediation effort by 40–60% and immediately improves Clean Core readiness.",
-    "source": { "label": "Custom Code Migration Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Custom Code Migration Guide for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/9dcbc5e47ba54a5cbb509afaa49dd5a1/2025.002/en-US/CustomCodeMigration_EndtoEnd.pdf"
+    },
     "mitrPrompt": "How do we activate SUSG/SCMON in ECC and feed usage data into the Custom Code Migration Fiori app?"
   },
   {
@@ -233,13 +318,24 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Business Partner",
-    "tags": ["CVI", "BP", "XD01", "XK01"],
+    "tags": [
+      "CVI",
+      "BP",
+      "XD01",
+      "XK01"
+    ],
     "prompt": "Continue using classic XD01/XK01 transactions for customer and vendor master maintenance in S/4HANA PCE.",
     "context": "Training business users on S/4HANA PCE master data.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "XD01/XK01/FK01 are obsolete in S/4HANA and redirect to the unified Business Partner (BP) transaction or Manage Business Partner Master Data Fiori app.",
-    "source": { "label": "S/4HANA Simplification List", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Conversion Guide & Simplification for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf"
+    },
     "mitrPrompt": "What are the mandatory CVI (Customer-Vendor Integration) preparation steps before ECC to S/4HANA PCE conversion?"
   },
   {
@@ -249,13 +345,22 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Monitoring & ALM",
-    "tags": ["Cloud ALM", "SolMan"],
+    "tags": [
+      "Cloud ALM",
+      "SolMan"
+    ],
     "prompt": "Adopt SAP Cloud ALM for S/4HANA PCE implementation tracking, health monitoring, and integration alerting instead of standing up a new on-prem Solution Manager.",
     "context": "Designing operations tooling for a RISE PCE + BTP landscape.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "SAP Cloud ALM is included with RISE with SAP cloud subscriptions, covers hybrid S/4HANA PCE + BTP + Integration Suite monitoring, and replaces retiring Solution Manager 7.2.",
-    "source": { "label": "SAP Cloud ALM Setup & Admin Guide", "url": "https://github.com/SAP-docs/cloud-alm-setup-admin-guide" },
+    "source": {
+      "label": "SAP-docs/cloud-alm-setup-admin-guide · enabling-sap-cloud-alm-api-704b5dc.md",
+      "url": "https://github.com/SAP-docs/cloud-alm-setup-admin-guide/blob/main/docs/02_integration_and_config_options/enabling-sap-cloud-alm-api-704b5dc.md"
+    },
     "mitrPrompt": "How does SAP Cloud ALM monitor S/4HANA PCE alongside BTP Integration Suite and Service Cloud v2?"
   },
   {
@@ -265,13 +370,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Output Management",
-    "tags": ["BRF+", "NAST", "SBGRFCCONF"],
+    "tags": [
+      "BRF+",
+      "NAST",
+      "SBGRFCCONF"
+    ],
     "prompt": "Configure the bgRFC Supervisor Destination in SBGRFCCONF and migrate core business documents to SAP S/4HANA Output Control (BRF+).",
     "context": "Post-conversion technical readiness in S/4HANA PCE.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "SAP S/4HANA Output Control (BRF+) with a properly configured bgRFC Supervisor Destination is the strategic, cloud-aligned output framework replacing legacy NAST.",
-    "source": { "label": "S/4HANA PCE Operations Guide (p. 11)", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
+    },
     "mitrPrompt": "Compare SAP S/4HANA Output Control (BRF+) vs. legacy NAST during an ECC to S/4HANA PCE conversion."
   },
   {
@@ -281,13 +396,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "HANA Queries",
-    "tags": ["HANA", "ORDER BY", "ATC"],
+    "tags": [
+      "HANA",
+      "ORDER BY",
+      "ATC"
+    ],
     "prompt": "Rely on implicit primary-key sort order of SELECT results without adding an explicit ORDER BY or ABAP SORT after migrating to HANA.",
     "context": "Reviewing legacy ABAP reports moved from non-HANA ECC to S/4HANA PCE.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "SAP HANA is a column-store database that does not guarantee result ordering without ORDER BY. Missing ORDER BY / SORT causes subtle wrong-row bugs in READ TABLE ... BINARY SEARCH.",
-    "source": { "label": "Custom Code Migration Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Custom Code Migration Guide for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/9dcbc5e47ba54a5cbb509afaa49dd5a1/2025.002/en-US/CustomCodeMigration_EndtoEnd.pdf"
+    },
     "mitrPrompt": "What are the top non-HANA to HANA SQL pitfalls that ATC catches during an ECC conversion?"
   },
   {
@@ -297,13 +422,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Database Access",
-    "tags": ["HANA", "SYSTEM User", "RISE R&R"],
+    "tags": [
+      "HANA",
+      "SYSTEM User",
+      "RISE R&R"
+    ],
     "prompt": "Grant application developers direct HANA SYSTEM superuser credentials in RISE PCE to run ad-hoc SQL updates on production tables.",
     "context": "Database governance policy for RISE with SAP.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "SAP ECS restricts HANA SYSTEM user access in RISE PCE to protect SLA, audit compliance, and data integrity. All data access must go through ABAP/CDS/OData layers.",
-    "source": { "label": "RISE PCE Security & Operations Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
+    },
     "mitrPrompt": "What database-level access and custom HANA schemas are permitted vs. restricted in RISE S/4HANA PCE?"
   },
   {
@@ -313,13 +448,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Migration Dress Rehearsal",
-    "tags": ["DMOVE2S4", "Sandbox", "Cutover"],
+    "tags": [
+      "DMOVE2S4",
+      "Sandbox",
+      "Cutover"
+    ],
     "prompt": "Run at least two full-size Sandbox/Mock conversions over the target WAN link to benchmark DMOVE2S4 throughput and tune table splitting before production cutover.",
     "context": "Planning non-HANA ECC to US-hosted RISE PCE cutover weekend.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "Iterative mock conversions validate exact network latency, SUM parallel processes, and downtime duration so production cutover finishes comfortably within the business window.",
-    "source": { "label": "Conversion Guide for SAP S/4HANA Cloud PCE", "url": "https://help.sap.com/docs/SLTOOLSET" },
+    "source": {
+      "label": "SAP Help · Conversion Guide for S/4HANA Cloud Private Edition 2025 (PDF)",
+      "url": "https://help.sap.com/doc/8cec006e962a46049506bc10ed64f557/2025/en-US/CONV_PE2025.pdf"
+    },
     "mitrPrompt": "What should we measure and tune across Sandbox Mock 1 and Mock 2 during a DMOVE2S4 conversion?"
   },
   {
@@ -328,19 +473,39 @@
     "tier": "foundations",
     "type": "matcher",
     "topic": "ECC to S/4 PCE Equivalents",
-    "tags": ["BP", "ACDOCA", "Cloud ALM", "Fiori"],
+    "tags": [
+      "BP",
+      "ACDOCA",
+      "Cloud ALM",
+      "Fiori"
+    ],
     "title": "Legacy Detox: ECC On-Prem -> S/4HANA PCE",
     "instruction": "Match each classic ECC tool or concept on the left with its modern S/4HANA PCE equivalent.",
     "leftLabel": "Classic ECC",
     "rightLabel": "S/4HANA PCE",
     "pairs": [
-      { "left": "XD01 / XK01 Customer & Vendor", "right": "Unified Business Partner (BP)" },
-      { "left": "BSEG + FAGLFLEXA + COEP", "right": "Universal Journal (ACDOCA)" },
-      { "left": "On-Prem Solution Manager 7.2", "right": "SAP Cloud ALM" },
-      { "left": "SAP GUI Menu Navigation", "right": "SAP Fiori Launchpad / Work Zone" }
+      {
+        "left": "XD01 / XK01 Customer & Vendor",
+        "right": "Unified Business Partner (BP)"
+      },
+      {
+        "left": "BSEG + FAGLFLEXA + COEP",
+        "right": "Universal Journal (ACDOCA)"
+      },
+      {
+        "left": "On-Prem Solution Manager 7.2",
+        "right": "SAP Cloud ALM"
+      },
+      {
+        "left": "SAP GUI Menu Navigation",
+        "right": "SAP Fiori Launchpad / Work Zone"
+      }
     ],
     "explanation": "S/4HANA simplifies data models (ACDOCA, BP) and shifts user experience and operations to Fiori and Cloud ALM.",
-    "source": { "label": "S/4HANA Simplification List", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Conversion Guide & Simplification for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf"
+    },
     "mitrPrompt": "Give me a quick cheat sheet of the biggest data model and transaction simplifications from ECC to S/4HANA PCE."
   },
   {
@@ -349,19 +514,38 @@
     "tier": "foundations",
     "type": "matcher",
     "topic": "RISE Responsibility Split",
-    "tags": ["RISE R&R", "ECS", "Customer"],
+    "tags": [
+      "RISE R&R",
+      "ECS",
+      "Customer"
+    ],
     "title": "Who Owns What in RISE PCE?",
     "instruction": "Match each operational activity to the responsible owner under the standard RISE R&R Matrix.",
     "leftLabel": "Operational Task",
     "rightLabel": "Primary Owner",
     "pairs": [
-      { "left": "OS & HANA Database Patching", "right": "SAP ECS (Standard)" },
-      { "left": "SPDD / SPAU & ATC Code Fixes", "right": "Customer / Implementation Partner" },
-      { "left": "Hyperscaler HA/DR & Backups", "right": "SAP ECS (Standard)" },
-      { "left": "PFCG Roles & Interface Testing", "right": "Customer / Security & Functional Team" }
+      {
+        "left": "OS & HANA Database Patching",
+        "right": "SAP ECS (Standard)"
+      },
+      {
+        "left": "SPDD / SPAU & ATC Code Fixes",
+        "right": "Customer / Implementation Partner"
+      },
+      {
+        "left": "Hyperscaler HA/DR & Backups",
+        "right": "SAP ECS (Standard)"
+      },
+      {
+        "left": "PFCG Roles & Interface Testing",
+        "right": "Customer / Security & Functional Team"
+      }
     ],
     "explanation": "SAP ECS owns infrastructure, OS, HANA DB, and technical platform availability; the customer owns application config, code, security roles, and business processes.",
-    "source": { "label": "RISE PCE Roles & Responsibilities Matrix", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Trust Center · RISE with SAP PCE Roles & Responsibilities",
+      "url": "https://www.sap.com/about/trust-center/agreements/cloud/cloud-services.html"
+    },
     "mitrPrompt": "Detail the exact RISE R&R split between SAP ECS, CAS, and Customer during an FPS upgrade."
   },
   {
@@ -370,19 +554,39 @@
     "tier": "architect",
     "type": "matcher",
     "topic": "Conversion Toolkit",
-    "tags": ["/SDF/RC_START_CHECK", "SUM", "ATC", "SCMON"],
+    "tags": [
+      "/SDF/RC_START_CHECK",
+      "SUM",
+      "ATC",
+      "SCMON"
+    ],
     "title": "S/4HANA Conversion Tool Matcher",
     "instruction": "Match each conversion tool or report to its exact job in an ECC-to-PCE migration.",
     "leftLabel": "SAP Tool / Report",
     "rightLabel": "Primary Purpose",
     "pairs": [
-      { "left": "/SDF/RC_START_CHECK", "right": "Runs Readiness & Simplification Item Checks" },
-      { "left": "SUSG / SCMON", "right": "Captures production Z-code usage to prune dead code" },
-      { "left": "SUM with DMOVE2S4", "right": "Converts DB to HANA & moves system into RISE cloud" },
-      { "left": "Maintenance Planner", "right": "Calculates target stack XML & validates add-ons" }
+      {
+        "left": "/SDF/RC_START_CHECK",
+        "right": "Runs Readiness & Simplification Item Checks"
+      },
+      {
+        "left": "SUSG / SCMON",
+        "right": "Captures production Z-code usage to prune dead code"
+      },
+      {
+        "left": "SUM with DMOVE2S4",
+        "right": "Converts DB to HANA & moves system into RISE cloud"
+      },
+      {
+        "left": "Maintenance Planner",
+        "right": "Calculates target stack XML & validates add-ons"
+      }
     ],
     "explanation": "Every conversion follows a clean tool sequence: SUSG + Readiness Check -> Maintenance Planner Stack XML -> ATC Remediation -> SUM/DMOVE2S4.",
-    "source": { "label": "Conversion Guide for SAP S/4HANA Cloud PCE", "url": "https://help.sap.com/docs/SLTOOLSET" },
+    "source": {
+      "label": "SAP Help · Conversion Guide for S/4HANA Cloud Private Edition 2025 (PDF)",
+      "url": "https://help.sap.com/doc/8cec006e962a46049506bc10ed64f557/2025/en-US/CONV_PE2025.pdf"
+    },
     "mitrPrompt": "Walk me through the end-to-end tool sequence from Readiness Check through Maintenance Planner and SUM DMOVE2S4."
   },
   {
@@ -391,19 +595,39 @@
     "tier": "architect",
     "type": "matcher",
     "topic": "PCE Operational Architecture",
-    "tags": ["bgRFC", "Authorizations", "Observability", "Cloud ALM"],
+    "tags": [
+      "bgRFC",
+      "Authorizations",
+      "Observability",
+      "Cloud ALM"
+    ],
     "title": "Day-2 S/4HANA PCE Operational Diagnostics",
     "instruction": "Match each S/4HANA PCE operational subsystem to the exact production issue it resolves.",
     "leftLabel": "PCE Operational Subsystem",
     "rightLabel": "Production Issue Resolved",
     "pairs": [
-      { "left": "bgRFC Supervisor & Inbound Queues", "right": "Unblocks stalled BRF+ Output Control & async updates" },
-      { "left": "Post-Upgrade Role Proposal Sync", "right": "Updates changed S/4HANA & Fiori OData authorizations" },
-      { "left": "Structured Application Logs", "right": "Traces business & API interface payload failures" },
-      { "left": "SAP Cloud ALM Health Monitoring", "right": "Alerts across PCE, Integration Suite & CX centrally" }
+      {
+        "left": "bgRFC Supervisor & Inbound Queues",
+        "right": "Unblocks stalled BRF+ Output Control & async updates"
+      },
+      {
+        "left": "Post-Upgrade Role Proposal Sync",
+        "right": "Updates changed S/4HANA & Fiori OData authorizations"
+      },
+      {
+        "left": "Structured Application Logs",
+        "right": "Traces business & API interface payload failures"
+      },
+      {
+        "left": "SAP Cloud ALM Health Monitoring",
+        "right": "Alerts across PCE, Integration Suite & CX centrally"
+      }
     ],
     "explanation": "Understanding these four operational subsystems lets cloud architects diagnose post-conversion and upgrade issues end-to-end without relying on legacy Basis habits.",
-    "source": { "label": "Operations Guide for SAP S/4HANA Cloud PCE", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
+    },
     "mitrPrompt": "What are the core Day-2 operational monitoring pillars we should configure across S/4HANA PCE and SAP Cloud ALM?"
   },
   {
@@ -412,18 +636,34 @@
     "tier": "foundations",
     "type": "dilemma",
     "topic": "Public vs Private Cloud",
-    "tags": ["S/4HANA PCE", "IS-U", "Public Cloud"],
+    "tags": [
+      "S/4HANA PCE",
+      "IS-U",
+      "Public Cloud"
+    ],
     "title": "Public Cloud vs. Private Cloud Edition (PCE) for Utilities",
     "scenario": "A utility running non-HANA ECC with deep IS-U metering/billing processes and hundreds of legacy interfaces must move to SAP Cloud ERP within 18 months. Leadership asks why not pick S/4HANA Public Cloud.",
     "options": [
-      { "label": "Recommend S/4HANA Cloud Private Edition (PCE / RISE)", "detail": "Supports full IS-U industry scope, Brownfield/Bluefield migration, and phased RFC/custom-code modernization." },
-      { "label": "Force S/4HANA Public Cloud (Grow with SAP)", "detail": "Re-implement all utility billing from scratch on multi-tenant SaaS immediately." },
-      { "label": "Lift ECC non-HANA as-is onto raw IaaS VMs", "detail": "Skip HANA and stay on ECC indefinitely to avoid conversion work." }
+      {
+        "label": "Recommend S/4HANA Cloud Private Edition (PCE / RISE)",
+        "detail": "Supports full IS-U industry scope, Brownfield/Bluefield migration, and phased RFC/custom-code modernization."
+      },
+      {
+        "label": "Force S/4HANA Public Cloud (Grow with SAP)",
+        "detail": "Re-implement all utility billing from scratch on multi-tenant SaaS immediately."
+      },
+      {
+        "label": "Lift ECC non-HANA as-is onto raw IaaS VMs",
+        "detail": "Skip HANA and stay on ECC indefinitely to avoid conversion work."
+      }
     ],
     "correctIndex": 0,
     "rationale": "S/4HANA PCE on RISE is purpose-built for complex industry solutions like Utilities (IS-U) that need full functional depth, Brownfield/Bluefield conversion paths, and phased Clean Core modernization.",
     "whyOthersFail": "Public Cloud does not support classic full-scope IS-U conversions or legacy RFC lift-and-shift; raw IaaS ECC misses SAP ECC end-of-mainstream-maintenance (2027) and delivers zero S/4HANA innovation.",
-    "source": { "label": "SAP RISE with SAP S/4HANA Cloud PCE Overview", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Trust Center · RISE with SAP PCE Roles & Responsibilities",
+      "url": "https://www.sap.com/about/trust-center/agreements/cloud/cloud-services.html"
+    },
     "mitrPrompt": "Summarize the key architectural differences between S/4HANA Public Cloud and Private Cloud Edition (PCE) for Utilities IS-U."
   },
   {
@@ -432,18 +672,34 @@
     "tier": "foundations",
     "type": "dilemma",
     "topic": "Add-On Readiness",
-    "tags": ["Maintenance Planner", "Add-Ons", "Simplification"],
+    "tags": [
+      "Maintenance Planner",
+      "Add-Ons",
+      "Simplification"
+    ],
     "title": "Incompatible Third-Party Add-On Discovered Late",
     "scenario": "Maintenance Planner flags a 10-year-old third-party ECC add-on as incompatible with S/4HANA 2025. The vendor no longer supports that add-on version.",
     "options": [
-      { "label": "Bypass Maintenance Planner and force SUM import", "detail": "Try to patch the add-on manually after HANA conversion." },
-      { "label": "Run SAINT/Uninstall or obtain SAP-certified S/4HANA successor before Stack XML", "detail": "Uninstalling obsolete add-ons or applying vendor Attribute Change Packages (ACP) unblocks Maintenance Planner cleanly." },
-      { "label": "Freeze the entire migration until a custom Z-clone is built", "detail": "Rebuild the vendor tool in classic ABAP before planning." }
+      {
+        "label": "Bypass Maintenance Planner and force SUM import",
+        "detail": "Try to patch the add-on manually after HANA conversion."
+      },
+      {
+        "label": "Run SAINT/Uninstall or obtain SAP-certified S/4HANA successor before Stack XML",
+        "detail": "Uninstalling obsolete add-ons or applying vendor Attribute Change Packages (ACP) unblocks Maintenance Planner cleanly."
+      },
+      {
+        "label": "Freeze the entire migration until a custom Z-clone is built",
+        "detail": "Rebuild the vendor tool in classic ABAP before planning."
+      }
     ],
     "correctIndex": 1,
     "rationale": "Maintenance Planner requires every installed add-on to either have a certified S/4HANA 2025 target release (or ACP) or be cleanly uninstalled/marked for deletion via SAP Note guidance before generating a valid Stack XML.",
     "whyOthersFail": "SUM refuses to execute without a valid Stack XML; cloning a retired vendor tool in classic ABAP creates unnecessary Level C/D technical debt.",
-    "source": { "label": "Conversion Guide for SAP S/4HANA Cloud PCE", "url": "https://help.sap.com/docs/SLTOOLSET" },
+    "source": {
+      "label": "SAP Help · Conversion Guide for S/4HANA Cloud Private Edition 2025 (PDF)",
+      "url": "https://help.sap.com/doc/8cec006e962a46049506bc10ed64f557/2025/en-US/CONV_PE2025.pdf"
+    },
     "mitrPrompt": "How do we handle incompatible ECC add-ons flagged in Maintenance Planner before S/4HANA PCE conversion?"
   },
   {
@@ -452,18 +708,34 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "DMOVE2S4 Cutover Risk",
-    "tags": ["DMOVE2S4", "Latency", "doDMO"],
+    "tags": [
+      "DMOVE2S4",
+      "Latency",
+      "doDMO"
+    ],
     "title": "48-Hour Cutover Window Exceeded in Mock 1",
     "scenario": "Your first non-HANA ECC to US-hosted RISE PCE mock conversion took 68 hours of technical downtime — 20 hours over the business cutover window — due to large IS-U billing/print tables transferring across the WAN.",
     "options": [
-      { "label": "Combine Data Archiving (SARA), Table Splitting, Dedicated WAN Link & Downtime-Optimized DMO", "detail": "Archive old print/IDoc/log tables before cutover and shift large table migration into uptime via doDMO." },
-      { "label": "Skip Simplification Item Checks during production cutover", "detail": "Save 2 hours by disabling pre-checks on go-live weekend." },
-      { "label": "Tell the business to accept a 4-day outage", "detail": "Accept the Mock 1 time without optimizing SUM or database size." }
+      {
+        "label": "Combine Data Archiving (SARA), Table Splitting, Dedicated WAN Link & Downtime-Optimized DMO",
+        "detail": "Archive old print/IDoc/log tables before cutover and shift large table migration into uptime via doDMO."
+      },
+      {
+        "label": "Skip Simplification Item Checks during production cutover",
+        "detail": "Save 2 hours by disabling pre-checks on go-live weekend."
+      },
+      {
+        "label": "Tell the business to accept a 4-day outage",
+        "detail": "Accept the Mock 1 time without optimizing SUM or database size."
+      }
     ],
     "correctIndex": 0,
     "rationale": "Archiving bloat (IDocs, BALDAT logs, old billing print docs via SARA) cuts raw TB volume, while dedicated high-bandwidth/low-latency connectivity plus Downtime-Optimized DMO moves heavy transfers into uptime.",
     "whyOthersFail": "Simplification Item Checks cannot be safely bypassed (and protect financial integrity), and accepting an unoptimized 68-hour run leaves huge low-hanging optimization gains untouched.",
-    "source": { "label": "Conversion Guide for SAP S/4HANA Cloud PCE (p. 20–24)", "url": "https://help.sap.com/docs/SLTOOLSET" },
+    "source": {
+      "label": "SAP Help · Conversion Guide for S/4HANA Cloud Private Edition 2025 (PDF)",
+      "url": "https://help.sap.com/doc/8cec006e962a46049506bc10ed64f557/2025/en-US/CONV_PE2025.pdf"
+    },
     "mitrPrompt": "Give me a prioritized downtime reduction playbook for a large ECC IS-U DMOVE2S4 migration to RISE PCE."
   },
   {
@@ -472,18 +744,34 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "Post-Conversion Outage",
-    "tags": ["SBGRFCCONF", "Output Control", "bgRFC"],
+    "tags": [
+      "SBGRFCCONF",
+      "Output Control",
+      "bgRFC"
+    ],
     "title": "Customer Invoices & Output Forms Stuck After Conversion",
     "scenario": "Right after S/4HANA PCE QAS conversion finishes, billing documents post cleanly in FI, but PDF output forms and asynchronous background updates sit stuck without executing.",
     "options": [
-      { "label": "Re-install the SAP Print Spool OS daemon via SSH", "detail": "Ask Basis to SSH into the RISE host and restart cupsd." },
-      { "label": "Check SBGRFCCONF Supervisor Destination & SBGRFCMON queues", "detail": "Verify the mandatory bgRFC Supervisor Destination and inbound destinations are active and error-free." },
-      { "label": "Revert all billing output back to legacy NAST immediately", "detail": "Abandon BRF+ Output Control before checking bgRFC." }
+      {
+        "label": "Re-install the SAP Print Spool OS daemon via SSH",
+        "detail": "Ask Basis to SSH into the RISE host and restart cupsd."
+      },
+      {
+        "label": "Check SBGRFCCONF Supervisor Destination & SBGRFCMON queues",
+        "detail": "Verify the mandatory bgRFC Supervisor Destination and inbound destinations are active and error-free."
+      },
+      {
+        "label": "Revert all billing output back to legacy NAST immediately",
+        "detail": "Abandon BRF+ Output Control before checking bgRFC."
+      }
     ],
     "correctIndex": 1,
     "rationale": "Per the S/4HANA PCE Operations & Conversion Guides, S/4HANA Output Control relies on bgRFC; a missing or misconfigured bgRFC Supervisor Destination in SBGRFCCONF halts all bgRFC execution silently.",
     "whyOthersFail": "Customers have no OS SSH access in RISE PCE, and abandoning BRF+ skips a 2-minute root-cause fix in SBGRFCCONF.",
-    "source": { "label": "Operations Guide (p. 11, p. 77) & Conversion Guide (p. 49)", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
+    },
     "mitrPrompt": "Show the exact SBGRFCCONF and SBGRFCMON troubleshooting steps when S/4HANA PCE Output Control stalls."
   },
   {
@@ -492,18 +780,34 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "SPDD & SPAU Strategy",
-    "tags": ["SPDD", "SPAU", "Clean Core"],
+    "tags": [
+      "SPDD",
+      "SPAU",
+      "Clean Core"
+    ],
     "title": "300 Legacy SAP Modifications Appear in SPAU",
     "scenario": "During your DEV conversion to S/4HANA PCE, SPAU lists 300 old modifications made to SAP standard programs over the past 15 years. Developers propose clicking 'Adopt Modification' on all 300 to move fast.",
     "options": [
-      { "label": "Adopt all 300 blindly so conversion finishes today", "detail": "Carry every 15-year-old SAP core hack forward into PCE." },
-      { "label": "Reset obsolete/unused mods to SAP Standard (using SUSG data) and log remaining ones for Clean Core refactoring", "detail": "Eliminates Level D modification debt immediately and simplifies every future FPS upgrade." },
-      { "label": "Delete SPAU notes without testing", "detail": "Reset everything blindly including active regulatory modifications." }
+      {
+        "label": "Adopt all 300 blindly so conversion finishes today",
+        "detail": "Carry every 15-year-old SAP core hack forward into PCE."
+      },
+      {
+        "label": "Reset obsolete/unused mods to SAP Standard (using SUSG data) and log remaining ones for Clean Core refactoring",
+        "detail": "Eliminates Level D modification debt immediately and simplifies every future FPS upgrade."
+      },
+      {
+        "label": "Delete SPAU notes without testing",
+        "detail": "Reset everything blindly including active regulatory modifications."
+      }
     ],
     "correctIndex": 1,
     "rationale": "Every SAP standard modification is Clean Core Level D debt that breaks on future PCE upgrades. Cross-referencing SPAU with SUSG usage logs lets you safely reset unused mods to standard while retaining only verified active needs for planned refactoring.",
     "whyOthersFail": "Blindly adopting all 300 carries permanent upgrade pain; blindly deleting active regulatory mods breaks production.",
-    "source": { "label": "Custom Code Migration & Clean Core Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Custom Code Migration Guide for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/9dcbc5e47ba54a5cbb509afaa49dd5a1/2025.002/en-US/CustomCodeMigration_EndtoEnd.pdf"
+    },
     "mitrPrompt": "How should we triage SPDD and SPAU modifications during an ECC to S/4HANA PCE conversion?"
   },
   {
@@ -512,18 +816,35 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "Security & Authorizations",
-    "tags": ["SU25", "Fiori", "PFCG", "Business Roles"],
+    "tags": [
+      "SU25",
+      "Fiori",
+      "PFCG",
+      "Business Roles"
+    ],
     "title": "Migrating Classic ECC Security Roles to S/4HANA PCE",
     "scenario": "Your security team asks whether to simply copy all existing ECC PFCG roles into S/4HANA PCE and call authorization migration complete.",
     "options": [
-      { "label": "Run SU25 Steps 2a–2d + build Fiori Business Role templates (OData/Catalog authorizations)", "detail": "Updates changed S/4HANA auth objects (BP, ACDOCA) and adds mandatory Fiori Launchpad/OData service authorizations." },
-      { "label": "Copy ECC roles as-is and assign SAP_ALL for the first 3 months", "detail": "Fix missing permissions reactively after go-live." },
-      { "label": "Keep users strictly on SAP GUI so no Fiori roles are needed", "detail": "Avoid Fiori security design entirely." }
+      {
+        "label": "Run SU25 Steps 2a–2d + build Fiori Business Role templates (OData/Catalog authorizations)",
+        "detail": "Updates changed S/4HANA auth objects (BP, ACDOCA) and adds mandatory Fiori Launchpad/OData service authorizations."
+      },
+      {
+        "label": "Copy ECC roles as-is and assign SAP_ALL for the first 3 months",
+        "detail": "Fix missing permissions reactively after go-live."
+      },
+      {
+        "label": "Keep users strictly on SAP GUI so no Fiori roles are needed",
+        "detail": "Avoid Fiori security design entirely."
+      }
     ],
     "correctIndex": 0,
     "rationale": "S/4HANA introduces new authorization objects (e.g., Business Partner, Universal Journal) and requires OData service + Tile Catalog authorizations for Fiori apps. SU25 + SAP Rapid Activation Fiori roles cleanly modernize access.",
     "whyOthersFail": "SAP_ALL violates every audit and security control; skipping Fiori blocks core S/4HANA-only apps (like Custom Code Migration, Bank Account Mgmt, and modern analytical apps).",
-    "source": { "label": "S/4HANA PCE Security Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
+    },
     "mitrPrompt": "Walk me through the SU25 and Fiori Business Role authorization migration workflow for S/4HANA PCE."
   },
   {
@@ -532,12 +853,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "Readiness Check",
-    "tags": ["/SDF/RC_START_CHECK", "Readiness Check"],
+    "tags": [
+      "/SDF/RC_START_CHECK",
+      "Readiness Check"
+    ],
     "codeBadge": "/SDF/RC_START_CHECK",
     "front": "What does report /SDF/RC_START_CHECK run in your source ECC system?",
     "hint": "It's the starting diagnostic for every S/4HANA conversion.",
     "back": "It executes the SAP Readiness Check / Simplification Item Check data collectors — analyzing HANA sizing, Simplification Items, CVI readiness, add-ons, and Fiori recommendations.",
-    "source": { "label": "Conversion Guide for SAP S/4HANA Cloud PCE", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Conversion Guide & Simplification for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf"
+    },
     "mitrPrompt": "Explain the key output sections of /SDF/RC_START_CHECK and which red flags block SUM."
   },
   {
@@ -546,12 +873,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "RISE Operations",
-    "tags": ["ECS", "RISE"],
+    "tags": [
+      "ECS",
+      "RISE"
+    ],
     "codeBadge": "SAP ECS",
     "front": "What does SAP ECS stand for in RISE with SAP, and what layer does it manage?",
     "hint": "Think infrastructure up to technical Basis.",
     "back": "SAP Enterprise Cloud Services — manages the hyperscaler infrastructure, OS, HANA database, HA/DR, backups, and technical system operations for S/4HANA PCE.",
-    "source": { "label": "RISE PCE Operations Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
+    },
     "mitrPrompt": "What is the difference between SAP ECS Standard Services and optional Cloud Application Services (CAS) in RISE?"
   },
   {
@@ -560,12 +893,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "Master Data",
-    "tags": ["CVI", "BP"],
+    "tags": [
+      "CVI",
+      "BP"
+    ],
     "codeBadge": "CVI -> BP",
     "front": "Why is Customer-Vendor Integration (CVI) mandatory before converting ECC to S/4HANA PCE?",
     "hint": "Think about KNA1/LFA1 vs BUT000.",
     "back": "In S/4HANA, Business Partner (BP / BUT000) is the mandatory single entry point for all Customers and Vendors. Every ECC customer/vendor record must be synchronized to a BP before SUM executes.",
-    "source": { "label": "S/4HANA Simplification List", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Conversion Guide & Simplification for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf"
+    },
     "mitrPrompt": "What are the most common CVI synchronization errors in Utilities ECC systems and how do we fix them?"
   },
   {
@@ -574,12 +913,18 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "Transition Paths",
-    "tags": ["SDT", "Bluefield"],
+    "tags": [
+      "SDT",
+      "Bluefield"
+    ],
     "codeBadge": "SDT / Bluefield",
     "front": "How does Selective Data Transition (Bluefield) differ from pure Brownfield and Greenfield?",
     "hint": "It combines shell creation with selective historical data.",
     "back": "SDT builds a clean target S/4HANA shell (allowing redesign of org structures or Chart of Accounts) and migrates selected historical years/company codes — avoiding both full legacy baggage and zero-history Greenfield.",
-    "source": { "label": "SAP RISE Methodology Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Trust Center · RISE with SAP PCE Roles & Responsibilities",
+      "url": "https://www.sap.com/about/trust-center/agreements/cloud/cloud-services.html"
+    },
     "mitrPrompt": "When is Selective Data Transition (Bluefield) worth the extra tooling cost vs. standard Brownfield?"
   },
   {
@@ -588,12 +933,18 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "bgRFC Setup",
-    "tags": ["SBGRFCCONF", "Output Control"],
+    "tags": [
+      "SBGRFCCONF",
+      "Output Control"
+    ],
     "codeBadge": "SBGRFCCONF",
     "front": "What mandatory operational prerequisite is configured in transaction SBGRFCCONF in S/4HANA PCE?",
     "hint": "Without it, Output Control & async updates stall.",
     "back": "The bgRFC Supervisor Destination and inbound/outbound bgRFC destinations — mandatory for SAP S/4HANA Output Control and asynchronous application updates.",
-    "source": { "label": "Operations Guide (p. 11, p. 77)", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
+    },
     "mitrPrompt": "Explain how to verify and monitor bgRFC Supervisor and inbound queues using SBGRFCCONF and SBGRFCMON."
   },
   {
@@ -602,12 +953,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Cloud Move Tooling",
-    "tags": ["DMOVE2S4", "SUM", "DMO"],
+    "tags": [
+      "DMOVE2S4",
+      "SUM",
+      "DMO"
+    ],
     "codeBadge": "DMOVE2S4",
     "front": "What does SUM's DMOVE2S4 option do in a single technical procedure?",
     "hint": "Used when moving from on-prem non-HANA ECC into hyperscaler RISE PCE.",
     "back": "It combines Database Migration (non-HANA -> HANA), S/4HANA Software Conversion, and Cloud System Move to the target RISE hyperscaler VPC in one streamlined execution.",
-    "source": { "label": "Conversion Guide (p. 20–22)", "url": "https://help.sap.com/docs/SLTOOLSET" },
+    "source": {
+      "label": "SAP Help · Conversion Guide for S/4HANA Cloud Private Edition 2025 (PDF)",
+      "url": "https://help.sap.com/doc/8cec006e962a46049506bc10ed64f557/2025/en-US/CONV_PE2025.pdf"
+    },
     "mitrPrompt": "What are the prerequisites and network requirements for using SUM DMOVE2S4 into US-hosted RISE PCE?"
   },
   {
@@ -616,12 +974,18 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Custom Code Pruning",
-    "tags": ["SUSG", "SCMON"],
+    "tags": [
+      "SUSG",
+      "SCMON"
+    ],
     "codeBadge": "SUSG / SCMON",
     "front": "What is the role of transaction SUSG / SCMON prior to an S/4HANA conversion?",
     "hint": "Saves months of unnecessary ABAP remediation.",
     "back": "SCMON logs production ABAP object executions with near-zero overhead, and SUSG aggregates that usage data so you can retire unused Z-code instead of remediating it.",
-    "source": { "label": "Custom Code Migration Guide", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Custom Code Migration Guide for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/9dcbc5e47ba54a5cbb509afaa49dd5a1/2025.002/en-US/CustomCodeMigration_EndtoEnd.pdf"
+    },
     "mitrPrompt": "How do we export SUSG usage snapshots from ECC and import them into the S/4HANA Custom Code Migration app?"
   },
   {
@@ -630,12 +994,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Pricing Table Change",
-    "tags": ["KONV", "PRCD_ELEMENTS", "Simplification"],
+    "tags": [
+      "KONV",
+      "PRCD_ELEMENTS",
+      "Simplification"
+    ],
     "codeBadge": "KONV -> PRCD_ELEMENTS",
     "front": "Which table replaces classic ECC pricing cluster table KONV in S/4HANA PCE?",
     "hint": "A very common ATC finding in SD/billing Z-code.",
     "back": "PRCD_ELEMENTS — a transparent table with expanded fields (including longer condition counters and currency amounts). Direct writes/reads to KONV fail ATC checks.",
-    "source": { "label": "S/4HANA Simplification List", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Conversion Guide & Simplification for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf"
+    },
     "mitrPrompt": "List the top 10 ECC database tables replaced or converted to compatibility views in S/4HANA PCE."
   },
   {
@@ -644,12 +1015,18 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Material Length",
-    "tags": ["MATNR", "40-char"],
+    "tags": [
+      "MATNR",
+      "40-char"
+    ],
     "codeBadge": "MATNR 40-char",
     "front": "How did the Material Number (MATNR) field change in S/4HANA, and what breaks in legacy code?",
     "hint": "From 18 characters to...",
     "back": "MATNR expanded from 18 to 40 characters. Classic interfaces, RFC structures, or Z-variables hardcoded as CHAR18 can truncate material IDs unless checked via ATC.",
-    "source": { "label": "S/4HANA Simplification List", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "source": {
+      "label": "SAP Help · Conversion Guide & Simplification for S/4HANA 2025 (PDF)",
+      "url": "https://help.sap.com/doc/2b87656c4eee4284a5eb8976c0fe88fc/2025/en-US/CONV_OP2025.pdf"
+    },
     "mitrPrompt": "How does 40-char MATNR affect legacy RFC interfaces with external middleware like IBM webMethods?"
   },
   {
@@ -658,12 +1035,19 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "Release Stack",
-    "tags": ["FPS", "SPS", "PCE"],
+    "tags": [
+      "FPS",
+      "SPS",
+      "PCE"
+    ],
     "codeBadge": "FPS vs SPS",
     "front": "What is the difference between a Feature Package Stack (FPS) and a Support Package Stack (SPS) in S/4HANA PCE?",
     "hint": "One delivers new innovations; the other focuses purely on fixes.",
     "back": "FPS (FPS01–FPS03) delivers new non-disruptive features plus bug fixes in the first ~1.5 years after a major release; subsequent SPS stacks deliver corrections and legal changes only.",
-    "source": { "label": "SAP S/4HANA Release Strategy", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP Help · Upgrade Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/49908826699d4fcab6fe550bed34ac8f/2025/en-US/UPGR_PE2025.pdf"
+    },
     "mitrPrompt": "What is the recommended FPS upgrade cadence for an S/4HANA PCE landscape?"
   },
   {
@@ -672,7 +1056,12 @@
     "tier": "foundations",
     "type": "brief",
     "topic": "HANA Memory & Warm Tiering",
-    "tags": ["HANA NSE", "Data Tiering", "Buffer Cache", "TCO"],
+    "tags": [
+      "HANA NSE",
+      "Data Tiering",
+      "Buffer Cache",
+      "TCO"
+    ],
     "title": "SAP HANA Native Storage Extension (NSE): Hot vs. Warm vs. Cold Data Tiering",
     "summary": "RISE S/4HANA PCE pricing scales directly with HANA RAM tier — SAP HANA Native Storage Extension (NSE) lets you keep rarely accessed historical partitions on disk while still queryable via SQL.",
     "bullets": [
@@ -684,9 +1073,18 @@
       "leftHeader": "HANA Data Tier",
       "rightHeader": "Storage & Load Unit",
       "rows": [
-        ["Hot (Active Ops)", "In-Memory Column Store (COLUMN LOADABLE)"],
-        ["Warm (Historical / Logs)", "Disk + NSE Buffer Cache (PAGE LOADABLE)"],
-        ["Cold (Compliance Archive)", "External Archive / SAP IQ / ILM Store"]
+        [
+          "Hot (Active Ops)",
+          "In-Memory Column Store (COLUMN LOADABLE)"
+        ],
+        [
+          "Warm (Historical / Logs)",
+          "Disk + NSE Buffer Cache (PAGE LOADABLE)"
+        ],
+        [
+          "Cold (Compliance Archive)",
+          "External Archive / SAP IQ / ILM Store"
+        ]
       ]
     },
     "pitfall": "Keeping 10 years of application logs, IDoc payloads, and closed billing print tables in Hot HANA RAM — forcing an expensive RISE memory-tier upgrade prematurely.",
@@ -702,7 +1100,12 @@
     "tier": "architect",
     "type": "brief",
     "topic": "Fiori UX Architecture in PCE",
-    "tags": ["Fiori", "Embedded FES", "Spaces & Pages", "Work Zone"],
+    "tags": [
+      "Fiori",
+      "Embedded FES",
+      "Spaces & Pages",
+      "Work Zone"
+    ],
     "title": "S/4HANA PCE Fiori Architecture: Embedded FES, Rapid Activation & Spaces/Pages",
     "summary": "Modern S/4HANA PCE deployments abandon legacy standalone Fiori Hub servers in favor of Embedded Fiori Frontend Server (FES) paired with SAP Build Work Zone as the enterprise entry point.",
     "bullets": [
@@ -712,8 +1115,8 @@
     ],
     "pitfall": "Standing up a separate standalone Fiori Hub server on RISE PCE or cloning outdated Classic Home Page Groups instead of adopting Spaces & Pages + Build Work Zone.",
     "source": {
-      "label": "SAP S/4HANA Cloud Private Edition Fiori & Operations Guide",
-      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE"
+      "label": "SAP Help · Operations Guide for S/4HANA Cloud PCE 2025 (PDF)",
+      "url": "https://help.sap.com/doc/6c3b63ec437f421cbfd92d10131cd685/2025/en-US/OPS_OP2025.pdf"
     },
     "mitrPrompt": "Explain the SAP Fiori Rapid Activation workflow and how Embedded FES federates Spaces & Pages into SAP Build Work Zone."
   },
@@ -724,13 +1127,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "HANA Memory Sizing",
-    "tags": ["HANA NSE", "RISE TCO", "Page-Loadable"],
+    "tags": [
+      "HANA NSE",
+      "RISE TCO",
+      "Page-Loadable"
+    ],
     "prompt": "Configure SAP HANA Native Storage Extension (NSE) page-loadable warm tiering on large historical/log tables so RISE HANA RAM stays right-sized without losing SQL query access.",
     "context": "Controlling HANA memory growth in RISE S/4HANA PCE.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 1,
     "explanation": "HANA NSE keeps warm historical tables on disk and loads only accessed pages into the NSE buffer cache — avoiding unnecessary RISE memory tier upgrades while staying 100% SQL-accessible.",
-    "source": { "label": "SAP Community Official Blog: HANA NSE (Sept 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810" },
+    "source": {
+      "label": "SAP Community Official Blog: HANA NSE (Sept 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810"
+    },
     "mitrPrompt": "How do we size the NSE buffer cache and identify top NSE candidate tables using HANA NSE Advisor in S/4HANA PCE?"
   },
   {
@@ -740,13 +1153,23 @@
     "type": "swipe",
     "mode": "cloud-vs-legacy",
     "topic": "Fiori Deployment Topology",
-    "tags": ["Embedded FES", "Fiori Hub", "Work Zone"],
+    "tags": [
+      "Embedded FES",
+      "Fiori Hub",
+      "Work Zone"
+    ],
     "prompt": "Provision a separate standalone Fiori Frontend Hub server in RISE PCE just to run S/4HANA Fiori apps instead of using Embedded FES + SAP Build Work Zone.",
     "context": "Designing the target Fiori UX architecture for S/4HANA PCE.",
-    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "options": [
+      "Legacy / Anti-Pattern",
+      "Cloud-Ready"
+    ],
     "correctIndex": 0,
     "explanation": "SAP recommends Embedded FES inside S/4HANA PCE paired with SAP Build Work Zone as the central multi-system entry point — standalone Fiori Hub adds upgrade coupling and extra RISE infrastructure cost.",
-    "source": { "label": "SAP S/4HANA Fiori Deployment Recommendations", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP-docs/btp-build-work-zone-advanced · federation-of-remote-content-providers-fa46cc3.md",
+      "url": "https://github.com/SAP-docs/btp-build-work-zone-advanced/blob/main/docs/federation-of-remote-content-providers-fa46cc3.md"
+    },
     "mitrPrompt": "Compare Embedded FES + Build Work Zone vs. legacy Standalone Fiori Hub architecture for S/4HANA PCE."
   },
   {
@@ -755,18 +1178,34 @@
     "tier": "architect",
     "type": "dilemma",
     "topic": "RISE HANA TCO Optimization",
-    "tags": ["HANA NSE", "Data Archiving", "RISE TCO"],
+    "tags": [
+      "HANA NSE",
+      "Data Archiving",
+      "RISE TCO"
+    ],
     "title": "HANA Memory Reaches 82% Utilization 18 Months After RISE Go-Live",
     "scenario": "Your RISE S/4HANA PCE database is approaching its licensed HANA RAM threshold because application logs, change documents, and multi-year IS-U billing partitions are all loaded hot in memory. Someone proposes doubling your RISE memory tier immediately.",
     "options": [
-      { "label": "Run HANA NSE Advisor to move warm historical/log partitions to Page-Loadable NSE storage + schedule ILM/SARA archiving for closed cold data", "detail": "Reclaims 30–50% of active HANA RAM while preserving seamless SQL access to warm data and avoiding a premature RISE tier upgrade." },
-      { "label": "Immediately double the RISE HANA memory contract without analyzing table growth", "detail": "Locks in massive recurring annual cloud spend for unarchived technical logs." },
-      { "label": "Manually delete rows from standard SAP finance tables using SQL", "detail": "Corrupts referential integrity and violates audit compliance." }
+      {
+        "label": "Run HANA NSE Advisor to move warm historical/log partitions to Page-Loadable NSE storage + schedule ILM/SARA archiving for closed cold data",
+        "detail": "Reclaims 30–50% of active HANA RAM while preserving seamless SQL access to warm data and avoiding a premature RISE tier upgrade."
+      },
+      {
+        "label": "Immediately double the RISE HANA memory contract without analyzing table growth",
+        "detail": "Locks in massive recurring annual cloud spend for unarchived technical logs."
+      },
+      {
+        "label": "Manually delete rows from standard SAP finance tables using SQL",
+        "detail": "Corrupts referential integrity and violates audit compliance."
+      }
     ],
     "correctIndex": 0,
     "rationale": "Combining HANA NSE warm data tiering (Page-Loadable) with automated ILM/SARA cold archiving eliminates dead RAM bloat safely and delivers immediate RISE TCO savings.",
     "whyOthersFail": "Doubling RAM ignores uncontrolled log/history growth; direct SQL deletion violates SAP support and financial audit controls.",
-    "source": { "label": "SAP Community Official Blog: HANA NSE (Sept 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810" },
+    "source": {
+      "label": "SAP Community Official Blog: HANA NSE (Sept 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810"
+    },
     "mitrPrompt": "Create a RISE S/4HANA PCE HANA memory optimization plan combining HANA NSE Advisor, partitioning, and ILM archiving."
   },
   {
@@ -775,18 +1214,35 @@
     "tier": "foundations",
     "type": "dilemma",
     "topic": "Enterprise UX Entry Point",
-    "tags": ["Fiori", "Embedded FES", "Work Zone", "Spaces & Pages"],
+    "tags": [
+      "Fiori",
+      "Embedded FES",
+      "Work Zone",
+      "Spaces & Pages"
+    ],
     "title": "Unifying S/4HANA PCE Fiori Apps, BTP Extensions & Service Cloud v2",
     "scenario": "Business users complain they have to bookmark separate URLs for S/4HANA PCE Fiori, custom BTP CAP apps, and SAP Build Process Automation approvals. Architects debate building a standalone Fiori Hub vs. SAP Build Work Zone.",
     "options": [
-      { "label": "Run Embedded Fiori FES inside S/4HANA PCE and federate S/4HANA Spaces & Pages + BTP apps + Task Center into SAP Build Work Zone", "detail": "Follows SAP's strategic central entry point architecture with one SSO URL, UXC Shell Bar, and unified Joule access." },
-      { "label": "Deploy a standalone on-prem Fiori Hub server to proxy every cloud app", "detail": "Legacy hub topology that cannot cleanly federate modern BTP SaaS apps or Joule." },
-      { "label": "Keep users on classic SAP GUI Logon Pad and email links to web apps", "detail": "Blocks modern Fiori analytical apps and destroys cloud adoption." }
+      {
+        "label": "Run Embedded Fiori FES inside S/4HANA PCE and federate S/4HANA Spaces & Pages + BTP apps + Task Center into SAP Build Work Zone",
+        "detail": "Follows SAP's strategic central entry point architecture with one SSO URL, UXC Shell Bar, and unified Joule access."
+      },
+      {
+        "label": "Deploy a standalone on-prem Fiori Hub server to proxy every cloud app",
+        "detail": "Legacy hub topology that cannot cleanly federate modern BTP SaaS apps or Joule."
+      },
+      {
+        "label": "Keep users on classic SAP GUI Logon Pad and email links to web apps",
+        "detail": "Blocks modern Fiori analytical apps and destroys cloud adoption."
+      }
     ],
     "correctIndex": 0,
     "rationale": "Embedded FES handles S/4HANA OData/Fiori natively while SAP Build Work Zone (Standard or Advanced) acts as the cloud-native central launchpad unifying S/4HANA, BTP, Task Center, and Joule.",
     "whyOthersFail": "Standalone Fiori Hub is outdated for multi-cloud landscapes; SAP GUI cannot launch modern Fiori Elements or BTP extensions.",
-    "source": { "label": "SAP S/4HANA PCE Fiori & Build Work Zone Architecture", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP-docs/btp-build-work-zone-advanced · federation-of-remote-content-providers-fa46cc3.md",
+      "url": "https://github.com/SAP-docs/btp-build-work-zone-advanced/blob/main/docs/federation-of-remote-content-providers-fa46cc3.md"
+    },
     "mitrPrompt": "Walk through federating S/4HANA PCE Embedded Fiori content (CDM / Content Federation) into SAP Build Work Zone."
   },
   {
@@ -795,12 +1251,19 @@
     "tier": "foundations",
     "type": "flashcard",
     "topic": "HANA NSE Tiering",
-    "tags": ["HANA NSE", "Page-Loadable", "Buffer Cache"],
+    "tags": [
+      "HANA NSE",
+      "Page-Loadable",
+      "Buffer Cache"
+    ],
     "codeBadge": "HANA NSE",
     "front": "How does SAP HANA Native Storage Extension (NSE) reduce HANA RAM usage compared to standard in-memory tables?",
     "hint": "Column-loadable vs. Page-loadable.",
     "back": "Hot tables are column-loadable (fully in RAM). NSE marks warm tables/partitions as page-loadable on disk, streaming only needed pages into a bounded NSE Buffer Cache on demand.",
-    "source": { "label": "SAP Community Official Blog: HANA NSE (Sept 2026)", "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810" },
+    "source": {
+      "label": "SAP Community Official Blog: HANA NSE (Sept 2026)",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/using-sap-hana-native-storage-extension-nse-with-sap-bw-7-5-part-1/ba-p/14489810"
+    },
     "mitrPrompt": "Explain the difference between COLUMN LOADABLE and PAGE LOADABLE load units in SAP HANA NSE."
   },
   {
@@ -809,12 +1272,19 @@
     "tier": "architect",
     "type": "flashcard",
     "topic": "Fiori Architecture",
-    "tags": ["Embedded FES", "Work Zone", "Spaces & Pages"],
+    "tags": [
+      "Embedded FES",
+      "Work Zone",
+      "Spaces & Pages"
+    ],
     "codeBadge": "Embedded FES",
     "front": "Why has Embedded Fiori Frontend Server (FES) + SAP Build Work Zone replaced the classic Standalone Fiori Hub?",
     "hint": "Think upgrade alignment + multi-cloud federation.",
     "back": "Embedded FES keeps UI5/OData versions tightly synchronized inside S/4HANA PCE with zero extra hub server overhead, while SAP Build Work Zone federates S/4HANA, BTP, and SaaS apps into one cloud entry point.",
-    "source": { "label": "SAP S/4HANA PCE Fiori Architecture", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "source": {
+      "label": "SAP-docs/btp-build-work-zone-advanced · federation-of-remote-content-providers-fa46cc3.md",
+      "url": "https://github.com/SAP-docs/btp-build-work-zone-advanced/blob/main/docs/federation-of-remote-content-providers-fa46cc3.md"
+    },
     "mitrPrompt": "Explain Fiori Content Federation from Embedded FES to SAP Build Work Zone Standard Edition."
   }
 ]

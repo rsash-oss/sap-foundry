@@ -3,6 +3,8 @@ import {
   Bookmark,
   BookOpen,
   Download,
+  ExternalLink,
+  FileCode2,
   HelpCircle,
   Moon,
   RotateCw,
@@ -16,6 +18,7 @@ import {
 } from 'lucide-react';
 import { ALL_CARDS, CARDS_BY_ID, WORLDS, getWorldMeta } from '../data/worlds';
 import { getDueFlashcards } from '../engine/sessionBuilder';
+import { parseSourceMeta } from '../engine/sourceMeta';
 import { exportProgressJson, parseImportedProgress } from '../engine/storage';
 import type { BriefCardData, LearningCard, UserProgress, WorldId } from '../types/curriculum';
 import { BriefCard } from './cards/BriefCard';
@@ -211,6 +214,7 @@ export function VaultView({
           <div className="space-y-2.5">
             {filteredBriefs.map((b) => {
               const wm = getWorldMeta(b.worldId);
+              const src = parseSourceMeta(b.source.label, b.source.url);
               return (
                 <button
                   key={b.id}
@@ -233,6 +237,13 @@ export function VaultView({
                         {t}
                       </span>
                     ))}
+                  </div>
+                  <div className="pt-1.5 border-t border-[var(--border-subtle)] flex items-center gap-1.5 text-[11px] text-[var(--text-muted)] min-w-0">
+                    <FileCode2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-lime)' }} />
+                    <span className="font-semibold text-[var(--text-secondary)] shrink-0">{src.badge}:</span>
+                    <span className="truncate font-mono-sap">
+                      {src.secondaryText ? `${src.primaryText} · ${src.secondaryText}` : src.primaryText}
+                    </span>
                   </div>
                 </button>
               );
@@ -261,44 +272,61 @@ export function VaultView({
               </p>
             </div>
           ) : (
-            savedCards.map((c) => (
-              <div key={c.id} className="foundry-card rounded-2xl p-4 space-y-2">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-bold uppercase" style={{ color: 'var(--accent-lime)' }}>
-                    {c.type} · {c.topic}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onToggleBookmark(c.id)}
-                    className="text-[var(--text-muted)] hover:text-[var(--danger)] cursor-pointer"
-                  >
-                    Remove
-                  </button>
+            savedCards.map((c) => {
+              const src = parseSourceMeta(c.source.label, c.source.url);
+              return (
+                <div key={c.id} className="foundry-card rounded-2xl p-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-bold uppercase" style={{ color: 'var(--accent-lime)' }}>
+                      {c.type} · {c.topic}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onToggleBookmark(c.id)}
+                      className="text-[var(--text-muted)] hover:text-[var(--danger)] cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                  <div className="text-sm font-bold text-[var(--text-primary)]">
+                    {'title' in c ? c.title : 'front' in c ? c.front : c.prompt}
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    {'summary' in c
+                      ? c.summary
+                      : 'back' in c
+                        ? c.back
+                        : 'rationale' in c
+                          ? c.rationale
+                          : c.explanation}
+                  </p>
+                  {src.url && (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-[11px] hover:border-[var(--border-strong)] transition"
+                    >
+                      <span className="truncate font-mono-sap text-[var(--text-secondary)]">
+                        <strong className="text-[var(--text-primary)]">{src.badge}:</strong>{' '}
+                        {src.secondaryText ? `${src.primaryText} · ${src.secondaryText}` : src.primaryText}
+                      </span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[var(--accent-lime)]" />
+                    </a>
+                  )}
+                  {c.type === 'brief' && (
+                    <button
+                      type="button"
+                      onClick={() => setOpenBrief(c)}
+                      className="text-xs font-bold cursor-pointer"
+                      style={{ color: 'var(--accent-royal)' }}
+                    >
+                      Read Full Brief →
+                    </button>
+                  )}
                 </div>
-                <div className="text-sm font-bold text-[var(--text-primary)]">
-                  {'title' in c ? c.title : 'front' in c ? c.front : c.prompt}
-                </div>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  {'summary' in c
-                    ? c.summary
-                    : 'back' in c
-                      ? c.back
-                      : 'rationale' in c
-                        ? c.rationale
-                        : c.explanation}
-                </p>
-                {c.type === 'brief' && (
-                  <button
-                    type="button"
-                    onClick={() => setOpenBrief(c)}
-                    className="text-xs font-bold cursor-pointer"
-                    style={{ color: 'var(--accent-royal)' }}
-                  >
-                    Read Full Brief →
-                  </button>
-                )}
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       )}

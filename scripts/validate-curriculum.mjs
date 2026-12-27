@@ -87,11 +87,15 @@ for (const { file, worldId } of EXPECTED_FILES) {
     if (!card.topic || !Array.isArray(card.tags) || card.tags.length === 0) {
       errors.push(`${label} missing topic or tags`);
     }
-    if (!card.source || !card.source.label) {
-      errors.push(`${label} missing source.label`);
-    }
-    if (card.source?.url && !/^https:\/\/.+/.test(card.source.url)) {
-      errors.push(`${label} source.url must start with https://`);
+    if (!card.source || !card.source.label || !card.source.url) {
+      errors.push(`${label} missing source.label or source.url`);
+    } else {
+      if (!/^https:\/\/.+/.test(card.source.url)) {
+        errors.push(`${label} source.url must start with https://`);
+      }
+      if (/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(card.source.url)) {
+        errors.push(`${label} GitHub source.url must point to a specific .md file (/blob/.../*.md), not repo root`);
+      }
     }
     if (!card.mitrPrompt || card.mitrPrompt.length < 15) {
       errors.push(`${label} missing/short mitrPrompt`);
