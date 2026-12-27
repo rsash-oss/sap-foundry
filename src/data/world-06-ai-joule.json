@@ -1,0 +1,371 @@
+[
+  {
+    "id": "w6-b01",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "SAP Business AI Stack",
+    "tags": ["AI Core", "AI Launchpad", "GenAI Hub", "Joule"],
+    "title": "The SAP Business AI Stack in 60 Seconds",
+    "summary": "SAP organizes enterprise AI into two clean layers: embedded ready-to-use Joule copilots inside SAP apps, and SAP BTP AI Foundation (AI Core + Generative AI Hub) for custom AI extensions.",
+    "bullets": [
+      "Joule: SAP's natural-language copilot embedded across S/4HANA PCE, Build Work Zone, Service Cloud v2, and SuccessFactors — respects every user's exact SAP authorizations.",
+      "SAP AI Core & AI Launchpad: Managed BTP runtime and management UI for training, deploying, and operating both classical ML models and LLM workflows.",
+      "Generative AI Hub (inside AI Core): Provides governed, enterprise-compliant access to leading foundation models (Gemini, Claude, GPT, Mistral, Llama) under SAP's zero-data-retention terms."
+    ],
+    "comparison": {
+      "leftHeader": "Direct Public LLM API",
+      "rightHeader": "SAP Generative AI Hub",
+      "rows": [
+        ["Separate vendor contracts & data risk", "Unified SAP AI Units + enterprise privacy terms"],
+        ["DIY guardrails, PII masking & grounding", "Built-in Orchestration Service + Document Grounding"],
+        ["No native SAP auth propagation", "Native IAS / BTP Principal Propagation"]
+      ]
+    },
+    "pitfall": "Building custom AI prototypes that send live S/4HANA customer PII straight to unapproved public LLM endpoints instead of routing through Generative AI Hub with Data Masking.",
+    "source": {
+      "label": "SAP-docs/sap-artificial-intelligence",
+      "url": "https://github.com/SAP-docs/sap-artificial-intelligence"
+    },
+    "mitrPrompt": "Explain how SAP AI Core, AI Launchpad, Generative AI Hub, and Joule fit together in an S/4HANA PCE + BTP landscape."
+  },
+  {
+    "id": "w6-b02",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "Orchestration Service",
+    "tags": ["Orchestration", "Data Masking", "Content Filtering", "Grounding"],
+    "title": "Generative AI Hub Orchestration Service: Enterprise Guardrails Built-In",
+    "summary": "Instead of writing fragile custom wrapper code for every LLM provider, SAP's Orchestration Service chains templating, grounding, PII masking, and safety filters into one governed pipeline.",
+    "bullets": [
+      "Harmonized Model Switching: Swap underlying models (e.g., Gemini Flash <-> Claude <-> GPT) via config without rewriting your BTP CAP/Python app code.",
+      "Data Masking (PII Anonymization / Pseudonymization): Automatically strips names, emails, SSNs, and account IDs before the prompt leaves SAP, and cleanly restores them in the response!",
+      "Content Filtering & Grounding: Blocks prompt injection/unsafe outputs and injects verified enterprise RAG context automatically in a single API call."
+    ],
+    "pitfall": "Hardcoding one vendor's raw SDK inside a BTP app instead of using the SAP Cloud SDK for AI + Orchestration Service — locking you out of model swaps and built-in PII masking.",
+    "source": {
+      "label": "SAP-docs/sap-artificial-intelligence (Orchestration)",
+      "url": "https://github.com/SAP-docs/sap-artificial-intelligence"
+    },
+    "mitrPrompt": "Show how SAP Generative AI Hub Orchestration Service performs PII pseudonymization and grounding for a CAP app."
+  },
+  {
+    "id": "w6-b03",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "HANA Vector & Knowledge Graph",
+    "tags": ["HANA Vector Engine", "Knowledge Graph", "RAG", "REAL_VECTOR"],
+    "title": "SAP HANA Cloud Vector Engine & Knowledge Graph Engine",
+    "summary": "SAP HANA Cloud natively stores embeddings (REAL_VECTOR) and RDF Knowledge Graphs right alongside live transactional SQL tables — enabling hybrid enterprise RAG without external vector databases.",
+    "bullets": [
+      "HANA Cloud Vector Engine: Native REAL_VECTOR column type with HNSW indexes and COSINE_SIMILARITY() lets you combine semantic search with exact SQL WHERE filters (e.g., company code, plant, ACL permissions) in one query.",
+      "HANA Cloud Knowledge Graph Engine: Stores structured entity relationships (RDF triples / SPARQL) so AI answers multi-hop ERP/domain questions that flat text chunks miss.",
+      "Document Grounding Service: Managed BTP pipeline syncing unstructured SharePoint/S3/SDM documents cleanly into Orchestration Service for no-code RAG."
+    ],
+    "comparison": {
+      "leftHeader": "Document Grounding Service",
+      "rightHeader": "HANA Cloud Vector Engine",
+      "rows": [
+        ["Managed pipeline for SharePoint / S3 PDFs", "Custom SQL + Vector joins with live business data"],
+        ["Zero vector DB ops; plug into Orchestration", "Full control over schema, ACLs & Knowledge Graph"],
+        ["Fastest path for SOPs & policy docs", "Best for transactional + semantic hybrid apps"]
+      ]
+    },
+    "pitfall": "Spinning up a separate unmanaged vector database outside BTP when your data already requires transactional SQL joins and SAP authorization checks inside HANA Cloud.",
+    "source": {
+      "label": "SAP HANA Cloud Vector Engine & Architecture Center",
+      "url": "https://architecture.learning.sap.com/"
+    },
+    "mitrPrompt": "Compare SAP HANA Cloud Vector Engine + Knowledge Graph vs. SAP Document Grounding Service for enterprise SAP RAG."
+  },
+  {
+    "id": "w6-b04",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Joule Studio & Agents",
+    "tags": ["Joule Studio", "Custom Skills", "SAP Build", "Principal Propagation"],
+    "title": "Extending Joule: Joule Studio Custom Skills & AI Agents",
+    "summary": "Joule Studio (inside SAP Build) lets you extend SAP's standard Joule copilot with custom company-specific skills and multi-step autonomous agents grounded in your S/4HANA PCE & Service Cloud v2 APIs.",
+    "bullets": [
+      "Joule Skills: Deterministic, guided actions triggered by user intent (e.g., 'Check meter disconnect eligibility for Premise 40219') calling S/4HANA PCE OData/RAP APIs via BTP Destinations.",
+      "Joule Agents: Multi-step reasoning workflows combining multiple skills, grounding documents, and approval steps (e.g., investigating a billing anomaly across IS-U and Service Cloud v2).",
+      "Zero Security Bypass: Every Joule skill executes via IAS Principal Propagation — users can NEVER trick Joule into reading or changing S/4HANA data they lack PFCG authorization for."
+    ],
+    "pitfall": "Exposing a Joule custom action using a powerful technical admin user instead of Principal Propagation — allowing any chat user to query restricted executive or customer data.",
+    "source": {
+      "label": "SAP-docs/sap-artificial-intelligence & SAP Build Docs",
+      "url": "https://github.com/SAP-docs/sap-artificial-intelligence"
+    },
+    "mitrPrompt": "Walk through building a custom Joule Studio skill that queries an S/4HANA PCE OData V4 API with Principal Propagation."
+  },
+  {
+    "id": "w6-b05",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "AI Units & Governance",
+    "tags": ["AI Units", "FinOps", "SAP Cloud SDK for AI"],
+    "title": "Governing SAP Business AI Cost: AI Units & Model Tiering",
+    "summary": "SAP Business AI consumes SAP AI Units (via BTPEA/CPEA) across Joule requests, Generative AI Hub tokens, and Document Grounding — smart tiering keeps costs predictable.",
+    "bullets": [
+      "Model Tiering: Route high-volume classification, summarization, and routing tasks to fast lightweight models (e.g., Flash / Mini tiers) and reserve frontier reasoning models for complex synthesis.",
+      "Prompt & Context Budgets: Keep grounded chunks concise and cache repeated system instructions so token burn stays flat as user adoption grows.",
+      "SAP AI Launchpad Metrics: Monitor token consumption, latency, and deployment health per Resource Group (separate DEV/QAS/PRD resource groups cleanly)."
+    ],
+    "pitfall": "Defaulting every background batch classification job to the most expensive frontier model without per-resource-group quotas.",
+    "source": {
+      "label": "SAP-docs/sap-artificial-intelligence",
+      "url": "https://github.com/SAP-docs/sap-artificial-intelligence"
+    },
+    "mitrPrompt": "Explain how SAP AI Units consumption works across Joule, Generative AI Hub Orchestration, and Document Grounding."
+  },
+  {
+    "id": "w6-s01",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Enterprise AI Privacy",
+    "tags": ["GenAI Hub", "Data Masking", "PII"],
+    "prompt": "Route enterprise SAP AI prompts through Generative AI Hub Orchestration Service with Data Masking (PII anonymization) enabled.",
+    "context": "Summarizing customer service cases containing names and account numbers.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "Orchestration Service Data Masking strips PII before LLM inference and restores entities safely in the final answer under enterprise data-privacy terms.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Show how Orchestration Service Data Masking anonymization vs. pseudonymization works on customer service cases."
+  },
+  {
+    "id": "w6-s02",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Joule Security",
+    "tags": ["Joule", "Principal Propagation", "Authorization"],
+    "prompt": "Wire a custom Joule Studio skill to S/4HANA PCE using a single shared SAP_ALL technical user so every employee gets answers faster.",
+    "context": "Configuring BTP Destinations for Joule Studio custom actions.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "Never bypass SAP authorizations in AI tools! Always use Principal Propagation so Joule strictly enforces the logged-in user's exact S/4HANA PFCG roles.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Explain how Joule Studio enforces end-user authorizations when invoking S/4HANA PCE APIs."
+  },
+  {
+    "id": "w6-s03",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Hybrid Vector SQL",
+    "tags": ["HANA Vector Engine", "REAL_VECTOR", "RAG"],
+    "prompt": "Use SAP HANA Cloud Vector Engine (REAL_VECTOR + HNSW) when your AI retrieval must combine semantic similarity with transactional SQL permission filters.",
+    "context": "Designing an enterprise SAP AI app querying structured + unstructured business data.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "HANA Cloud Vector Engine eliminates external sync pipelines and executes vector similarity + relational SQL filters atomically in one engine.",
+    "source": { "label": "SAP Architecture Center — AI & HANA Vector", "url": "https://architecture.learning.sap.com/" },
+    "mitrPrompt": "Write a sample HANA Cloud Vector Engine SQL query combining COSINE_SIMILARITY with relational filters."
+  },
+  {
+    "id": "w6-s04",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "LLM Portability",
+    "tags": ["Orchestration", "Cloud SDK for AI"],
+    "prompt": "Use SAP Cloud SDK for AI + Generative AI Hub Orchestration so you can swap between Gemini, Claude, and GPT models via configuration without rewriting code.",
+    "context": "Future-proofing a custom BTP CAP AI extension.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "Orchestration abstracts vendor-specific payloads, letting you upgrade to newer, faster, or cheaper models in minutes with zero code rewrites.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Show how SAP Cloud SDK for AI (TypeScript/CAP) calls the Generative AI Hub Orchestration Service."
+  },
+  {
+    "id": "w6-s05",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Resource Group Isolation",
+    "tags": ["AI Core", "Resource Groups"],
+    "prompt": "Share one single AI Core Resource Group across Sandbox experiments, QAS tests, and Production Joule skills to save setup clicks.",
+    "context": "Operating SAP AI Core in an enterprise BTP landscape.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "AI Core Resource Groups isolate deployments, secrets, quotas, and datasets — always separate DEV, QAS, and PRD into distinct Resource Groups/Subaccounts.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Explain AI Core Resource Groups, Scenarios, and Deployments lifecycle management across DEV/QAS/PRD."
+  },
+  {
+    "id": "w6-m01",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "matcher",
+    "topic": "SAP AI Building Blocks",
+    "tags": ["Joule", "AI Core", "Orchestration", "HANA Vector"],
+    "title": "Match the SAP Business AI Capability",
+    "instruction": "Match each SAP Business AI component to its exact role.",
+    "leftLabel": "SAP AI Component",
+    "rightLabel": "Primary Role",
+    "pairs": [
+      { "left": "Joule", "right": "Embedded SAP natural-language copilot" },
+      { "left": "Orchestration Service", "right": "Unified LLM routing, PII masking & guardrails" },
+      { "left": "Document Grounding", "right": "Managed RAG pipeline for SharePoint/S3 docs" },
+      { "left": "HANA Vector Engine", "right": "Native REAL_VECTOR embeddings + SQL joins" }
+    ],
+    "explanation": "Together these four components cover embedded copilots, safe LLM governance, managed doc RAG, and transactional vector search.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Create a quick decision tree choosing between Joule, Joule Studio, Document Grounding, and HANA Cloud Vector Engine."
+  },
+  {
+    "id": "w6-m02",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "matcher",
+    "topic": "Orchestration Pipeline",
+    "tags": ["Templating", "Data Masking", "Content Filter", "Grounding"],
+    "title": "Inside the GenAI Hub Orchestration Pipeline",
+    "instruction": "Match each Orchestration module to what it executes in the prompt lifecycle.",
+    "leftLabel": "Orchestration Module",
+    "rightLabel": "Function",
+    "pairs": [
+      { "left": "Templating", "right": "Injects structured variables into reusable prompts" },
+      { "left": "Data Masking", "right": "Pseudonymizes PII before sending to the LLM" },
+      { "left": "Grounding", "right": "Retrieves verified enterprise context chunks" },
+      { "left": "Content Filtering", "right": "Blocks unsafe prompts, jailbreaks & toxic output" }
+    ],
+    "explanation": "Orchestration runs all four modules sequentially in a single governed API call.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Explain the exact execution order of modules inside a Generative AI Hub Orchestration workflow."
+  },
+  {
+    "id": "w6-d01",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "dilemma",
+    "topic": "Customer Care AI Copilot",
+    "tags": ["Service Cloud v2", "Joule", "Document Grounding"],
+    "title": "AI Assistant for Call-Center Agents Answering Tariff & SOP Questions",
+    "scenario": "Customer care agents in Service Cloud v2 spend 6 minutes per call searching SharePoint tariff PDFs and S/4HANA PCE billing rules. Management wants an enterprise-safe AI assistant inside their existing workflow.",
+    "options": [
+      { "label": "Enable embedded Joule in Service Cloud v2 + Document Grounding (SharePoint SOPs) + custom Joule Studio skill querying S/4HANA PCE via Principal Propagation", "detail": "Keeps agents in one screen, enforces PII Data Masking & SAP permissions, and grounds every answer in live tariffs + ERP data." },
+      { "label": "Tell agents to copy-paste customer accounts into public consumer ChatGPT", "detail": "Severe customer PII breach and zero live S/4HANA grounding." },
+      { "label": "Fine-tune a custom 70B LLM from scratch on PDF tariffs every month", "detail": "Expensive, slow, and hallucinates whenever tariffs change." }
+    ],
+    "correctIndex": 0,
+    "rationale": "Embedded Joule + Document Grounding + Principal-Propagated Joule Studio skills solve this cleanly in days — staying grounded in live tariffs and S/4HANA PCE without fine-tuning overhead or PII exposure.",
+    "whyOthersFail": "Public consumer chatbots violate utility PII compliance; fine-tuning LLMs for changing tariff documents is slow, costly, and far less accurate than RAG grounding.",
+    "source": { "label": "SAP Architecture Center — Business AI Reference Architecture", "url": "https://architecture.learning.sap.com/" },
+    "mitrPrompt": "Design an end-to-end Joule + Document Grounding + S/4HANA PCE architecture for Utilities customer care agents."
+  },
+  {
+    "id": "w6-d02",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "Graph + Vector RAG",
+    "tags": ["Knowledge Graph", "HANA Vector Engine", "Multi-Hop"],
+    "title": "Flat Vector Search Misses Multi-Hop Asset & Contract Relationships",
+    "scenario": "A BTP AI app built on plain text chunk search struggles when engineers ask multi-hop questions like 'Which transformers installed before 2010 feed critical hospital accounts with open Service Cloud v2 tickets?'",
+    "options": [
+      { "label": "Combine SAP HANA Cloud Knowledge Graph Engine (structured entity relationships) with HANA Cloud Vector Engine (unstructured manuals/notes)", "detail": "Knowledge Graph resolves exact multi-hop relationships deterministically while Vector Engine retrieves unstructured inspection notes." },
+      { "label": "Increase PDF chunk size to 50,000 characters and hope the LLM guesses", "detail": "Drowns context window and fails relational joins." },
+      { "label": "Ask the LLM to answer from pre-training memory alone", "detail": "Guaranteed hallucination on private utility assets." }
+    ],
+    "correctIndex": 0,
+    "rationale": "Hybrid Graph + Vector RAG inside SAP HANA Cloud pairs deterministic relational/graph traversal (Knowledge Graph Engine + SQL) with semantic search (Vector Engine) — eliminating multi-hop hallucinations.",
+    "whyOthersFail": "Oversized chunks blur retrieval precision and still cannot execute relational joins; LLM memory knows nothing about your private grid assets.",
+    "source": { "label": "SAP HANA Cloud Knowledge Graph & Vector Engine Docs", "url": "https://architecture.learning.sap.com/" },
+    "mitrPrompt": "Explain how SAP HANA Cloud Knowledge Graph Engine pairs with Vector Engine for hybrid enterprise GraphRAG."
+  },
+  {
+    "id": "w6-f01",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "AI Core vs AI Launchpad",
+    "tags": ["AI Core", "AI Launchpad"],
+    "codeBadge": "AI Core / Launchpad",
+    "front": "What is the relationship between SAP AI Core and SAP AI Launchpad?",
+    "hint": "Runtime engine vs. multi-tenant management UI.",
+    "back": "SAP AI Core is the serverless execution runtime for AI/ML and Generative AI Hub deployments; SAP AI Launchpad is the web cockpit used to manage, monitor, and prompt-test AI Core instances.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Walk through provisioning SAP AI Core and connecting SAP AI Launchpad in a BTP subaccount."
+  },
+  {
+    "id": "w6-f02",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "Data Masking",
+    "tags": ["Pseudonymization", "Anonymization", "Orchestration"],
+    "codeBadge": "PII Masking",
+    "front": "In Orchestration Service Data Masking, how does Pseudonymization differ from Anonymization?",
+    "hint": "Reversible placeholder vs. permanent redaction.",
+    "back": "Anonymization permanently replaces PII (e.g., MASKED_PERSON); Pseudonymization substitutes reversible tokens (PERSON_1) before LLM inference and restores the real values cleanly in the final response.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "When should we choose Pseudonymization vs. Anonymization in SAP Generative AI Hub Orchestration?"
+  },
+  {
+    "id": "w6-f03",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "HANA Vector Type",
+    "tags": ["REAL_VECTOR", "HNSW", "HANA Cloud"],
+    "codeBadge": "REAL_VECTOR",
+    "front": "What native SQL data type and index algorithm power semantic search inside SAP HANA Cloud Vector Engine?",
+    "hint": "Stores float embeddings directly inside a HANA table column.",
+    "back": "The REAL_VECTOR data type paired with HNSW (Hierarchical Navigable Small World) vector indexes and COSINE_SIMILARITY / L2DISTANCE SQL functions.",
+    "source": { "label": "SAP HANA Cloud Vector Engine Docs", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Show the DDL statement to create a REAL_VECTOR column and HNSW vector index in SAP HANA Cloud."
+  },
+  {
+    "id": "w6-f04",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Joule Studio",
+    "tags": ["Joule Studio", "Skills", "Agents"],
+    "codeBadge": "Joule Studio",
+    "front": "What is the difference between a Joule Skill and a Joule Agent in Joule Studio?",
+    "hint": "Deterministic action flow vs. autonomous multi-step planner.",
+    "back": "A Joule Skill executes a deterministic, predefined action/API flow for a specific intent; a Joule Agent autonomously plans and orchestrates multiple skills and knowledge sources to resolve complex multi-step goals.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Give a Utilities example where a deterministic Joule Skill is better vs. a multi-step Joule Agent."
+  },
+  {
+    "id": "w6-f05",
+    "worldId": "w6",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "SAP Cloud SDK for AI",
+    "tags": ["Cloud SDK for AI", "CAP", "Python"],
+    "codeBadge": "AI SDK",
+    "front": "Which official SAP library simplifies calling Generative AI Hub & Orchestration Service from CAP (Node.js/Java) or Python apps?",
+    "hint": "Handles BTP Destination auth, retries, and typed Orchestration clients.",
+    "back": "SAP Cloud SDK for AI — provides typed JavaScript/TypeScript, Java, and Python clients with built-in BTP service binding, Orchestration, and streaming support.",
+    "source": { "label": "SAP-docs/sap-artificial-intelligence", "url": "https://github.com/SAP-docs/sap-artificial-intelligence" },
+    "mitrPrompt": "Show a minimal TypeScript example using @sap-ai-sdk/orchestration inside a CAP Node.js handler."
+  },
+  {
+    "id": "w6-f06",
+    "worldId": "w6",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Datasphere Integration",
+    "tags": ["Datasphere", "Business Data Cloud", "Analytics"],
+    "codeBadge": "SAP Datasphere",
+    "front": "How does SAP Datasphere complement S/4HANA PCE and SAP Business AI?",
+    "hint": "Harmonized business data fabric preserving SAP semantics.",
+    "back": "SAP Datasphere federates and harmonizes S/4HANA PCE CDS views, Service Cloud v2, and third-party datasets with preserved business semantics — feeding both SAP Analytics Cloud and governed AI/ML pipelines.",
+    "source": { "label": "SAP-docs/sap-datasphere", "url": "https://github.com/SAP-docs/sap-datasphere" },
+    "mitrPrompt": "Explain how S/4HANA PCE CDS views integrate with SAP Datasphere via Cloud Connector / Replication Flows."
+  }
+]

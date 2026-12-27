@@ -1,0 +1,564 @@
+[
+  {
+    "id": "w3-b01",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "SAP ISA-M Methodology",
+    "tags": ["ISA-M", "Hybrid Integration", "BTP Guidance"],
+    "title": "SAP ISA-M: Governing a Hybrid Integration Landscape",
+    "summary": "The SAP Integration Solution Advisory Methodology (ISA-M) is SAP's vendor-neutral framework for deciding which integration platform handles which pattern — including third-party ESBs alongside SAP Integration Suite.",
+    "bullets": [
+      "Defines Integration Domains (Cloud-to-Cloud, On-Prem-to-Cloud, B2B, IoT/AMI) and Styles (Process, Data, Event-Driven, API-Led, Thing/Device).",
+      "Technology Mapping assigns clear boundaries — e.g., SAP Integration Suite for SAP-to-SAP standard content, third-party ESB for custom non-SAP/enterprise orchestration.",
+      "Eliminates integration sprawl by documenting explicit Integration Policies, Dos & Don'ts, and API governance rules before migration starts."
+    ],
+    "comparison": {
+      "leftHeader": "Integration Pattern",
+      "rightHeader": "Typical ISA-M Fit",
+      "rows": [
+        ["SAP-to-SAP Pre-Delivered Flows", "SAP Integration Suite (Cloud Integration)"],
+        ["Custom Enterprise / Multi-Vendor ESB", "Third-party ESB (e.g., webMethods) via clean APIs"],
+        ["Real-Time Decoupled Broadcasts", "SAP Event Mesh / Advanced Event Mesh"]
+      ]
+    },
+    "pitfall": "Letting teams build duplicate custom point-to-point scripts when SAP already ships maintained standard packages on SAP Business Accelerator Hub.",
+    "source": {
+      "label": "SAP BTP Guidance Framework — ISA-M Overview",
+      "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/sap-integration-solution-advisory-methodology-overview"
+    },
+    "mitrPrompt": "Apply SAP ISA-M technology mapping to our hybrid landscape (SAP Integration Suite + IBM webMethods + NS2 CPI)."
+  },
+  {
+    "id": "w3-b02",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "Integration Suite Pillars",
+    "tags": ["Integration Suite", "CPI", "API Management", "Event Mesh"],
+    "title": "SAP Integration Suite: More Than Just Cloud Integration (CPI)",
+    "summary": "SAP Integration Suite is an enterprise iPaaS uniting 6 core capabilities under one BTP subscription — replacing legacy SAP PI/PO and standalone API gateways.",
+    "bullets": [
+      "Cloud Integration (CPI): Executes iFlows with 3,000+ pre-packaged SAP Business Accelerator Hub flows, Groovy/XSLT mapping, and Message Processing Logs (MPL).",
+      "API Management: Enterprise API proxy layer providing OAuth2/mTLS security, spike arrest, rate limiting, monetization, and developer portal.",
+      "Event Mesh / Advanced Event Mesh (AEM), Integration Advisor (AI-assisted B2B mapping), Trading Partner Management (TPM), and Edge Integration Cell (hybrid on-prem runtime)."
+    ],
+    "pitfall": "Treating Integration Suite as only a 1-to-1 PI/PO lift-and-shift box instead of leveraging API Management, Event Mesh, and standard content packages.",
+    "source": {
+      "label": "SAP-docs/btp-integration-suite",
+      "url": "https://github.com/SAP-docs/btp-integration-suite"
+    },
+    "mitrPrompt": "Which SAP Integration Suite capabilities should we activate first for S/4HANA PCE and Service Cloud v2?"
+  },
+  {
+    "id": "w3-b03",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "API Gateway vs Direct OData",
+    "tags": ["API Management", "OData", "ESB", "Gateway"],
+    "title": "S/4HANA PCE <-> External ESB: API Management Gateway vs. Direct OData",
+    "summary": "When an external ESB (like IBM webMethods) calls S/4HANA PCE OData/REST APIs, placing SAP API Management in front decouples security, throttling, and lifecycle governance from your ERP core.",
+    "bullets": [
+      "API Management Gateway Pattern: Centralizes OAuth2/JWT verification, rate limiting/spike arrest (protecting S/4HANA work processes from runaway ESB retries), payload sanitization, and unified API analytics.",
+      "Direct OData Exposure Pattern: Fewer network hops and lower latency for simple internal flows, but shifts throttling, certificate rotation, URL decoupling, and audit visibility directly onto S/4HANA PCE ICM/SICF.",
+      "Clean Core Recommendation: Use API Management (or an enterprise gateway) as the single governed front door for external consumers so S/4HANA PCE URLs, versions, and security policies stay decoupled."
+    ],
+    "comparison": {
+      "leftHeader": "API Mgmt Gateway + ESB",
+      "rightHeader": "Direct OData to S/4 PCE",
+      "rows": [
+        ["Protects S/4 PCE via spike arrest & quotas", "ESB burst traffic hits S/4 ICM directly"],
+        ["Decouples endpoint URLs & auth policies", "Tightly couples ESB to S/4 PCE host/paths"],
+        ["Unified API catalog, logs & version routing", "Minimal hops, zero extra gateway license"]
+      ]
+    },
+    "pitfall": "Exposing dozens of S/4HANA PCE OData endpoints directly without spike arrest — one misconfigured retry loop in an external ESB can exhaust S/4HANA dialog work processes.",
+    "source": {
+      "label": "SAP-docs/btp-integration-suite & SAP Architecture Center",
+      "url": "https://github.com/SAP-docs/btp-integration-suite"
+    },
+    "mitrPrompt": "Compare SAP Integration Suite API Management as gateway vs. direct OData exposure for S/4HANA PCE <-> IBM webMethods in our landscape."
+  },
+  {
+    "id": "w3-b04",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "PI/PO Retirement",
+    "tags": ["PI/PO", "Migration Assessment", "Edge Integration Cell"],
+    "title": "Retiring SAP PI/PO Cleanly: Assessment, Migration & Edge Cell",
+    "summary": "SAP PI/PO mainstream maintenance ends in 2027 (extended to 2030). Retiring PI/PO is a chance to modernize point-to-point ICOs into cloud-native iFlows, events, or direct modern web services.",
+    "bullets": [
+      "Migration Assessment (inside Integration Suite) scans your PI/PO ESR/Directory to classify every ICO as Ready to Migrate, Adjustment Required, or Redesign Needed.",
+      "Use standard SAP Integration Suite pre-packaged content wherever available instead of mechanically migrating 10-year-old custom PI Java mappings.",
+      "For latency-sensitive or local-network ground-to-ground workloads (such as high-volume plant or AMI/MDUS traffic), Edge Integration Cell runs Integration Suite iFlows on customer-managed Kubernetes while staying centrally governed from BTP."
+    ],
+    "pitfall": "Doing a blind 1:1 technical lift of legacy PI/PO dual-stack/ccBPM interfaces without checking if S/4HANA PCE now offers a native Business Event or modern SOAP/OData web service.",
+    "source": {
+      "label": "SAP-docs/btp-process-orchestration-migration-guide",
+      "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide"
+    },
+    "mitrPrompt": "Walk through SAP's PI/PO Migration Assessment tool and compare Cloud Integration vs. Edge Integration Cell vs. direct web services for retiring PI/PO."
+  },
+  {
+    "id": "w3-b05",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Phased RFC Retirement",
+    "tags": ["RFC", "OData V4", "Clean Core", "SOAP"],
+    "title": "Phased RFC Modernization on S/4HANA PCE",
+    "summary": "Classic RFC is tightly coupled, binary, stateful, and firewall-unfriendly — yet SAP supports a pragmatic phased retirement during RISE conversions so you protect cutover timelines while stopping RFC growth.",
+    "bullets": [
+      "Phase 1 (Protect Go-Live): Selectively lift-and-shift stable, high-risk legacy RFCs through Cloud Connector / Private Link while enforcing strict Freeze on net-new RFCs.",
+      "Phase 2 (Net-New Clean Core): Build 100% of new interfaces with C2-released OData V4, REST, SOAP (SOA Manager), or SAP Business Events — never new custom Z-RFCs.",
+      "Phase 3 (Decommission): Systematically replace lifted RFCs wave-by-wave (starting with chatty or non-C1 custom RFCs) with RAP OData V4 APIs or Event Mesh flows until RFC is fully retired."
+    ],
+    "pitfall": "Allowing developers to clone 'just one more Z_RFC' during the migration crunch — turning temporary technical debt into permanent post-go-live maintenance.",
+    "source": {
+      "label": "SAP API Style Guide & Clean Core Integration Guide",
+      "url": "https://github.com/SAP-docs/api-style-guide"
+    },
+    "mitrPrompt": "Validate our phased RFC retirement roadmap for S/4HANA PCE and list the exact SAP Clean Core API protocols to replace RFC."
+  },
+  {
+    "id": "w3-b06",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "Event-Driven Architecture",
+    "tags": ["Event Mesh", "AEM", "CloudEvents", "Async"],
+    "title": "Event-Driven SAP: Business Events, Event Mesh & AEM",
+    "summary": "Instead of polling S/4HANA PCE every 5 minutes ('any new orders?'), S/4HANA emits real-time CloudEvents when business objects change — letting multiple consumers react cleanly.",
+    "bullets": [
+      "S/4HANA PCE natively publishes standardized Business Events (e.g., BusinessPartner.Changed, ServiceOrder.Created) in CloudEvents JSON format.",
+      "SAP Event Mesh handles lightweight SAP-to-SAP/BTP pub-sub; SAP Integration Suite, Advanced Event Mesh (AEM) handles high-throughput, multi-region, multi-cloud enterprise event streaming.",
+      "Notification-only (thin) events carry only the key (e.g., BusinessPartner ID), prompting consumers to call back via OData API — guaranteeing fresh, authorized data."
+    ],
+    "comparison": {
+      "leftHeader": "Polling / Point-to-Point",
+      "rightHeader": "Event-Driven (Event Mesh)",
+      "rows": [
+        ["Wastes ERP work processes checking empty queues", "Near-real-time push only when state changes"],
+        ["Adding a 2nd consumer changes ERP code", "New subscribers attach to topic with zero ERP edits"],
+        ["Target outage fails the sender", "Durable broker queues absorb downstream outages"]
+      ]
+    },
+    "pitfall": "Stuffing massive full-document payloads (or sensitive PII) inside notification events instead of keeping thin CloudEvents with OData callback.",
+    "source": {
+      "label": "SAP-docs/btp-integration-suite & SAP Architecture Center",
+      "url": "https://architecture.learning.sap.com/"
+    },
+    "mitrPrompt": "Explain how S/4HANA PCE Enterprise Event Enablement works with SAP Event Mesh vs. Advanced Event Mesh."
+  },
+  {
+    "id": "w3-b07",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "CPI Best Practices",
+    "tags": ["CPI", "Groovy", "MPL", "Idempotency", "JMS"],
+    "title": "Production Cloud Integration (CPI) Design Essentials",
+    "summary": "Resilient CPI iFlows separate message ingestion from processing, handle retries safely via JMS queues, and keep custom Groovy scripts lean.",
+    "bullets": [
+      "Idempotency: Design every async iFlow to handle duplicate redeliveries safely using Idempotent Process Call or target system external keys.",
+      "Decoupled Retries: Use CPI's built-in JMS queues + Dead Letter Queue (DLQ) for async flows so a temporary S/4HANA maintenance window never drops messages.",
+      "Groovy Hygiene: Prefer standard CPI palette steps (Content Modifier, Router, Message Mapping) first; use concise Groovy only when needed, and avoid logging sensitive payloads in MPL."
+    ],
+    "pitfall": "Leaving Trace log level enabled on production iFlows or chaining synchronous HTTP calls across 3 systems without timeouts/JMS decoupling.",
+    "source": {
+      "label": "SAP-docs/btp-integration-suite (Optimize Performance)",
+      "url": "https://github.com/SAP-docs/btp-integration-suite"
+    },
+    "mitrPrompt": "Share a production checklist for designing resilient, high-throughput SAP Cloud Integration (CPI) iFlows."
+  },
+  {
+    "id": "w3-b08",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Standard Content Extensions",
+    "tags": ["Business Accelerator Hub", "Pre-Exit", "Post-Exit"],
+    "title": "Extending SAP Standard CPI Packages Without Breaking Updates",
+    "summary": "SAP ships thousands of standard Integration Suite iFlows (e.g., S/4HANA PCE <-> Service Cloud v2). Modifying them directly breaks automatic SAP updates — use the built-in Exit Pattern instead.",
+    "bullets": [
+      "Never edit a standard SAP iFlow's core mapping/steps directly if SAP supports the Pre-Exit / Post-Exit extension pattern via ProcessDirect.",
+      "Enable the standard iFlow's 'Extension Implemented' externalized parameter, and build a tiny custom Exit iFlow that enriches custom fields cleanly.",
+      "When SAP ships a new version of the standard package, you click 'Update' cleanly and your custom Exit iFlow continues working untouched."
+    ],
+    "pitfall": "Copying and modifying a standard Service Cloud v2 iFlow into a custom version — forfeiting SAP bug fixes, new fields, and security patches forever.",
+    "source": {
+      "label": "SAP-docs/btp-integration-suite (Standard Content Extensibility)",
+      "url": "https://github.com/SAP-docs/btp-integration-suite"
+    },
+    "mitrPrompt": "Explain the Pre-Exit / Post-Exit ProcessDirect pattern for lightly enhancing standard SAP Integration Suite iFlows."
+  },
+  {
+    "id": "w3-s01",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Standard Content",
+    "tags": ["CPI", "Service Cloud v2", "Standard Content"],
+    "prompt": "Use SAP's pre-delivered Integration Suite (CPI) package with externalized parameters and Post-Exit iFlows for S/4HANA PCE <-> Service Cloud v2 integration.",
+    "context": "Integrating standard SAP cloud applications.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "SAP pre-delivered CPI content with ProcessDirect Exits keeps standard SAP-to-SAP integrations upgrade-safe and cuts build/maintenance effort dramatically.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "List the standard SAP Business Accelerator Hub integration packages connecting S/4HANA PCE and Service Cloud v2."
+  },
+  {
+    "id": "w3-s02",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "RFC Governance",
+    "tags": ["RFC", "Clean Core", "OData V4"],
+    "prompt": "Build a brand-new custom Z_RFC function module in S/4HANA PCE for a net-new third-party web application integration.",
+    "context": "Designing a net-new interface in S/4HANA PCE.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "Net-new interfaces must follow Clean Core principles using OData V4, REST, SOAP, or Business Events — never net-new custom RFCs.",
+    "source": { "label": "SAP API Style Guide", "url": "https://github.com/SAP-docs/api-style-guide" },
+    "mitrPrompt": "Explain why SAP recommends OData V4 / REST / Business Events over custom RFCs for net-new S/4HANA PCE interfaces."
+  },
+  {
+    "id": "w3-s03",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Event-Driven",
+    "tags": ["Polling", "Event Mesh"],
+    "prompt": "Schedule a 1-minute polling job from external middleware that queries S/4HANA PCE for changed Business Partners 1,440 times per day.",
+    "context": "Synchronizing master data changes out of S/4HANA PCE.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "Frequent polling wastes S/4HANA work processes and adds latency. Subscribe to S/4HANA Business Partner Changed events via Event Mesh instead.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "Show how to enable Business Partner change events from S/4HANA PCE to SAP Event Mesh."
+  },
+  {
+    "id": "w3-s04",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "API Protection",
+    "tags": ["API Management", "Spike Arrest", "OAuth2"],
+    "prompt": "Front externally consumed S/4HANA PCE OData APIs with SAP API Management enforcing OAuth2 token validation, rate limiting, and spike arrest.",
+    "context": "Protecting S/4HANA PCE from external ESB/partner traffic bursts.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "API Management acts as a protective shock absorber and governance gateway in front of S/4HANA PCE — decoupling auth, quotas, and endpoint versions.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "List the essential SAP API Management policies (OAuth2, Spike Arrest, Quota, Threat Protection) to place in front of S/4HANA PCE."
+  },
+  {
+    "id": "w3-s05",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "CPI Resilience",
+    "tags": ["CPI", "JMS", "Async"],
+    "prompt": "Use CPI JMS queues with retry backoff and a Dead Letter Queue for asynchronous order/meter updates into S/4HANA PCE.",
+    "context": "Handling planned S/4HANA PCE FPS maintenance windows cleanly.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "JMS decoupling in CPI absorbs S/4HANA PCE maintenance outages smoothly and guarantees zero message loss without waking up senders.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "Design a resilient CPI JMS retry and Dead Letter Queue (DLQ) pattern with Cloud ALM alerting."
+  },
+  {
+    "id": "w3-s06",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Standard iFlow Hygiene",
+    "tags": ["CPI", "Post-Exit", "Standard Content"],
+    "prompt": "Directly edit the mapping inside an SAP-delivered standard Integration Suite iFlow instead of using its ProcessDirect Post-Exit hook.",
+    "context": "Adding 2 custom fields to a standard S/4HANA <-> Service Cloud v2 iFlow.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "Editing standard iFlows directly breaks automatic SAP package updates. Always keep standard iFlows untouched and add custom mappings inside the ProcessDirect Exit iFlow.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "Walk through configuring a Post-Exit iFlow for custom field mapping between S/4HANA PCE and Service Cloud v2."
+  },
+  {
+    "id": "w3-s07",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "PI/PO Migration",
+    "tags": ["PI/PO", "Migration Assessment", "ccBPM"],
+    "prompt": "Run Integration Suite's Migration Assessment tool on PI/PO first to separate auto-migratable ICOs from interfaces that should be replaced by standard content or events.",
+    "context": "Planning SAP PI/PO decommissioning.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "Migration Assessment gives objective effort estimates and prevents wasting effort migrating obsolete PI/PO interfaces that S/4HANA handles natively.",
+    "source": { "label": "SAP-docs/btp-process-orchestration-migration-guide", "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide" },
+    "mitrPrompt": "Explain how to connect PI/PO to SAP Integration Suite Migration Assessment and interpret its readiness scores."
+  },
+  {
+    "id": "w3-m01",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "matcher",
+    "topic": "Middleware Modernization",
+    "tags": ["PI/PO", "CPI", "API Mgmt", "Event Mesh"],
+    "title": "Legacy Detox: Classic Integration -> Cloud Integration",
+    "instruction": "Match each legacy integration mechanism to its modern SAP Cloud counterpart.",
+    "leftLabel": "Legacy Mechanism",
+    "rightLabel": "Cloud-Ready Pattern",
+    "pairs": [
+      { "left": "SAP PI/PO ICO", "right": "SAP Integration Suite iFlow / Edge Cell" },
+      { "left": "Custom Point-to-Point Z_RFC", "right": "C2 OData V4 / REST Web API" },
+      { "left": "5-Min Batch Polling Job", "right": "SAP Business Events + Event Mesh" },
+      { "left": "Hardcoded Basic Auth Credentials", "right": "OAuth 2.0 / mTLS via API Management" }
+    ],
+    "explanation": "Modern SAP integration combines standard iFlows, OData V4/REST APIs, CloudEvents, and token/certificate-based security.",
+    "source": { "label": "SAP ISA-M & Integration Suite Docs", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "Build a migration decision matrix converting our legacy RFC and PI/PO interfaces into modern Clean Core patterns."
+  },
+  {
+    "id": "w3-m02",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "matcher",
+    "topic": "Integration Suite Capabilities",
+    "tags": ["CPI", "API Mgmt", "AEM", "Edge Cell"],
+    "title": "Pick the Right Integration Suite Capability",
+    "instruction": "Match each real architectural requirement to the exact SAP Integration Suite capability.",
+    "leftLabel": "Requirement",
+    "rightLabel": "Integration Suite Capability",
+    "pairs": [
+      { "left": "Rate limit & secure external ESB API calls", "right": "API Management" },
+      { "left": "Run iFlows locally on-prem with cloud governance", "right": "Edge Integration Cell" },
+      { "left": "High-volume multi-region event streaming", "right": "Advanced Event Mesh (AEM)" },
+      { "left": "Pre-built S/4 PCE <-> Service Cloud v2 sync", "right": "Cloud Integration (CPI)" }
+    ],
+    "explanation": "Each Integration Suite capability solves a distinct integration style defined in SAP ISA-M.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "Explain licensing and runtime requirements for Edge Integration Cell vs. standard Cloud Integration."
+  },
+  {
+    "id": "w3-m03",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "matcher",
+    "topic": "SAP API Protocols",
+    "tags": ["OData V4", "SOAP", "CloudEvents", "REST"],
+    "title": "Match the SAP Protocol to the Use Case",
+    "instruction": "Pair each S/4HANA PCE integration use case with its SAP-recommended protocol.",
+    "leftLabel": "Use Case",
+    "rightLabel": "Recommended Protocol",
+    "pairs": [
+      { "left": "UI/Fiori & modern CRUD business objects", "right": "OData V4 (C2 RAP API)" },
+      { "left": "Asynchronous high-volume enterprise bulk docs", "right": "SOAP / Enterprise Services (SOA Manager)" },
+      { "left": "Decoupled real-time object change broadcasts", "right": "CloudEvents (Event Mesh / AEM)" },
+      { "left": "Legacy lift-and-shift protected for cutover only", "right": "Governed Existing RFC (Scheduled for Retirement)" }
+    ],
+    "explanation": "SAP explicitly recommends OData V4/REST for APIs, SOAP/A2A for reliable async bulk docs, and CloudEvents for decoupled notifications — while phasing out RFC.",
+    "source": { "label": "SAP API Style Guide & ISA-M", "url": "https://github.com/SAP-docs/api-style-guide" },
+    "mitrPrompt": "When should we choose S/4HANA SOAP Enterprise Services vs. OData V4 APIs vs. Business Events?"
+  },
+  {
+    "id": "w3-d01",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "API Mgmt vs Direct OData",
+    "tags": ["API Management", "webMethods", "OData", "S/4HANA PCE"],
+    "title": "Exposing S/4HANA PCE APIs to an External Enterprise ESB",
+    "scenario": "Your external ESB (e.g., IBM webMethods) will orchestrate 80+ custom non-SAP integrations into S/4HANA PCE on RISE. One team proposes calling S/4HANA OData endpoints directly; another proposes placing SAP API Management in front as a thin API gateway.",
+    "options": [
+      { "label": "Place SAP API Management as a governed API gateway in front of S/4HANA PCE (ESB handles custom orchestration)", "detail": "Protects S/4 PCE with spike arrest/OAuth2, decouples host URLs across upgrades, and gives one central API catalog without duplicating ESB orchestration." },
+      { "label": "Connect the ESB directly to S/4HANA PCE OData/ICM without any gateway or throttling", "detail": "Saves one hop, but exposes S/4HANA dialog work processes directly to ESB retry storms and hardcodes backend URLs." },
+      { "label": "Force the ESB to keep calling classic RFCs forever", "detail": "Avoids OData design but violates Clean Core and locks in fragile binary RFC coupling." }
+    ],
+    "correctIndex": 0,
+    "rationale": "Using SAP API Management purely as an API gateway (NOT duplicating ESB mapping logic) gives clean separation of concerns: S/4HANA PCE stays shielded by OAuth2/mTLS, rate limits, and versioned proxy URLs while the external ESB owns custom enterprise orchestration.",
+    "whyOthersFail": "Direct unthrottled OData puts S/4HANA ICM at risk from external traffic spikes and tight URL coupling; permanent RFCs block Clean Core modernization.",
+    "source": { "label": "SAP ISA-M & Integration Suite API Management Docs", "url": "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide" },
+    "mitrPrompt": "Give a detailed pros/cons and latency/cost analysis of SAP API Management Gateway + IBM webMethods vs. Direct OData to S/4HANA PCE."
+  },
+  {
+    "id": "w3-d02",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "PI/PO Retirement for AMI",
+    "tags": ["PI/PO", "AMI/MDUS", "Integration Suite", "Web Services"],
+    "title": "Retiring On-Prem PI/PO Used Exclusively for AMI/MDUS",
+    "scenario": "Your on-prem SAP PI/PO server handles only Utilities AMI/MDUS metering SOAP/Enterprise Services and is being retired. Your team already ruled out moving AMI/MDUS to the third-party ESB.",
+    "options": [
+      { "label": "Evaluate SAP Integration Suite (Cloud Integration or Edge Integration Cell) vs. Direct Point-to-Point SOAP (SOAMANAGER) based on MDUS transformation & latency needs", "detail": "Uses SAP Integration Suite if mapping/routing/orchestration is needed (Edge Cell if local low-latency required), or direct WSRM/SOAP if the MDUS speaks native SAP Enterprise Services cleanly." },
+      { "label": "Keep SAP PI/PO running unsupported past 2030", "detail": "Avoid touching AMI/MDUS entirely." },
+      { "label": "Convert high-volume meter reads to manual CSV email uploads", "detail": "Replace real-time AMI web services with spreadsheets." }
+    ],
+    "correctIndex": 0,
+    "rationale": "SAP's official PI/PO retirement path for AMI/MDUS evaluates two clean options: SAP Integration Suite (or Edge Integration Cell for on-prem low-latency ground-to-ground traffic) when mediation/routing is needed, or direct S/4HANA SOA Manager web services when the MDUS supports SAP's native Utilities Enterprise Services directly.",
+    "whyOthersFail": "Running PI/PO past end-of-life creates severe security/compliance exposure; manual CSVs break real-time AMI remote disconnect/reconnect and smart meter billing SLAs.",
+    "source": { "label": "SAP-docs/btp-process-orchestration-migration-guide", "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide" },
+    "mitrPrompt": "Compare SAP Integration Suite (Cloud vs. Edge Integration Cell) vs. Direct SOAP Web Services (SOAMANAGER) for replacing PI/PO on Utilities AMI/MDUS."
+  },
+  {
+    "id": "w3-d03",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "dilemma",
+    "topic": "Phased RFC Cutover",
+    "tags": ["RFC", "Migration Risk", "Clean Core"],
+    "title": "120 Legacy RFC Interfaces vs. an 18-Month Migration Deadline",
+    "scenario": "Your legacy ECC landscape has 120 active RFC interfaces to an external ESB. Rewriting all 120 RFCs to OData V4 before go-live would delay the S/4HANA PCE cutover by 9 months.",
+    "options": [
+      { "label": "Adopt a Phased Mix: lift-and-shift stable existing RFCs via Cloud Connector, modernize high-churn RFCs, enforce strict Clean Core APIs for all net-new, and retire RFCs post-go-live", "detail": "Protects the migration timeline while stopping RFC sprawl immediately and retiring debt in planned waves." },
+      { "label": "Delay S/4HANA PCE go-live by 9 months to rewrite all 120 RFCs first", "detail": "Big-bang rewrite introduces massive regression testing risk during ERP cutover." },
+      { "label": "Lift all 120 RFCs and continue building all future interfaces with RFC too", "detail": "Never modernize or adopt Clean Core APIs." }
+    ],
+    "correctIndex": 0,
+    "rationale": "SAP's pragmatic Clean Core transition guidance explicitly supports decoupling ERP cutover risk from full interface rewrites: protect go-live with controlled RFC lift-and-shift, enforce zero new RFCs, and modernize existing RFCs in prioritized post-go-live waves.",
+    "whyOthersFail": "Big-bang rewrites blow up cutover risk and timelines; allowing new RFCs indefinitely permanently blocks Clean Core agility.",
+    "source": { "label": "SAP Clean Core Integration & RISE Methodology", "url": "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide" },
+    "mitrPrompt": "Help me design a 3-wave RFC retirement scoring rubric (criticality, volume, custom vs. standard BAPI) for our post-go-live roadmap."
+  },
+  {
+    "id": "w3-d04",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "Cross-Boundary Integration",
+    "tags": ["NS2", "Commercial Cloud", "CPI", "Compliance"],
+    "title": "Connecting Commercial Cloud S/4HANA PCE with Regulated Cloud HR (NS2)",
+    "scenario": "Your S/4HANA PCE runs on US SAP Commercial Cloud, while SuccessFactors (EC/ECP/WFS) and its dedicated CPI tenant remain strictly isolated on a regulated cloud (SAP NS2). A developer proposes routing HR employee sync through the Commercial Cloud CPI tenant instead.",
+    "options": [
+      { "label": "Keep regulated HR payloads governed by the dedicated NS2 CPI tenant and pass only strictly scoped, compliant API payloads across the approved boundary", "detail": "Preserves regulated cloud isolation, data residency, and audit compliance." },
+      { "label": "Consolidate everything onto Commercial Cloud CPI to save one tenant", "detail": "Breaks regulated cloud (NS2) compliance isolation." },
+      { "label": "Export HR CSV files to a developer laptop and upload manually", "detail": "Violates every security and audit control." }
+    ],
+    "correctIndex": 0,
+    "rationale": "Regulated cloud boundaries (such as SAP NS2) exist for legal/sovereignty and PII isolation. Keep regulated integrations inside the dedicated NS2 CPI instance and exchange only approved, minimal interfaces (e.g., cost centers, GL postings, non-restricted worker IDs) over documented encrypted channels.",
+    "whyOthersFail": "Collapsing NS2 into Commercial Cloud violates compliance mandates; manual file handling introduces severe PII breach risk.",
+    "source": { "label": "SAP BTP Multi-Account & Compliance Architecture", "url": "https://github.com/SAP-docs/btp-best-practices-guide" },
+    "mitrPrompt": "Outline the security and data-minimization patterns for integrating Commercial Cloud S/4HANA PCE with an isolated SAP NS2 SuccessFactors + CPI boundary."
+  },
+  {
+    "id": "w3-f01",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "ISA-M",
+    "tags": ["ISA-M", "Governance"],
+    "codeBadge": "SAP ISA-M",
+    "front": "What does SAP ISA-M stand for, and why is it essential when running both SAP CPI and a third-party ESB?",
+    "hint": "Integration Solution Advisory...",
+    "back": "SAP Integration Solution Advisory Methodology — an open framework for mapping integration domains and styles to specific middleware tools so SAP Integration Suite and third-party ESBs have clear, non-overlapping boundaries.",
+    "source": { "label": "SAP BTP Guidance Framework — ISA-M", "url": "https://help.sap.com/docs/sap-btp-guidance-framework/sap-integration-solution-advisory-methodology/sap-integration-solution-advisory-methodology-overview" },
+    "mitrPrompt": "Give me a 1-page ISA-M Technology Mapping table for SAP Integration Suite + IBM webMethods + NS2 CPI."
+  },
+  {
+    "id": "w3-f02",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "Business Accelerator Hub",
+    "tags": ["api.sap.com", "Standard Content"],
+    "codeBadge": "api.sap.com",
+    "front": "Where do you check first for SAP pre-delivered APIs, Business Events, and Integration Suite iFlow packages?",
+    "hint": "Formerly called SAP API Business Hub.",
+    "back": "SAP Business Accelerator Hub (api.sap.com) — the official catalog of all C2-released S/4HANA APIs, Events, and pre-built CPI integration packages.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "How do we filter SAP Business Accelerator Hub specifically for S/4HANA Cloud Private Edition (PCE) APIs and events?"
+  },
+  {
+    "id": "w3-f03",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Edge Integration Cell",
+    "tags": ["Edge Integration Cell", "PI/PO", "Hybrid"],
+    "codeBadge": "Edge Cell",
+    "front": "What problem does SAP Edge Integration Cell solve when retiring on-prem SAP PI/PO?",
+    "hint": "Ground-to-ground traffic + cloud control plane.",
+    "back": "It lets you run Integration Suite iFlows and APIs inside your own private Kubernetes cluster (keeping local/low-latency ground-to-ground traffic on-prem) while managing design & monitoring centrally from BTP.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "Explain the Kubernetes prerequisites and pros/cons of Edge Integration Cell for Utilities ground-to-ground integrations."
+  },
+  {
+    "id": "w3-f04",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "CPI Monitoring",
+    "tags": ["MPL", "CPI", "Groovy"],
+    "codeBadge": "CPI MPL",
+    "front": "What is MPL in SAP Cloud Integration (CPI), and why shouldn't you leave Trace enabled in production?",
+    "hint": "Message Processing...",
+    "back": "Message Processing Log — tracks iFlow execution status and attachments. Leaving Trace on in production degrades throughput heavily and can expose sensitive payload PII in logs.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "What is the best practice for CPI custom header logging and Cloud ALM Integration Monitoring?"
+  },
+  {
+    "id": "w3-f05",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Thin vs Fat Events",
+    "tags": ["Event Mesh", "CloudEvents"],
+    "codeBadge": "Thin Events",
+    "front": "Why does SAP recommend Notification (thin) events over full-payload (fat) events in Event Mesh?",
+    "hint": "Think security, freshness, and payload size.",
+    "back": "Thin events carry only object IDs (preventing PII leakage and stale snapshots); authorized subscribers call back to S/4HANA via OData API to fetch exact, fresh fields they are permitted to see.",
+    "source": { "label": "SAP Architecture Center — Event-Driven Patterns", "url": "https://architecture.learning.sap.com/" },
+    "mitrPrompt": "Compare thin notification events vs. data-rich events in S/4HANA PCE Enterprise Event Enablement."
+  },
+  {
+    "id": "w3-f06",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "SOA Manager",
+    "tags": ["SOAMANAGER", "SOAP", "WSRM"],
+    "codeBadge": "SOAMANAGER",
+    "front": "Which S/4HANA PCE transaction configures reliable asynchronous SOAP Enterprise Services (WSRM) for direct or mediated A2A integrations?",
+    "hint": "Used heavily for Utilities AMI/MDUS and classic Enterprise Services.",
+    "back": "SOAMANAGER — configures Web Service consumer/provider endpoints, WSRM reliable messaging, and bgRFC-backed SRT_MONI monitoring without requiring PI/PO.",
+    "source": { "label": "S/4HANA PCE Operations & Integration Docs", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "mitrPrompt": "Explain how SOAMANAGER and SRT_MONI handle reliable SOAP/WSRM messaging in S/4HANA PCE."
+  },
+  {
+    "id": "w3-f07",
+    "worldId": "w3",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "API Protection",
+    "tags": ["Spike Arrest", "Quota", "API Management"],
+    "codeBadge": "Spike Arrest",
+    "front": "What is the difference between a Quota policy and a Spike Arrest policy in SAP API Management?",
+    "hint": "Total volume over hours/days vs. sudden per-second traffic bursts.",
+    "back": "Quota limits total API calls over a long window (e.g., 10,000/day per app), while Spike Arrest smooths sudden micro-bursts (e.g., max 20 req/sec) to protect S/4HANA PCE work processes from overload.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "Recommend baseline API Management Spike Arrest and Quota settings protecting an S/4HANA PCE backend."
+  },
+  {
+    "id": "w3-f08",
+    "worldId": "w3",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "ProcessDirect Exits",
+    "tags": ["ProcessDirect", "CPI", "Standard Content"],
+    "codeBadge": "ProcessDirect",
+    "front": "Which CPI adapter lets a standard SAP iFlow invoke your custom Pre-Exit or Post-Exit iFlow inside the same tenant with near-zero latency?",
+    "hint": "In-memory iFlow-to-iFlow call.",
+    "back": "The ProcessDirect adapter — enables ultra-fast internal iFlow chaining so you can lightly enhance standard SAP packages without modifying the standard artifact.",
+    "source": { "label": "SAP-docs/btp-integration-suite", "url": "https://github.com/SAP-docs/btp-integration-suite" },
+    "mitrPrompt": "Show how ProcessDirect Pre-Exit and Post-Exit iFlows are wired and deployed in SAP Integration Suite."
+  }
+]

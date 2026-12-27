@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Royal & Lime — Light Mode */
+    --bg-canvas: #eef2ff;
+    --bg-mesh: radial-gradient(circle at 85% 8%, rgba(132, 204, 22, 0.14), transparent 42%),
+      radial-gradient(circle at 12% 88%, rgba(79, 70, 229, 0.14), transparent 46%),
+      linear-gradient(170deg, #eef2ff 0%, #f8fafc 55%, #f7fee7 100%);
+    --surface: #ffffff;
+    --surface-elevated: #f8fafc;
+    --surface-muted: #e0e7ff;
+    --border-subtle: rgba(79, 70, 229, 0.16);
+    --border-strong: rgba(79, 70, 229, 0.30);
+    --text-primary: #13112b;
+    --text-secondary: #433e6b;
+    --text-muted: #64618a;
+    --accent-royal: #4f46e5;
+    --accent-royal-soft: rgba(79, 70, 229, 0.11);
+    --accent-lime: #65a30d;
+    --accent-lime-soft: rgba(101, 163, 13, 0.14);
+    --cta-bg: #4f46e5;
+    --cta-text: #ffffff;
+    --cta-shadow: 0 10px 26px -6px rgba(79, 70, 229, 0.42);
+    --card-shadow: 0 10px 30px -12px rgba(30, 27, 75, 0.12), 0 1px 2px rgba(30, 27, 75, 0.06);
+    --nav-bg: rgba(255, 255, 255, 0.88);
+    --code-bg: rgba(79, 70, 229, 0.09);
+    --code-text: #3730a3;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.12);
+    --warning: #b45309;
+    --warning-soft: rgba(180, 83, 9, 0.12);
+    --danger: #be123c;
+    --danger-soft: rgba(190, 18, 60, 0.12);
+  }
+
+  html.dark {
+    /* Royal & Lime — Dark Mode (Default) */
+    --bg-canvas: #0a0918;
+    --bg-mesh: radial-gradient(circle at 86% 10%, rgba(163, 230, 53, 0.13), transparent 38%),
+      radial-gradient(circle at 14% 86%, rgba(79, 70, 229, 0.28), transparent 48%),
+      #0a0918;
+    --surface: rgba(22, 20, 46, 0.90);
+    --surface-elevated: rgba(31, 29, 64, 0.92);
+    --surface-muted: rgba(79, 70, 229, 0.18);
+    --border-subtle: rgba(129, 140, 248, 0.22);
+    --border-strong: rgba(129, 140, 248, 0.40);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-royal: #818cf8;
+    --accent-royal-soft: rgba(99, 102, 241, 0.22);
+    --accent-lime: #a3e635;
+    --accent-lime-soft: rgba(163, 230, 53, 0.16);
+    --cta-bg: #a3e635;
+    --cta-text: #0b0a18;
+    --cta-shadow: 0 10px 28px -6px rgba(163, 230, 53, 0.36);
+    --card-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --nav-bg: rgba(14, 13, 32, 0.88);
+    --code-bg: rgba(129, 140, 248, 0.16);
+    --code-text: #bef264;
+    --success: #a3e635;
+    --success-soft: rgba(163, 230, 53, 0.15);
+    --warning: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.16);
+    --danger: #fb7185;
+    --danger-soft: rgba(251, 113, 133, 0.16);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background: var(--bg-mesh);
+    background-attachment: fixed;
+  }
+
+  code,
+  .font-mono-sap {
+    font-family: var(--font-mono);
+  }
+}
+
+.foundry-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.foundry-card-elevated {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--card-shadow);
+}
+
+.foundry-cta {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  box-shadow: var(--cta-shadow);
+  font-weight: 700;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.foundry-cta:hover {
+  filter: brightness(1.05);
+}
+
+.foundry-cta:active {
+  transform: scale(0.98);
+}
+
+.sap-chip {
+  font-family: var(--font-mono);
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 0.45rem;
+  padding: 0.12rem 0.42rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.safe-top {
+  padding-top: max(0.85rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+.swipe-surface {
+  touch-action: pan-y;
+}
+
+/* 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

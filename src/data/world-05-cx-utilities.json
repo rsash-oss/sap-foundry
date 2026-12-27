@@ -1,0 +1,399 @@
+[
+  {
+    "id": "w5-b01",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "Service Cloud v2 Architecture",
+    "tags": ["Service Cloud v2", "Agent Desktop", "Case Management", "CX"],
+    "title": "SAP Service Cloud Version 2: Cloud-Native Successor to CRM & C4C",
+    "summary": "SAP Service Cloud v2 is a completely re-architected microservices CX platform replacing both On-Premise SAP CRM and legacy C/4HANA (C4C) — built for sub-second Agent Desktop speed and API-first integration.",
+    "bullets": [
+      "Replaces monolithic C4C ABSL/PDI add-ons with clean low-code Extensibility (Autoflow rules, Custom Fields, Mashups) and side-by-side BTP apps via REST/OData APIs and Events.",
+      "Agent Desktop gives call-center agents a single unified timeline of Customer/Business Partner, Premise/Registered Products, Cases, and live S/4HANA PCE billing/service order status.",
+      "Integrates with S/4HANA PCE using SAP pre-delivered Integration Suite (CPI) packages — never build custom RFCs into Service Cloud v2."
+    ],
+    "comparison": {
+      "leftHeader": "On-Prem CRM / Legacy C4C",
+      "rightHeader": "SAP Service Cloud v2",
+      "rows": [
+        ["Monolithic stack / PDI ABSL code", "Microservices, REST APIs, Autoflow & Mashups"],
+        ["Slow multi-screen agent navigation", "Unified sub-second Agent Desktop"],
+        ["Complex CRM Middleware (BDOCs)", "Standard SAP Integration Suite (CPI) + Events"]
+      ]
+    },
+    "pitfall": "Trying to port old On-Prem SAP CRM BDOCs or C4C PDI/ABSL custom scripts 1-to-1 into Service Cloud v2 instead of redesigning cleanly with Autoflow, Mashups, and BTP side-by-side extensions.",
+    "source": {
+      "label": "SAP Service Cloud Version 2 Setup & Onboarding Guides",
+      "url": "https://help.sap.com/docs/CX_NG_SVC"
+    },
+    "mitrPrompt": "Compare On-Premise SAP CRM and C4C vs. SAP Service Cloud v2 extensibility and integration patterns for Utilities."
+  },
+  {
+    "id": "w5-b02",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "System of Record",
+    "tags": ["System of Record", "BP", "Case", "Service Order"],
+    "title": "Mapping System of Record: S/4HANA PCE vs. Service Cloud v2",
+    "summary": "Clean CX-to-ERP architectures avoid circular data loops by declaring an unambiguous System of Record (master owner) for every shared business object.",
+    "bullets": [
+      "Customer / Business Partner (BP): S/4HANA PCE (with IS-U Contract Accounts) is typically the financial master; Service Cloud v2 creates/updates customer interactions and syncs bidirectionally via standard CPI flows.",
+      "Customer Interaction & Cases: Service Cloud v2 owns omnichannel Tickets/Cases, SLAs, and Agent Desktop interactions.",
+      "Financial Billing, Invoicing & Field Work Orders: S/4HANA PCE (IS-U / Service / PM) owns billing, metering, revenue posting (ACDOCA), and back-office fulfillment — surfaced live in Service Cloud v2 via APIs or Mashups."
+    ],
+    "pitfall": "Replicating years of raw billing line items into Service Cloud v2 storage instead of displaying live S/4HANA PCE billing summaries on-demand via API/Mashup.",
+    "source": {
+      "label": "SAP Service Cloud v2 Integration with SAP S/4HANA Guide",
+      "url": "https://help.sap.com/docs/CX_NG_SVC"
+    },
+    "mitrPrompt": "Draw a clear System of Record matrix across S/4HANA PCE (IS-U) and Service Cloud v2 for BP, Premise/Registered Product, Case, Service Order, and Billing."
+  },
+  {
+    "id": "w5-b03",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "brief",
+    "topic": "Universal Journal & BP",
+    "tags": ["ACDOCA", "BP", "CVI", "Material Ledger"],
+    "title": "Core S/4HANA Functional Shifts: ACDOCA, BP & Material Ledger",
+    "summary": "Even technical architects must understand three foundational S/4HANA data model shifts that affect every report, interface, and functional module.",
+    "bullets": [
+      "Universal Journal (ACDOCA): Merges FI General Ledger, CO Controlling, Asset Accounting, and Material Ledger into one single source of truth — eliminating FI/CO reconciliation jobs.",
+      "Business Partner (BP / BUT000): Mandatory unified master for Customers, Vendors, and Utilities Contract Partners (replacing separate XD01/XK01 silos).",
+      "Mandatory Material Ledger & Account-Based Margin Analysis (CO-PA): Replaces classic costing-based reconciliation gaps with real-time financial valuation."
+    ],
+    "pitfall": "Writing new analytical queries against legacy compatibility views (BSEG, COEP, FAGLFLEXA) instead of released S/4HANA CDS views built natively on ACDOCA (such as I_JournalEntryItem).",
+    "source": {
+      "label": "S/4HANA Simplification List & Advanced Financial Closing Docs",
+      "url": "https://github.com/SAP-docs/s4hana-cloud-advanced-financial-closing"
+    },
+    "mitrPrompt": "Explain how Universal Journal (ACDOCA) and Business Partner (BP) impact IS-U FI-CA reconciliation and custom reporting."
+  },
+  {
+    "id": "w5-b04",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Utilities IS-U & AMI/MDUS",
+    "tags": ["IS-U", "AMI", "MDUS", "PI/PO Retirement"],
+    "title": "Utilities IS-U & AMI/MDUS Modernization on S/4HANA PCE",
+    "summary": "S/4HANA PCE supports full SAP IS-U (Device Management, Meter Reading, Billing, FI-CA), while retiring legacy PI/PO opens cleaner integration paths for Advanced Metering Infrastructure (AMI/MDUS).",
+    "bullets": [
+      "SAP IS-U AMI Enterprise Services (e.g., SmartMeterMeterReadingDocument, Remote Disconnect/Reconnect) were historically routed through on-prem PI/PO.",
+      "Post-PI/PO Target Options: (1) SAP Integration Suite (Cloud Integration or Edge Integration Cell for local low-latency traffic) if transformation/routing/monitoring is required, OR (2) Direct S/4HANA SOA Manager (WSRM/SOAP) web services if the MDUS natively supports SAP's Enterprise Service schemas.",
+      "High-volume interval meter reads benefit from async bulk enterprise services + bgRFC/SRT_MONI monitoring rather than synchronous single-meter RFC loops."
+    ],
+    "pitfall": "Routing millions of raw interval smart-meter reads through a synchronous HTTP/RFC bottleneck or forcing AMI into a general-purpose ESB that lacks native SAP Utilities Enterprise Service support.",
+    "source": {
+      "label": "SAP Utilities S/4HANA PCE & PI/PO Migration Guide",
+      "url": "https://github.com/SAP-docs/btp-process-orchestration-migration-guide"
+    },
+    "mitrPrompt": "Compare SAP Integration Suite (Cloud vs. Edge Cell) vs. Direct SOA Manager SOAP services for Utilities IS-U AMI/MDUS after retiring PI/PO."
+  },
+  {
+    "id": "w5-b05",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Service Cloud v2 Extensibility",
+    "tags": ["Autoflow", "Mashups", "Build Process Automation", "CX"],
+    "title": "Extending Service Cloud v2: Autoflow, Mashups & Build Process Automation",
+    "summary": "Service Cloud v2 enforces Clean Core by design — all extensions happen via built-in declarative tools or decoupled BTP side-by-side services.",
+    "bullets": [
+      "Autoflow: Native event-driven rule engine inside Service Cloud v2 that triggers webhooks, email alerts, field updates, or BTP workflows whenever a Case changes status.",
+      "UI Mashups: Embed external live data panels (e.g., S/4HANA PCE IS-U outage map, live billing history, or BTP CAP widgets) right inside the Agent Desktop with zero data replication.",
+      "SAP Build Process Automation Integration: Trigger multi-step approval workflows across Service Cloud v2 and S/4HANA PCE (e.g., large billing adjustment approvals)."
+    ],
+    "pitfall": "Building custom nightly batch jobs to copy S/4HANA PCE live status data into Service Cloud v2 custom fields when a live read-only UI Mashup shows real-time truth with zero sync lag.",
+    "source": {
+      "label": "SAP Service Cloud v2 Integration with SAP Build Process Automation",
+      "url": "https://help.sap.com/docs/CX_NG_SVC"
+    },
+    "mitrPrompt": "Show how Service Cloud v2 Autoflow, UI Mashups, and SAP Build Process Automation integrate cleanly with S/4HANA PCE."
+  },
+  {
+    "id": "w5-b06",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "brief",
+    "topic": "Commercial vs Regulated Cloud",
+    "tags": ["Commercial Cloud", "Regulated Cloud", "NS2", "Data Residency"],
+    "title": "Architecting Across Commercial Cloud & Regulated Cloud Boundaries",
+    "summary": "Many utilities and regulated enterprises run core ERP & CX on US Commercial Cloud while keeping sensitive HR/Payroll systems isolated in a sovereign/regulated cloud (e.g., SAP NS2).",
+    "bullets": [
+      "Treat the boundary as a hard trust perimeter: identity directories, CPI tenants, and logging pipelines inside the regulated cloud stay strictly separate from Commercial Cloud.",
+      "Apply Data Minimization across the boundary: exchange only what ERP finance/operations strictly require (e.g., GL payroll summary postings, cost centers, minimal employee IDs) — never replicate full sensitive HR/SSN payloads into Commercial Cloud.",
+      "Document every cross-boundary interface in your Architecture Decision Log (ADR) with encryption (TLS 1.3 / mTLS), dedicated credentials, and audit logging."
+    ],
+    "pitfall": "Assuming a single global CPI tenant or shared IAS directory can casually bridge Commercial Cloud and a regulated NS2 boundary without compliance sign-off.",
+    "source": {
+      "label": "SAP Architecture Center & BTP Multi-Account Governance",
+      "url": "https://architecture.learning.sap.com/"
+    },
+    "mitrPrompt": "Create a security & integration boundary checklist for running S/4HANA PCE + Service Cloud v2 on Commercial Cloud alongside SuccessFactors + CPI on SAP NS2."
+  },
+  {
+    "id": "w5-s01",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Service Cloud v2",
+    "tags": ["Service Cloud v2", "CPI", "Standard Content"],
+    "prompt": "Connect S/4HANA PCE and Service Cloud v2 using SAP's standard Integration Suite (CPI) packages and Business Partner / Case APIs.",
+    "context": "Integrating Customer Service with Core ERP.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "SAP pre-delivered CPI packages for S/4HANA <-> Service Cloud v2 follow Clean Core standards and receive ongoing SAP enhancements.",
+    "source": { "label": "SAP Service Cloud v2 ERP Integration Guide", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "List the exact standard CPI iFlows needed to connect S/4HANA PCE with SAP Service Cloud v2."
+  },
+  {
+    "id": "w5-s02",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "CRM Migration",
+    "tags": ["BDOC", "CRM On-Prem", "Service Cloud v2"],
+    "prompt": "Try to replicate classic On-Prem SAP CRM Middleware BDOC queues directly into SAP Service Cloud v2.",
+    "context": "Migrating from On-Premise SAP CRM to Service Cloud v2.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "SAP CRM Middleware / BDOCs do not exist in Service Cloud v2. Use REST/OData APIs, Events, and standard Integration Suite packages instead.",
+    "source": { "label": "SAP Service Cloud v2 Setup Guide", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "What is the clean migration path from On-Prem SAP CRM + C4C to SAP Service Cloud v2 alongside S/4HANA PCE?"
+  },
+  {
+    "id": "w5-s03",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Agent Desktop UX",
+    "tags": ["Mashups", "Service Cloud v2"],
+    "prompt": "Use a live Service Cloud v2 UI Mashup to display real-time S/4HANA PCE billing/outage status instead of batch-copying millions of invoice lines into CX.",
+    "context": "Designing Agent Desktop visibility for customer care agents.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "UI Mashups show real-time ERP truth inside Agent Desktop with zero storage bloat and zero batch synchronization lag.",
+    "source": { "label": "SAP Service Cloud v2 Agent Console Guide", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "How do Service Cloud v2 UI Mashups authenticate securely against S/4HANA PCE or a BTP CAP facade?"
+  },
+  {
+    "id": "w5-s04",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Finance Reporting",
+    "tags": ["ACDOCA", "BSEG", "CDS"],
+    "prompt": "Build a new S/4HANA PCE financial analytics extract querying released CDS view I_JournalEntryItem (on ACDOCA) instead of reading cluster table BSEG.",
+    "context": "Modernizing financial reporting during S/4HANA conversion.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "I_JournalEntryItem is C1-released, reads ACDOCA directly at HANA column-store speed, and stays 100% Clean Core Level A.",
+    "source": { "label": "S/4HANA Simplification List", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "mitrPrompt": "Compare querying ACDOCA via I_JournalEntryItem vs. legacy BSEG compatibility views in S/4HANA PCE."
+  },
+  {
+    "id": "w5-s05",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Regulated Cloud Isolation",
+    "tags": ["NS2", "PII", "Data Minimization"],
+    "prompt": "Replicate full raw employee HR/payroll PII tables from an isolated regulated cloud (NS2) into Commercial Cloud S/4HANA PCE just in case a report needs it later.",
+    "context": "Designing HR-to-ERP cross-cloud interfaces.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 0,
+    "explanation": "Apply strict Data Minimization across regulated boundaries: pass only essential GL payroll summaries, cost centers, and minimal worker identifiers.",
+    "source": { "label": "SAP Security & Compliance Architecture", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "mitrPrompt": "What is the minimal data footprint required between SuccessFactors (EC/ECP on NS2) and S/4HANA PCE on Commercial Cloud?"
+  },
+  {
+    "id": "w5-s06",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "swipe",
+    "mode": "cloud-vs-legacy",
+    "topic": "Event Automation",
+    "tags": ["Autoflow", "Service Cloud v2", "Build Process Automation"],
+    "prompt": "Use Service Cloud v2 Autoflow events to trigger a SAP Build Process Automation workflow whenever a high-value billing dispute Case is escalated.",
+    "context": "Automating cross-system CX-to-ERP approvals.",
+    "options": ["Legacy / Anti-Pattern", "Cloud-Ready"],
+    "correctIndex": 1,
+    "explanation": "Autoflow + Build Process Automation provides native, low-code, Clean Core cross-system orchestration without touching S/4HANA core code.",
+    "source": { "label": "SAP Service Cloud v2 + Build Process Automation Guide", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "Walk through wiring a Service Cloud v2 Autoflow rule to SAP Build Process Automation and S/4HANA PCE."
+  },
+  {
+    "id": "w5-m01",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "matcher",
+    "topic": "CX & Functional Evolution",
+    "tags": ["Service Cloud v2", "Autoflow", "ACDOCA", "BP"],
+    "title": "Legacy Detox: ECC / CRM / C4C -> Cloud CX & S/4",
+    "instruction": "Match each legacy CX or functional tool to its modern S/4HANA PCE / Service Cloud v2 successor.",
+    "leftLabel": "Legacy System / Concept",
+    "rightLabel": "Modern Cloud Equivalent",
+    "pairs": [
+      { "left": "C4C PDI / ABSL Scripts", "right": "Autoflow + Mashups + BTP Side-by-Side" },
+      { "left": "SAP CRM Interaction Center", "right": "Service Cloud v2 Agent Desktop" },
+      { "left": "Separate FI / CO / AA Ledgers", "right": "Universal Journal (ACDOCA)" },
+      { "left": "Separate Customer & Vendor Masters", "right": "Unified Business Partner (BP)" }
+    ],
+    "explanation": "Moving to S/4HANA PCE + Service Cloud v2 simplifies both core ERP financials and omnichannel customer service.",
+    "source": { "label": "SAP Service Cloud v2 & S/4HANA PCE Guides", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "Summarize the biggest functional and architectural wins moving from On-Prem CRM + C4C to Service Cloud v2."
+  },
+  {
+    "id": "w5-m02",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "matcher",
+    "topic": "System of Record Ownership",
+    "tags": ["System of Record", "IS-U", "Service Cloud v2", "SuccessFactors"],
+    "title": "Who Is the System of Record?",
+    "instruction": "Match each enterprise domain object to its authoritative cloud System of Record.",
+    "leftLabel": "Enterprise Object",
+    "rightLabel": "System of Record",
+    "pairs": [
+      { "left": "Customer Cases & Omnichannel SLAs", "right": "SAP Service Cloud v2" },
+      { "left": "IS-U Billing, FI-CA & Universal Journal", "right": "SAP S/4HANA PCE (RISE)" },
+      { "left": "Employee Core HR & Payroll (Regulated)", "right": "SAP SuccessFactors (NS2)" },
+      { "left": "SAP-to-SAP Standard Flow Routing", "right": "SAP Integration Suite (CPI)" }
+    ],
+    "explanation": "Declaring clean ownership per domain object prevents dual-master conflicts and brittle bidirectional loops.",
+    "source": { "label": "SAP Architecture Center", "url": "https://architecture.learning.sap.com/" },
+    "mitrPrompt": "Review our multi-cloud System of Record matrix across S/4HANA PCE, Service Cloud v2, and SuccessFactors NS2."
+  },
+  {
+    "id": "w5-d01",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "dilemma",
+    "topic": "Service Cloud v2 Data Migration",
+    "tags": ["Service Cloud v2", "Data Migration", "CRM", "C4C"],
+    "title": "Consolidating Both On-Prem CRM and C4C Into Service Cloud v2",
+    "scenario": "Your utility currently has legacy customer tickets split across both On-Premise SAP CRM and C/4HANA (C4C). Stakeholders ask whether to migrate 10 years of closed tickets into Service Cloud v2.",
+    "options": [
+      { "label": "Migrate active/open Cases + clean master data (BP, Registered Products) into Service Cloud v2; archive 10-year closed history in a read-only archive/Datasphere view surfaced via Mashup", "detail": "Keeps Service Cloud v2 fast, clean, and within storage tiers while preserving historical visibility for agents." },
+      { "label": "Dump all 10 years of uncleaned closed tickets from both CRM and C4C into Service Cloud v2", "detail": "Bloats CX storage, introduces duplicate customers, and delays cutover." },
+      { "label": "Keep On-Prem CRM, C4C, and Service Cloud v2 all running in parallel permanently", "detail": "Triples licensing and confuses agents." }
+    ],
+    "correctIndex": 0,
+    "rationale": "Per SAP's Service Cloud v2 Data Migration Guide, migrating active/open records + deduplicated master data while exposing historical archives via read-only Mashups keeps cutover fast and CX performance razor-sharp.",
+    "whyOthersFail": "Migrating 10 years of stale tickets bloats cloud storage and data-cleansing timelines; running 3 CRM systems permanently wastes budget and fragments customer service.",
+    "source": { "label": "Sales Cloud & Service Cloud v2 Data Migration Guide", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "Outline a clean data migration and archival strategy when consolidating On-Prem CRM + C4C into Service Cloud v2."
+  },
+  {
+    "id": "w5-d02",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "dilemma",
+    "topic": "IS-U Meter Event Volume",
+    "tags": ["IS-U", "AMI/MDUS", "Async", "SOAMANAGER"],
+    "title": "Handling Peak Storm Outage & Smart-Meter Event Surges",
+    "scenario": "During a severe storm, your AMI/MDUS head-end emits 500,000 power-outage and restoration notifications in 15 minutes toward S/4HANA PCE and Service Cloud v2.",
+    "options": [
+      { "label": "Use asynchronous bulk/queued ingestion (Integration Suite JMS / Event Mesh or WSRM bgRFC queues) with decoupled processing into S/4HANA PCE", "detail": "Absorbs the 500k burst cleanly without exhausting S/4HANA dialog work processes, updating customer cases asynchronously." },
+      { "label": "Call synchronous 1-by-1 OData/RFC endpoints directly into S/4HANA PCE for all 500,000 meters", "detail": "Immediately saturates S/4HANA dialog processes and drops outage alerts." },
+      { "label": "Drop storm notifications and wait for nightly batch processing", "detail": "Fails regulatory outage response SLAs." }
+    ],
+    "correctIndex": 0,
+    "rationale": "High-volume utility telemetry bursts must be absorbed asynchronously via durable queues (Integration Suite JMS, AEM, or WSRM/bgRFC bulk services) so ERP core stays responsive while every event is processed reliably.",
+    "whyOthersFail": "Synchronous 1-by-1 calls crash ERP dialog pools during storms; nightly batch violates utility outage response SLAs.",
+    "source": { "label": "SAP Utilities AMI Integration & Event-Driven Architecture", "url": "https://architecture.learning.sap.com/" },
+    "mitrPrompt": "Design a burst-resilient asynchronous architecture for high-volume Utilities AMI outage and meter-read events into S/4HANA PCE."
+  },
+  {
+    "id": "w5-f01",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "Service Cloud v2",
+    "tags": ["Autoflow", "Service Cloud v2"],
+    "codeBadge": "Autoflow",
+    "front": "What is Autoflow in SAP Service Cloud Version 2?",
+    "hint": "Low-code event rules inside CX.",
+    "back": "Service Cloud v2's native event-driven automation engine — defines conditions on Case/Object changes to trigger field updates, notifications, webhooks, or external BTP/CPI workflows with zero code.",
+    "source": { "label": "SAP Service Cloud v2 Setup Guide", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "Give 3 practical examples of using Service Cloud v2 Autoflow rules in a Utilities customer care workflow."
+  },
+  {
+    "id": "w5-f02",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "Universal Journal",
+    "tags": ["ACDOCA", "FI-CO"],
+    "codeBadge": "ACDOCA",
+    "front": "What single database table acts as the Universal Journal in SAP S/4HANA PCE?",
+    "hint": "Unifies FI, CO, Asset Accounting, and Material Ledger.",
+    "back": "ACDOCA — stores line items across General Ledger, Controlling, Asset Accounting, and Material Ledger in one column-store table, eliminating classic FI/CO reconciliation.",
+    "source": { "label": "S/4HANA Simplification List", "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" },
+    "mitrPrompt": "How does ACDOCA interact with Utilities Contract Accounts Receivable & Payable (FI-CA / DFKKOP) in S/4HANA PCE?"
+  },
+  {
+    "id": "w5-f03",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Service Cloud v2 Mashups",
+    "tags": ["Mashups", "Agent Desktop"],
+    "codeBadge": "UI Mashup",
+    "front": "Why are Service Cloud v2 UI Mashups preferred over replicating historical ERP billing tables into CX?",
+    "hint": "Think real-time truth + storage cost.",
+    "back": "Mashups render live S/4HANA PCE or BTP data directly inside Agent Desktop on demand — eliminating storage bloat, stale sync lags, and complex replication interfaces.",
+    "source": { "label": "SAP Service Cloud v2 Agent Console Guide", "url": "https://help.sap.com/docs/CX_NG_SVC" },
+    "mitrPrompt": "Explain the technical setup for embedding a live S/4HANA PCE / BTP UI Mashup inside Service Cloud v2 Agent Desktop."
+  },
+  {
+    "id": "w5-f04",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Utilities FI-CA",
+    "tags": ["IS-U", "FI-CA", "DFKKOP"],
+    "codeBadge": "IS-U FI-CA",
+    "front": "In SAP Utilities (IS-U) on S/4HANA PCE, how does high-volume customer sub-ledger billing (FI-CA) feed into ACDOCA?",
+    "hint": "Summarized reconciliation keys rather than millions of individual GL lines.",
+    "back": "FI-CA handles millions of high-volume utility customer accounts in its specialized sub-ledger and transfers aggregated totals via Reconciliation Keys into the General Ledger (ACDOCA).",
+    "source": { "label": "SAP S/4HANA Utilities Architecture", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "mitrPrompt": "Explain key S/4HANA PCE simplifications and performance improvements for SAP IS-U FI-CA and Billing."
+  },
+  {
+    "id": "w5-f05",
+    "worldId": "w5",
+    "tier": "foundations",
+    "type": "flashcard",
+    "topic": "Advanced Financial Closing",
+    "tags": ["AFC", "R2R", "BTP"],
+    "codeBadge": "SAP AFC",
+    "front": "What does SAP S/4HANA Cloud for Advanced Financial Closing (AFC) automate?",
+    "hint": "Month-end / quarter-end close orchestration.",
+    "back": "It runs on SAP BTP as a central orchestration hub to schedule, execute, monitor, and audit entity-close financial tasks across S/4HANA PCE and multi-ERP landscapes.",
+    "source": { "label": "SAP-docs/s4hana-cloud-advanced-financial-closing", "url": "https://github.com/SAP-docs/s4hana-cloud-advanced-financial-closing" },
+    "mitrPrompt": "How does SAP Advanced Financial Closing (AFC) connect to S/4HANA PCE and replace classic Financial Closing Cockpit?"
+  },
+  {
+    "id": "w5-f06",
+    "worldId": "w5",
+    "tier": "architect",
+    "type": "flashcard",
+    "topic": "Output Management",
+    "tags": ["BRF+", "Adobe Forms", "Output Control"],
+    "codeBadge": "BRF+ Output",
+    "front": "Which rules engine determines output channels, form templates, and recipients in SAP S/4HANA Output Control?",
+    "hint": "Replaces classic NAST condition tables.",
+    "back": "BRF+ (Business Rule Framework plus) — manages decision tables for print, email, EDI/XML channels, and Adobe Forms cleanly in S/4HANA PCE.",
+    "source": { "label": "S/4HANA PCE Operations & Conversion Guides", "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE" },
+    "mitrPrompt": "Compare BRF+ Output Control vs. classic NAST and explain how OPD transaction configures output rules in S/4HANA PCE."
+  }
+]
